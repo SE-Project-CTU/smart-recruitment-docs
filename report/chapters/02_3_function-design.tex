@@ -262,3 +262,2025 @@ Cho phép người dùng đã đăng nhập xem và cập nhật thông tin cá 
 Máy chủ xác định tài khoản từ phiên đăng nhập và trả dữ liệu hồ sơ. Khi cập nhật, máy chủ nhận họ tên, số điện thoại và định danh ảnh đại diện. Nếu có ảnh mới, máy chủ kiểm tra tệp tồn tại, là ảnh và thuộc người dùng. Sau khi thay hoặc bỏ ảnh, hệ thống lên lịch dọn ảnh cũ bằng tác vụ nền.
 
 Khi đổi mật khẩu, giao diện kiểm tra hai lần nhập mật khẩu mới có trùng nhau hay không. Máy chủ xác minh mật khẩu hiện tại, kiểm tra mật khẩu mới và lưu giá trị đã băm. Khi tùy chọn thu hồi được bật, hệ thống thu hồi toàn bộ refresh token chưa thu hồi của tài khoản.
+
+\subsubsection{Chức năng tải lên và quản lý tệp đa phương tiện}
+
+\noindent\textbf{Mục đích}
+
+Cung cấp khả năng tải và quản lý ảnh hoặc tệp PDF được dùng trong hồ sơ, CV và doanh nghiệp.
+
+\noindent\textbf{Giao diện}
+
+Các điều khiển tải tệp nằm trong trang hồ sơ, biểu mẫu doanh nghiệp, trình biên soạn CV và hộp thoại ứng tuyển.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Chọn và cắt ảnh đại diện]}\vspace{1.0cm}}}
+    \caption{Giao diện chọn và cắt ảnh đại diện}
+    \label{fig:ui-2-3-4-a}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Tải logo doanh nghiệp]}\vspace{1.0cm}}}
+    \caption{Giao diện tải logo doanh nghiệp}
+    \label{fig:ui-2-3-4-b}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Chọn tệp PDF khi ứng tuyển]}\vspace{1.0cm}}}
+    \caption{Giao diện chọn tệp PDF khi ứng tuyển}
+    \label{fig:ui-2-3-4-c}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Bộ chọn tệp & Chưa chọn & Chọn ảnh đại diện, logo hoặc tệp PDF khi ứng tuyển. \\
+        \hline
+        2 & Hộp thoại cắt ảnh &  & Điều chỉnh vùng ảnh trước khi tải ở các biểu mẫu hình ảnh. \\
+        \hline
+        3 & Vùng xem trước hoặc thông tin tệp &  & Hiển thị ảnh đã chọn hoặc tên tệp PDF. \\
+        \hline
+        4 & Nút bỏ tệp &  & Bỏ tệp đang chọn hoặc dọn ảnh đã tải nhưng chưa lưu vào hồ sơ. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Tải lên tệp}
+    \label{tab:ui-2-3-4}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{media\_files} & X & X &  & X \\
+        \hline
+        2 & \texttt{users} &  &  &  & X \\
+        \hline
+        3 & \texttt{companies} &  &  &  & X \\
+        \hline
+        4 & \texttt{cv\_templates} &  &  &  & X \\
+        \hline
+        5 & \texttt{applications} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Tải lên tệp}
+    \label{tab:data-2-3-4}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_04_tai_len_quan_ly_tep_da_phuong_tien.png}
+    \caption{Sơ đồ hoạt động chức năng Tải lên và quản lý tệp}
+    \label{fig:act-2-3-4}
+\end{figure}
+
+Máy chủ kiểm tra tên, loại và kích thước tệp. Tệp hợp lệ được chuyển đến dịch vụ lưu trữ. Máy chủ lưu thông tin tệp và chủ sở hữu trong \texttt{media\_files}. Nếu ghi dữ liệu thất bại sau khi tải lên, hệ thống thực hiện dọn tệp vừa tải.
+
+Khi nhận yêu cầu xóa, máy chủ kiểm tra quyền thao tác và những tham chiếu từ hồ sơ người dùng, doanh nghiệp, mẫu CV và hồ sơ ứng tuyển. Nếu tệp còn được tham chiếu, yêu cầu bị từ chối. Nếu đủ điều kiện, hệ thống đánh dấu bản ghi đã xóa và lên lịch xóa tệp vật lý trên dịch vụ lưu trữ.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho Ứng viên}
+
+\subsubsection{Chức năng duyệt mẫu CV và tạo CV}
+
+\noindent\textbf{Mục đích}
+
+Cho phép ứng viên xem các mẫu CV đang hoạt động, xem trước và khởi tạo CV từ mẫu phù hợp.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Duyệt mẫu CV]}\vspace{1.2cm}}}
+    \caption{Giao diện duyệt mẫu CV}
+    \label{fig:ui-2-3-5}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Ô tìm kiếm & Rỗng & Tìm mẫu CV theo từ khóa. \\
+        \hline
+        2 & Lưới thẻ mẫu &  & Hiển thị các mẫu đang hoạt động. \\
+        \hline
+        3 & Nút xem trước &  & Mở bản xem trước của mẫu. \\
+        \hline
+        4 & Ô tiêu đề CV & \texttt{CV <tên mẫu>} & Đặt tên cho CV trong hộp thoại tạo từ mẫu. \\
+        \hline
+        5 & Nút tạo CV &  & Tạo CV từ mẫu đã chọn. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Duyệt mẫu CV}
+    \label{tab:ui-2-3-5}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{cv\_templates} &  &  &  & X \\
+        \hline
+        2 & \texttt{cvs} & X &  &  &  \\
+        \hline
+        3 & \texttt{cv\_versions} & X &  &  &  \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Duyệt mẫu CV}
+    \label{tab:data-2-3-5}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_05_duyet_mau_cv_tao_cv.png}
+    \caption{Sơ đồ hoạt động chức năng Duyệt mẫu CV và tạo CV}
+    \label{fig:act-2-3-5}
+\end{figure}
+
+API trả các mẫu đang hoạt động theo từ khóa và tham số phân trang. Khi ứng viên chọn mẫu, giao diện mở hộp thoại đặt tiêu đề. Máy chủ kiểm tra vai trò và trạng thái của mẫu, sao chép nội dung và bố cục mặc định, sau đó tạo CV và phiên bản ban đầu trong cùng một giao dịch. Sau khi tạo thành công, ứng dụng chuyển sang trình biên soạn của CV mới.
+
+\subsubsection{Chức năng biên soạn và quản lý CV}
+
+\noindent\textbf{Mục đích}
+
+Cho phép ứng viên xem danh sách CV, chỉnh sửa nội dung và thiết kế, xem trước, tải PDF, thay đổi trạng thái hiển thị và xóa CV.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Biên soạn và quản lý CV]}\vspace{1.2cm}}}
+    \caption{Giao diện biên soạn và quản lý CV}
+    \label{fig:ui-2-3-6}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Trình soạn thảo & Nội dung CV hiện tại & Chỉnh sửa thông tin và các mục trong CV. \\
+        \hline
+        2 & Tab và bộ điều khiển thiết kế & Thiết kế hiện tại & Chuyển giữa các mục và điều chỉnh bố cục, cách trình bày. \\
+        \hline
+        3 & Nút hoàn tác và làm lại &  & Điều hướng lịch sử thao tác của phiên biên soạn. \\
+        \hline
+        4 & Nút lưu &  & Lưu thay đổi CV. \\
+        \hline
+        5 & Nút xem trước &  & Xem bản CV được kết xuất. \\
+        \hline
+        6 & Công tắc công khai & Trạng thái hiện tại & Chuyển giữa công khai và riêng tư trong danh sách CV. \\
+        \hline
+        7 & Nút tải PDF &  & Mở hộp thoại in hoặc lưu PDF của trình duyệt. \\
+        \hline
+        8 & Nút và hộp thoại xác nhận xóa &  & Xác nhận xóa CV khỏi danh sách. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Biên soạn CV}
+    \label{tab:ui-2-3-6}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+Thao tác xóa CV chỉ cập nhật thời điểm xóa. Bảng thứ hai mô tả các thao tác của tác vụ dọn dữ liệu chạy riêng.
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{cvs} &  & X &  & X \\
+        \hline
+        2 & \texttt{cv\_versions} & X &  &  & X \\
+        \hline
+        3 & \texttt{cv\_templates} &  &  &  & X \\
+        \hline
+        4 & \texttt{media\_files} & X &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Dữ liệu dùng khi biên soạn và quản lý CV}
+    \label{tab:data-2-3-6-a}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{cvs} &  &  &  & X \\
+        \hline
+        2 & \texttt{applications} &  &  &  & X \\
+        \hline
+        3 & \texttt{cv\_versions} &  &  & X & X \\
+        \hline
+        4 & \texttt{cv\_embeddings} &  &  & X &  \\
+        \hline
+        5 & \texttt{media\_files} &  & X &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Dữ liệu dùng khi dọn phiên bản của CV đã xóa}
+    \label{tab:data-2-3-6-b}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_06_bien_soan_quan_ly_cv.png}
+    \caption{Sơ đồ hoạt động chức năng Biên soạn và quản lý CV}
+    \label{fig:act-2-3-6}
+\end{figure}
+
+Máy chủ kiểm tra quyền sở hữu với các thao tác ghi. Trình biên soạn kết xuất và tải ảnh xem trước trước khi gửi yêu cầu lưu. Máy chủ kiểm tra dữ liệu và so sánh mã băm nội dung, bố cục để xác định khi nào cần tạo phiên bản mới. Nếu tạo phiên bản mới, ảnh xem trước phải tồn tại, thuộc ứng viên và đáp ứng ràng buộc sử dụng. Khi tải PDF, ứng dụng kết xuất bố cục và mở hộp thoại in hoặc lưu của trình duyệt.
+
+API danh sách CV hỗ trợ lọc theo trạng thái hiển thị, ngôn ngữ và phân trang. Người dùng có thể xem chi tiết CV công khai. Với CV riêng tư, yêu cầu xem chi tiết phải đến từ chủ sở hữu. API truy vấn danh sách và chi tiết phiên bản cũng kiểm tra quyền truy cập. Lịch sử hoàn tác trên trình biên soạn lưu các thao tác của phiên chỉnh sửa. Khi ứng viên xác nhận xóa, máy chủ ghi thời điểm xóa vào CV để ẩn khỏi danh sách. Việc dọn phiên bản của CV đã xóa và không còn tham chiếu do tác vụ nền thực hiện.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho Quản trị viên}
+
+\subsubsection{Chức năng quản lý thư viện mẫu CV}
+
+\noindent\textbf{Mục đích}
+
+Cho phép Admin duy trì mẫu CV dùng làm dữ liệu khởi tạo cho ứng viên.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Quản lý thư viện mẫu CV]}\vspace{1.2cm}}}
+    \caption{Giao diện quản lý thư viện mẫu CV}
+    \label{fig:ui-2-3-7}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Lưới thẻ và phân trang & Trang 1 & Hiển thị kho mẫu và trạng thái hoạt động. \\
+        \hline
+        2 & Ô tìm kiếm & Rỗng & Tìm theo tên hoặc mã mẫu. \\
+        \hline
+        3 & Bộ lọc trạng thái & Tất cả & Lọc mẫu đang hoạt động hoặc đã tắt. \\
+        \hline
+        4 & Nút xem trước &  & Xem mẫu CV. \\
+        \hline
+        5 & Hộp thoại chỉnh sửa & Tên và mô tả hiện tại & Cập nhật tên và mô tả mẫu. \\
+        \hline
+        6 & Công tắc hoạt động & Trạng thái hiện tại & Bật hoặc tắt mẫu trong thư viện công khai. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Quản lý mẫu CV}
+    \label{tab:ui-2-3-7}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{cv\_templates} & X & X &  & X \\
+        \hline
+        2 & \texttt{media\_files} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Quản lý mẫu CV}
+    \label{tab:data-2-3-7}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_07_quan_ly_thu_vien_mau_cv.png}
+    \caption{Sơ đồ hoạt động chức năng Quản lý mẫu CV}
+    \label{fig:act-2-3-7}
+\end{figure}
+
+Quản trị viên tìm kiếm, xem trước và chỉnh sửa thông tin mẫu trong tab Kho mẫu CV. Khi tắt mẫu, máy chủ cập nhật trạng thái để mẫu biến mất khỏi danh sách công khai. Bản ghi vẫn được giữ để bảo toàn tham chiếu của CV đã tạo.
+
+API quản trị còn hỗ trợ tạo mẫu và cập nhật mã, ảnh thu nhỏ, nội dung cùng bố cục mặc định. Với các thao tác này, máy chủ kiểm tra mã duy nhất, dữ liệu cấu hình và ảnh thu nhỏ trước khi lưu.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho Ứng viên}
+
+\subsubsection{Chức năng tìm kiếm và xem chi tiết việc làm}
+
+\noindent\textbf{Mục đích}
+
+Cho phép khách truy cập và ứng viên khám phá các vị trí tuyển dụng đang công khai, lọc theo nhu cầu và đọc thông tin chi tiết.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Tìm kiếm và xem chi tiết việc làm]}\vspace{1.2cm}}}
+    \caption{Giao diện tìm kiếm và xem chi tiết việc làm}
+    \label{fig:ui-2-3-8}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Ô tìm kiếm & Rỗng & Tìm việc làm theo từ khóa. \\
+        \hline
+        2 & Bộ lọc & Tất cả & Chọn địa điểm, cấp bậc, loại việc, hình thức làm việc, ngành nghề và nhóm kinh nghiệm. \\
+        \hline
+        3 & Ô nhập khoảng lương và hộp kiểm & Rỗng, bỏ chọn & Lọc theo khoảng lương hoặc chỉ xem tin có lương thương lượng. \\
+        \hline
+        4 & Bộ chọn sắp xếp & Mới nhất & Sắp xếp theo thời điểm đăng hoặc mức lương tối đa. \\
+        \hline
+        5 & Danh sách thẻ và vùng chi tiết &  & Chọn tin để xem thông tin tuyển dụng. \\
+        \hline
+        6 & Phân trang & Trang 1 & Chuyển trang kết quả. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Tìm kiếm việc làm}
+    \label{tab:ui-2-3-8}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{job\_postings} &  &  &  & X \\
+        \hline
+        2 & \texttt{companies} &  &  &  & X \\
+        \hline
+        3 & \texttt{job\_skills} / \texttt{skills} &  &  &  & X \\
+        \hline
+        4 & \texttt{job\_industries} / \texttt{industries} &  &  &  & X \\
+        \hline
+        5 & \texttt{provinces} / \texttt{wards} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Tìm kiếm việc làm}
+    \label{tab:data-2-3-8}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_08_tim_kiem_xem_chi_tiet_viec_lam.png}
+    \caption{Sơ đồ hoạt động chức năng Tìm kiếm việc làm}
+    \label{fig:act-2-3-8}
+\end{figure}
+
+Ứng dụng gửi từ khóa, bộ lọc và lựa chọn sắp xếp. Máy chủ kiểm tra các mã danh mục đang hoạt động, đối chiếu phường với tỉnh và xác thực khoảng lương. Nếu chọn lương thương lượng, yêu cầu không được kèm khoảng lương. Tập kết quả công khai gồm các tin đang phát hành, còn hiệu lực và thuộc doanh nghiệp đã xác minh.
+
+API còn nhận mã doanh nghiệp hoặc số năm kinh nghiệm chính xác. Số năm cụ thể và nhóm kinh nghiệm được dùng theo từng chế độ lọc. Khi người dùng chọn một tin, ứng dụng mở khung chi tiết và truy vấn dữ liệu tương ứng.
+
+\subsubsection{Chức năng lưu và bỏ lưu tin tuyển dụng}
+
+\noindent\textbf{Mục đích}
+
+Cho phép ứng viên lưu tin quan tâm để xem lại và quản lý danh sách việc làm đã đánh dấu.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Lưu và quản lý tin tuyển dụng đã lưu]}\vspace{1.2cm}}}
+    \caption{Giao diện lưu và quản lý tin tuyển dụng đã lưu}
+    \label{fig:ui-2-3-9}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Button (icon) & Chưa lưu/đã lưu & Bật hoặc bỏ đánh dấu tin. \\
+        \hline
+        2 & List/Card & Trang đầu & Liệt kê việc đã lưu của người dùng hiện tại. \\
+        \hline
+        3 & Pagination & Trang 1 & Chuyển trang danh sách việc đã lưu. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Lưu việc làm}
+    \label{tab:ui-2-3-9}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{job\_bookmarks} & X &  & X & X \\
+        \hline
+        2 & \texttt{job\_postings} &  &  &  & X \\
+        \hline
+        3 & \texttt{companies} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Lưu việc làm}
+    \label{tab:data-2-3-9}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_09_luu_bo_luu_tin_tuyen_dung.png}
+    \caption{Sơ đồ hoạt động chức năng Lưu việc làm}
+    \label{fig:act-2-3-9}
+\end{figure}
+
+Ứng viên đã đăng nhập có thể lưu tin đang phát hành, thuộc doanh nghiệp đã xác minh và chưa hết hạn. Máy chủ tạo liên kết giữa ứng viên và tin. Nếu liên kết đã tồn tại, API trả lỗi xung đột. Khi bỏ lưu, hệ thống xóa liên kết của ứng viên hiện tại. Danh sách việc đã lưu được truy vấn theo tài khoản và phân trang.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho Nhà tuyển dụng/Doanh nghiệp}
+
+\subsubsection{Chức năng đăng và quản lý tin tuyển dụng}
+
+\noindent\textbf{Mục đích}
+
+Cho phép Recruiter thuộc doanh nghiệp đã xác minh tạo, cập nhật và đóng các tin tuyển dụng của doanh nghiệp.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Đăng và quản lý tin tuyển dụng]}\vspace{1.2cm}}}
+    \caption{Giao diện đăng và quản lý tin tuyển dụng}
+    \label{fig:ui-2-3-10}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Ô nhập văn bản & Rỗng & Nhập tiêu đề và địa chỉ chi tiết. \\
+        \hline
+        2 & Trình soạn thảo & Rỗng & Nhập mô tả, yêu cầu và quyền lợi. \\
+        \hline
+        3 & Bộ chọn & Chưa chọn & Chọn địa điểm, loại việc, hình thức, cấp bậc và học vấn. \\
+        \hline
+        4 & Ô nhập số & Rỗng & Nhập kinh nghiệm, số lượng tuyển và khoảng lương. \\
+        \hline
+        5 & Bộ chọn nhiều giá trị & Chưa chọn & Chọn kỹ năng và ngành nghề đang hoạt động. \\
+        \hline
+        6 & Bộ chọn ngày & Chưa chọn & Chọn hạn nộp hồ sơ. \\
+        \hline
+        7 & Nhóm điều chỉnh trọng số & Cấu hình mặc định khi tạo & Điều chỉnh trọng số kỹ năng, kinh nghiệm, chức danh và tiêu chí khác sao cho tổng bằng 100\%. \\
+        \hline
+        8 & Nút và bảng quản lý &  & Tạo, sửa hoặc đóng tin và xem trạng thái kiểm duyệt. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Quản lý tin tuyển dụng}
+    \label{tab:ui-2-3-10}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{job\_postings} & X & X &  & X \\
+        \hline
+        2 & \texttt{job\_skills} & X &  & X & X \\
+        \hline
+        3 & \texttt{job\_industries} & X &  & X & X \\
+        \hline
+        4 & \texttt{companies} / \texttt{company\_memberships} &  &  &  & X \\
+        \hline
+        5 & \texttt{provinces} / \texttt{wards} / \texttt{skills} / \texttt{industries} &  &  &  & X \\
+        \hline
+        6 & \texttt{company\_follows} &  &  &  & X \\
+        \hline
+        7 & \texttt{notifications} & X & X &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Quản lý tin tuyển dụng}
+    \label{tab:data-2-3-10}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_10_dang_quan_ly_tin_tuyen_dung.png}
+    \caption{Sơ đồ hoạt động chức năng Quản lý tin tuyển dụng}
+    \label{fig:act-2-3-10}
+\end{figure}
+
+Khi tạo tin, máy chủ xác minh tư cách thành viên đang hoạt động của nhà tuyển dụng và trạng thái đã xác minh của doanh nghiệp. Hệ thống kiểm tra các trường bắt buộc, danh mục, hạn nộp, lương và số lượng tuyển, sau đó lưu tin ở trạng thái \texttt{PendingReview}. Thông báo cho người theo dõi công ty được tạo trong luồng lưu tin. Sau khi giao dịch hoàn tất, tác vụ nền chuyển thông báo qua SignalR theo lô. Quyết định phát hành hoặc từ chối do quản trị viên thực hiện trong luồng kiểm duyệt.
+
+Khi nhà tuyển dụng sửa ngành nghề hoặc kỹ năng, các liên kết được thêm hoặc xóa theo danh sách mới. Nhà tuyển dụng có thể sửa tin chưa ở trạng thái \texttt{Closed} hoặc \texttt{Expired} và có thể đóng tin đủ điều kiện. Tác vụ định kỳ chuyển tin đã phát hành quá hạn sang \texttt{Expired}.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho ứng viên}
+
+\subsubsection{Chức năng ứng tuyển và theo dõi hồ sơ}
+
+\noindent\textbf{Mục đích}
+
+Cho phép ứng viên nộp hồ sơ cho tin còn hiệu lực, theo dõi tiến trình và rút hồ sơ khi còn đủ điều kiện.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Ứng tuyển và theo dõi hồ sơ]}\vspace{1.2cm}}}
+    \caption{Giao diện ứng tuyển và theo dõi hồ sơ}
+    \label{fig:ui-2-3-11}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Bộ chọn nguồn CV & CV trực tuyến nếu có & Chọn CV trực tuyến hoặc tải PDF. \\
+        \hline
+        2 & Danh sách CV & CV mặc định nếu có & Chọn một CV để hệ thống lấy phiên bản mới nhất. \\
+        \hline
+        3 & Bộ chọn tệp PDF & Chưa chọn & Chọn tệp PDF có dung lượng tối đa 5 MB. \\
+        \hline
+        4 & Ô nhập nhiều dòng & Rỗng & Nhập thư giới thiệu. \\
+        \hline
+        5 & Nút nộp hồ sơ &  & Tải tệp nếu chọn PDF rồi gửi hồ sơ. \\
+        \hline
+        6 & Danh sách và lịch sử trạng thái & Trang đầu & Xem hồ sơ đã nộp và các mốc xử lý. \\
+        \hline
+        7 & Nút và hộp thoại rút hồ sơ & Lý do để trống & Xác nhận rút hồ sơ và có thể nhập lý do. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Ứng tuyển và theo dõi hồ sơ}
+    \label{tab:ui-2-3-11}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{applications} & X & X &  & X \\
+        \hline
+        2 & \texttt{application\_status\_histories} & X &  &  & X \\
+        \hline
+        3 & \texttt{cvs} / \texttt{cv\_versions} &  &  &  & X \\
+        \hline
+        4 & \texttt{media\_files} & X &  &  & X \\
+        \hline
+        5 & \texttt{job\_postings} &  & X &  & X \\
+        \hline
+        6 & \texttt{companies} / \texttt{company\_memberships} &  &  &  & X \\
+        \hline
+        7 & \texttt{cv\_embeddings} / \texttt{job\_embeddings} &  &  &  & X \\
+        \hline
+        8 & \texttt{ai\_match\_results} & X &  &  &  \\
+        \hline
+        9 & \texttt{notifications} & X & X &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Ứng tuyển và theo dõi hồ sơ}
+    \label{tab:data-2-3-11}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_11_ung_tuyen_theo_doi_ho_so.png}
+    \caption{Sơ đồ hoạt động chức năng Ứng tuyển và theo dõi hồ sơ}
+    \label{fig:act-2-3-11}
+\end{figure}
+
+Ứng viên chọn một nguồn CV. Với CV trực tuyến, ứng dụng truy vấn phiên bản mới nhất của CV đã chọn. Với PDF, ứng dụng tải tệp rồi gửi định danh tệp. Máy chủ kiểm tra tin đang phát hành, doanh nghiệp đã xác minh, hạn tuyển và quyền sở hữu tài liệu. PDF đã dùng cho hồ sơ khác hoặc vượt quá 5 MB bị từ chối. Mỗi ứng viên chỉ được nộp một hồ sơ cho mỗi tin.
+
+Hệ thống lưu hồ sơ và lịch sử ban đầu với trạng thái \texttt{Submitted}. Với CV trực tuyến, hệ thống có thể tính và lưu kết quả so khớp. Sau khi lưu hồ sơ, hệ thống ghi thông báo cho thành viên công ty và có thể gộp các thông báo đến liên tiếp khi phát qua SignalR.
+
+Ứng viên xem danh sách và lịch sử của hồ sơ thuộc tài khoản. Trước vòng phỏng vấn, nếu trạng thái còn cho phép và hồ sơ thuộc người yêu cầu, máy chủ chuyển hồ sơ sang \texttt{Withdrawn} và ghi lịch sử kèm lý do nếu có. Việc nhà tuyển dụng cập nhật tiến trình được mô tả ở mục 2.3.14.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho Nhà tuyển dụng/Doanh nghiệp}
+
+\subsubsection{Chức năng quản lý doanh nghiệp và thành viên}
+
+\noindent\textbf{Mục đích}
+
+Cho phép nhà tuyển dụng tạo và quản lý hồ sơ doanh nghiệp, mời thành viên và kiểm soát tư cách thành viên phục vụ hoạt động tuyển dụng.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Quản lý doanh nghiệp và thành viên]}\vspace{1.2cm}}}
+    \caption{Giao diện quản lý doanh nghiệp và thành viên}
+    \label{fig:ui-2-3-12}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Ô nhập và bộ chọn ảnh & Rỗng hoặc thông tin hiện tại & Nhập tên, mã số thuế, liên hệ, mô tả và chọn logo. \\
+        \hline
+        2 & Danh sách thành viên & Thành viên hiện tại & Xem vai trò và trạng thái của từng thành viên. \\
+        \hline
+        3 & Hộp thoại mời & Hạn bảy ngày & Nhập email nhà tuyển dụng và chọn thời hạn mời. \\
+        \hline
+        4 & Danh sách lời mời &  & Chấp nhận hoặc từ chối lời mời nhận được. \\
+        \hline
+        5 & Nút chuyển quyền hoặc loại thành viên &  & Chủ sở hữu thao tác với thành viên đủ điều kiện. \\
+        \hline
+        6 & Nút rời công ty &  & Thành viên xác nhận rời doanh nghiệp. \\
+        \hline
+        7 & Danh sách yêu cầu gia nhập & Đang chờ & Chủ sở hữu duyệt hoặc từ chối yêu cầu. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Quản lý doanh nghiệp}
+    \label{tab:ui-2-3-12}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{companies} & X & X &  & X \\
+        \hline
+        2 & \texttt{company\_memberships} & X & X &  & X \\
+        \hline
+        3 & \texttt{company\_invitations} & X & X &  & X \\
+        \hline
+        4 & \texttt{company\_join\_requests} &  & X &  & X \\
+        \hline
+        5 & \texttt{media\_files} & X & X &  & X \\
+        \hline
+        6 & \texttt{users} / \texttt{user\_roles} / \texttt{roles} &  &  &  & X \\
+        \hline
+        7 & \texttt{notifications} & X &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Quản lý doanh nghiệp}
+    \label{tab:data-2-3-12}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_12_quan_ly_doanh_nghiep_thanh_vien.png}
+    \caption{Sơ đồ hoạt động chức năng Quản lý doanh nghiệp và thành viên}
+    \label{fig:act-2-3-12}
+\end{figure}
+
+Khi tạo doanh nghiệp, máy chủ kiểm tra mã số thuế duy nhất, giới hạn sở hữu tối đa năm doanh nghiệp và quyền sở hữu logo nếu có. Hệ thống tạo doanh nghiệp và gán người tạo làm chủ sở hữu trong cùng một giao dịch. Chủ sở hữu đang hoạt động có thể cập nhật hồ sơ doanh nghiệp.
+
+Chủ sở hữu gửi lời mời tới tài khoản nhà tuyển dụng. Lời mời đang chờ không được trùng và thời hạn phải còn hiệu lực khi phản hồi. Người nhận có thể chấp nhận để gia nhập hoặc từ chối. Chủ sở hữu cũng có thể duyệt yêu cầu gia nhập được gửi từ trang chi tiết công ty. Khi chấp thuận, hệ thống tạo hoặc kích hoạt lại tư cách thành viên.
+
+Chủ sở hữu có thể chuyển quyền cho thành viên đủ điều kiện hoặc loại thành viên. Thành viên có thể chủ động rời doanh nghiệp. Hệ thống cập nhật tư cách thành viên sang \texttt{Left} khi một người bị loại hoặc rời công ty. Những nghiệp vụ phát sinh thông báo lưu thông báo trước khi gửi qua SignalR.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho khách truy cập, ứng viên và nhà tuyển dụng}
+
+\subsubsection{Chức năng khám phá, theo dõi doanh nghiệp và danh sách tuyển dụng}
+
+\noindent\textbf{Mục đích}
+
+Giúp người dùng tìm hiểu thông tin công khai của doanh nghiệp, xem vị trí đang tuyển và theo dõi công ty quan tâm.
+
+\noindent\textbf{Giao diện}
+
+Giao diện gồm trang chi tiết doanh nghiệp và danh sách doanh nghiệp đã theo dõi của ứng viên.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Chi tiết doanh nghiệp và việc đang tuyển]}\vspace{1.0cm}}}
+    \caption{Giao diện chi tiết doanh nghiệp và việc đang tuyển}
+    \label{fig:ui-2-3-13-a}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Danh sách doanh nghiệp đã theo dõi]}\vspace{1.0cm}}}
+    \caption{Giao diện danh sách doanh nghiệp đã theo dõi}
+    \label{fig:ui-2-3-13-b}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Tab & Tổng quan & Chuyển giữa giới thiệu doanh nghiệp và danh sách việc đang tuyển. \\
+        \hline
+        2 & Nút theo dõi & Trạng thái hiện tại & Ứng viên theo dõi hoặc bỏ theo dõi doanh nghiệp. \\
+        \hline
+        3 & Nút và hộp thoại gia nhập &  & Nhà tuyển dụng đủ điều kiện gửi yêu cầu gia nhập. \\
+        \hline
+        4 & Danh sách và ô tìm kiếm & Rỗng & Ứng viên xem hoặc tìm trong các doanh nghiệp đã theo dõi. \\
+        \hline
+        5 & Phân trang & Trang 1 & Chuyển trang danh sách việc đang tuyển. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Khám phá doanh nghiệp}
+    \label{tab:ui-2-3-13}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{companies} &  &  &  & X \\
+        \hline
+        2 & \texttt{company\_follows} & X &  & X & X \\
+        \hline
+        3 & \texttt{job\_postings} &  &  &  & X \\
+        \hline
+        4 & \texttt{company\_memberships} &  &  &  & X \\
+        \hline
+        5 & \texttt{company\_join\_requests} & X &  &  & X \\
+        \hline
+        6 & \texttt{users} &  &  &  & X \\
+        \hline
+        7 & \texttt{notifications} & X &  &  &  \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Khám phá doanh nghiệp}
+    \label{tab:data-2-3-13}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_13_kham_pha_theo_doi_doanh_nghiep.png}
+    \caption{Sơ đồ hoạt động chức năng Khám phá doanh nghiệp}
+    \label{fig:act-2-3-13}
+\end{figure}
+
+Khách truy cập có thể xem trang chi tiết doanh nghiệp và danh sách việc đang tuyển. API cũng cung cấp truy vấn danh sách doanh nghiệp công khai. Khi ứng viên theo dõi hoặc bỏ theo dõi, máy chủ chỉ thêm hoặc xóa liên kết của tài khoản hiện tại. Người chưa đăng nhập được nhắc đăng nhập trước khi tiếp tục.
+
+Nhà tuyển dụng đủ điều kiện có thể gửi yêu cầu gia nhập từ trang doanh nghiệp. Máy chủ kiểm tra tư cách thành viên và yêu cầu đang chờ trước khi ghi yêu cầu mới. Nếu có chủ sở hữu đang hoạt động, hệ thống tạo thông báo về yêu cầu gia nhập. Việc thêm hoặc kích hoạt tư cách thành viên thuộc luồng xét duyệt ở mục 2.3.12.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho Nhà tuyển dụng/Doanh nghiệp}
+
+\subsubsection{Chức năng quản lý ứng viên theo tin tuyển dụng}
+
+\noindent\textbf{Mục đích}
+
+Cho phép Recruiter thuộc doanh nghiệp xem hồ sơ đã nhận, đọc CV/thư giới thiệu và cập nhật tiến trình tuyển dụng.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Quản lý ứng viên theo tin tuyển dụng]}\vspace{1.2cm}}}
+    \caption{Giao diện quản lý ứng viên theo tin tuyển dụng}
+    \label{fig:ui-2-3-14}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Bảng hồ sơ và phân trang & Trang 1 & Xem hồ sơ của doanh nghiệp hoặc theo từng tin. \\
+        \hline
+        2 & Ô tìm kiếm và bộ lọc & Tất cả & Tìm và lọc hồ sơ theo trạng thái. \\
+        \hline
+        3 & Nút xem tài liệu &  & Mở CV hoặc thư giới thiệu. \\
+        \hline
+        4 & Bộ chọn trạng thái & Trạng thái hiện tại & Hiển thị các bước chuyển được phép. \\
+        \hline
+        5 & Hộp thoại xác nhận và ô ghi chú & Rỗng & Xác nhận cập nhật và nhập ghi chú tối đa 2.000 ký tự. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Quản lý ứng viên}
+    \label{tab:ui-2-3-14}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{applications} &  & X &  & X \\
+        \hline
+        2 & \texttt{application\_status\_histories} & X &  &  &  \\
+        \hline
+        3 & \texttt{job\_postings} &  & X &  & X \\
+        \hline
+        4 & \texttt{company\_memberships} / \texttt{companies} &  &  &  & X \\
+        \hline
+        5 & \texttt{users} &  &  &  & X \\
+        \hline
+        6 & \texttt{cv\_versions} / \texttt{media\_files} &  &  &  & X \\
+        \hline
+        7 & \texttt{notifications} & X & X &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Quản lý ứng viên}
+    \label{tab:data-2-3-14}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_14_quan_ly_ung_vien_theo_tin.png}
+    \caption{Sơ đồ hoạt động chức năng Quản lý ứng viên}
+    \label{fig:act-2-3-14}
+\end{figure}
+
+Máy chủ kiểm tra vai trò nhà tuyển dụng và tư cách thành viên đang hoạt động trước khi trả danh sách hồ sơ theo doanh nghiệp hoặc theo tin. Khi nhận yêu cầu cập nhật, hệ thống kiểm tra bước chuyển được phép và độ dài ghi chú. Trạng thái hồ sơ, lịch sử và thông báo cho ứng viên được ghi trong cùng một giao dịch.
+
+Khi hồ sơ chuyển sang \texttt{Offered} hoặc \texttt{Hired}, hệ thống tính số vị trí đã được giữ và có thể đóng tin nếu đã đủ chỉ tiêu. Nếu hồ sơ rời trạng thái giữ chỗ và chỉ tiêu còn trống, hệ thống có thể mở lại tin đã đóng. Sau khi lưu thay đổi, tác vụ nền gửi thông báo cho ứng viên.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho Quản trị viên}
+
+\subsubsection{Chức năng xác minh doanh nghiệp và kiểm duyệt tin tuyển dụng}
+
+\noindent\textbf{Mục đích}
+
+Cho phép quản trị viên xác minh doanh nghiệp, xét duyệt tin đang chờ và đóng tin đã phát hành.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Danh sách và chi tiết xác minh doanh nghiệp]}\vspace{1.0cm}}}
+    \caption{Giao diện danh sách và chi tiết xác minh doanh nghiệp}
+    \label{fig:ui-2-3-15-a}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Danh sách kiểm duyệt và hộp thoại đóng tin tuyển dụng]}\vspace{1.0cm}}}
+    \caption{Giao diện danh sách kiểm duyệt và hộp thoại đóng tin tuyển dụng}
+    \label{fig:ui-2-3-15-b}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Trang danh sách và bộ lọc & Chờ xử lý & Tìm và lọc các hồ sơ doanh nghiệp hoặc tin tuyển dụng theo trạng thái. \\
+        \hline
+        2 & Vùng xem chi tiết & Bản ghi được chọn & Xem thông tin doanh nghiệp hoặc nội dung tuyển dụng trước khi quyết định. \\
+        \hline
+        3 & Nút duyệt và từ chối &  & Xác nhận kết quả kiểm duyệt. \\
+        \hline
+        4 & Nút đóng tin &  & Mở hộp thoại đóng tin đang phát hành. \\
+        \hline
+        5 & Ô nhập lý do & Rỗng & Nhập lý do từ chối hoặc lý do đóng tin theo biểu mẫu tương ứng. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Kiểm duyệt}
+    \label{tab:ui-2-3-15}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{companies} &  & X &  & X \\
+        \hline
+        2 & \texttt{job\_postings} &  & X &  & X \\
+        \hline
+        3 & \texttt{company\_memberships} &  &  &  & X \\
+        \hline
+        4 & \texttt{notifications} & X &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Kiểm duyệt}
+    \label{tab:data-2-3-15}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_15_xac_minh_doanh_nghiep_kiem_duyet_tin.png}
+    \caption{Sơ đồ hoạt động chức năng Kiểm duyệt}
+    \label{fig:act-2-3-15}
+\end{figure}
+
+Khi xác minh doanh nghiệp, quản trị viên chọn chấp thuận hoặc từ chối. Từ chối yêu cầu lý do từ 5 đến 1.000 ký tự. Máy chủ cập nhật trạng thái, thời điểm xác minh và tạo thông báo cho chủ sở hữu nếu có người nhận phù hợp.
+
+Khi kiểm duyệt tin đang \texttt{PendingReview}, quản trị viên có thể phát hành hoặc từ chối. Trước khi phát hành, máy chủ kiểm tra doanh nghiệp đã được xác minh. Quản trị viên cũng có thể đóng tin đang \texttt{Published}. Thao tác không phù hợp với trạng thái hiện tại bị từ chối. Khi có thông báo, hệ thống lưu quyết định và thông báo trước khi chuyển thông báo qua SignalR.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho ứng viên có hỗ trợ trí tuệ nhân tạo}
+
+\subsubsection{Chức năng phân tích mức độ phù hợp giữa CV và tin tuyển dụng}
+
+\noindent\textbf{Mục đích}
+
+Cung cấp thông tin hỗ trợ ứng viên đánh giá mức độ đáp ứng của CV so với yêu cầu vị trí.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Phân tích mức độ phù hợp CV--việc làm]}\vspace{1.2cm}}}
+    \caption{Giao diện phân tích mức độ phù hợp CV--việc làm}
+    \label{fig:ui-2-3-16}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Bộ chọn vị trí mục tiêu & Chưa chọn & Chọn tin tuyển dụng dùng để đối chiếu. \\
+        \hline
+        2 & Nút chấm điểm &  & Phân tích từ nội dung CV đang biên soạn. \\
+        \hline
+        3 & Vùng điểm và phân rã tiêu chí &  & Hiển thị điểm tổng hợp cùng các nhóm tiêu chí. \\
+        \hline
+        4 & Danh sách nhận xét &  & Hiển thị kỹ năng phù hợp, kỹ năng còn thiếu và gợi ý cải thiện. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Phân tích mức độ phù hợp}
+    \label{tab:ui-2-3-16}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\texttt{cv\_versions} và các embedding đã lưu được truy vấn theo nguồn dữ liệu và tham số của API. Với luồng trên giao diện, văn bản CV được lấy từ trình biên soạn.
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{job\_postings} &  &  &  & X \\
+        \hline
+        2 & \texttt{job\_skills} / \texttt{skills} &  &  &  & X \\
+        \hline
+        3 & \texttt{cv\_versions} &  &  &  & X \\
+        \hline
+        4 & \texttt{cv\_embeddings} / \texttt{job\_embeddings} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Phân tích mức độ phù hợp}
+    \label{tab:data-2-3-16}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_16_phan_tich_muc_do_phu_hop_cv_viec_lam.png}
+    \caption{Sơ đồ hoạt động chức năng Phân tích mức độ phù hợp}
+    \label{fig:act-2-3-16}
+\end{figure}
+
+Ứng viên chọn vị trí mục tiêu và yêu cầu chấm điểm. Ứng dụng gửi văn bản từ CV đang chỉnh sửa, kể cả phần chưa lưu. Máy chủ đối chiếu nội dung với tin đã chọn hoặc văn bản mô tả công việc. API cũng hỗ trợ nhận định danh phiên bản CV. Hệ thống dùng lại kết quả đã lưu tạm khi dữ liệu đầu vào trùng khớp.
+
+Bộ máy so khớp tính điểm theo dữ liệu CV và yêu cầu công việc. Khi có đủ embedding tương ứng, hệ thống dùng thêm độ tương đồng ngữ nghĩa. Gemini hỗ trợ diễn giải kết quả. Nếu dịch vụ gặp lỗi, hệ thống vẫn có thể trả điểm và nhận xét dự phòng. Việc ghi \texttt{ai\_match\_results} thuộc luồng nộp hồ sơ bằng CV trực tuyến tại mục 2.3.11.
+
+\subsubsection{Chức năng gợi ý việc làm phù hợp}
+
+\noindent\textbf{Mục đích}
+
+Đề xuất các tin đang tuyển có nội dung gần với năng lực thể hiện trong CV ứng viên.
+
+\noindent\textbf{Giao diện}
+
+Tab gợi ý trong trình biên soạn CV hiển thị kết quả từ API xếp hạng tức thời. Trang Việc làm phù hợp độc lập hiện dùng dữ liệu mẫu.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Tab gợi ý việc làm trong trình biên soạn CV]}\vspace{1.2cm}}}
+    \caption{Giao diện tab gợi ý việc làm trong trình biên soạn CV}
+    \label{fig:ui-2-3-17}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Danh sách thẻ &  & Hiển thị tin và điểm phù hợp theo thứ tự kết quả. \\
+        \hline
+        2 & Nút làm mới &  & Tính lại gợi ý theo nội dung CV hiện tại. \\
+        \hline
+        3 & Nút và khung xem chi tiết &  & Xem thông tin việc làm từ thẻ gợi ý. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Gợi ý việc làm}
+    \label{tab:ui-2-3-17}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+Luồng xếp hạng nhận văn bản từ giao diện và có thể nhận định danh phiên bản CV khi gọi API. Luồng nền lưu kết quả để truy vấn lại.
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{job\_postings} &  &  &  & X \\
+        \hline
+        2 & \texttt{companies} &  &  &  & X \\
+        \hline
+        3 & \texttt{job\_skills} / \texttt{skills} &  &  &  & X \\
+        \hline
+        4 & \texttt{cv\_versions} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Dữ liệu dùng để xếp hạng tức thời}
+    \label{tab:data-2-3-17-a}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{cvs} / \texttt{cv\_versions} &  &  &  & X \\
+        \hline
+        2 & \texttt{cv\_embeddings} & X & X &  & X \\
+        \hline
+        3 & \texttt{job\_embeddings} &  &  &  & X \\
+        \hline
+        4 & \texttt{job\_postings} / \texttt{companies} &  &  &  & X \\
+        \hline
+        5 & \texttt{job\_skills} / \texttt{skills} &  &  &  & X \\
+        \hline
+        6 & \texttt{job\_recommendations} & X & X &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Dữ liệu dùng để tạo và truy vấn gợi ý nền}
+    \label{tab:data-2-3-17-b}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_17_goi_y_viec_lam_phu_hop.png}
+    \caption{Sơ đồ hoạt động chức năng Gợi ý việc làm}
+    \label{fig:act-2-3-17}
+\end{figure}
+
+Khi mở tab hoặc bấm làm mới, ứng dụng gửi văn bản của CV hiện tại đến API xếp hạng. Máy chủ lấy các tin đang tuyển, chấm điểm và trả danh sách theo mức độ phù hợp. Ứng viên có thể chọn từng kết quả để xem chi tiết.
+
+API làm mới gợi ý nền xử lý riêng. Máy chủ kiểm tra thời gian chờ giữa các lần làm mới và tạo embedding từ phiên bản CV nếu cần. Sau đó, tác vụ Hangfire tìm tin tương tự, chấm lại và thêm hoặc cập nhật gợi ý. API truy vấn các gợi ý đã lưu của ứng viên hỗ trợ phân trang và mặc định lấy kết quả từ 50 điểm trở lên.
+
+\subsubsection{Chức năng AI hỗ trợ cải thiện nội dung CV}
+
+\noindent\textbf{Mục đích}
+
+Đưa ra đề xuất về cách diễn đạt, từ khóa hoặc nội dung của từng phần CV theo vị trí mục tiêu.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: AI hỗ trợ cải thiện nội dung CV]}\vspace{1.2cm}}}
+    \caption{Giao diện AI hỗ trợ cải thiện nội dung CV}
+    \label{fig:ui-2-3-18}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Bộ chọn vị trí mục tiêu & Chưa chọn & Chọn vị trí để cung cấp ngữ cảnh cho đề xuất. \\
+        \hline
+        2 & Ô nhập chỉ dẫn bổ sung & Rỗng & Nhập yêu cầu tùy chọn, tối đa 2.000 ký tự. \\
+        \hline
+        3 & Nút tạo đề xuất &  & Gửi các mục đủ điều kiện trong nội dung CV đang chỉnh. \\
+        \hline
+        4 & Khung so sánh &  & Đối chiếu nội dung hiện tại với đề xuất theo từng mục. \\
+        \hline
+        5 & Nút áp dụng và bỏ qua &  & Chấp nhận hoặc bỏ qua từng đề xuất. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện AI hỗ trợ CV}
+    \label{tab:ui-2-3-18}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+Nội dung các mục CV được lấy từ trạng thái đang biên soạn. Khi có mã tin mục tiêu, máy chủ có thể truy vấn tin để bổ sung ngữ cảnh.
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{job\_postings} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng AI hỗ trợ CV}
+    \label{tab:data-2-3-18}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_18_ai_ho_tro_cai_thien_noi_dung_cv.png}
+    \caption{Sơ đồ hoạt động chức năng AI hỗ trợ cải thiện CV}
+    \label{fig:act-2-3-18}
+\end{figure}
+
+Ứng viên chọn vị trí mục tiêu, có thể nhập chỉ dẫn bổ sung và yêu cầu tạo đề xuất. Ứng dụng gửi các mục phù hợp trong một yêu cầu hàng loạt. Máy chủ kiểm tra dữ liệu, chuẩn bị ngữ cảnh công việc dùng chung và nhận diện ngôn ngữ theo nội dung từng mục trước khi gọi Gemini. Các đề xuất có thể được lấy lại từ bộ nhớ đệm với yêu cầu trùng dữ liệu.
+
+Ứng dụng trình bày nội dung đề xuất để ứng viên so sánh, áp dụng hoặc bỏ qua. Kết quả áp dụng được đưa vào trình biên soạn và được lưu khi ứng viên thực hiện thao tác lưu CV. Backend còn cung cấp API xử lý từng yêu cầu và truyền phản hồi qua Server-Sent Events.
+
+\subsubsection{Chức năng quản lý hội thoại AI}
+
+\noindent\textbf{Mục đích}
+
+Cho phép ứng viên lưu, tra cứu, ghim và xóa các hội thoại hỗ trợ CV.
+
+\noindent\textbf{Giao diện}
+
+Phạm vi chức năng hiện tại là API dành cho ứng viên. Giao diện hội thoại chưa được tích hợp.
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{ai\_conversations} & X & X & X & X \\
+        \hline
+        2 & \texttt{ai\_messages} & X &  & X & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Quản lý hội thoại AI}
+    \label{tab:data-2-3-19}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_19_quan_ly_hoi_thoai_ai.png}
+    \caption{Sơ đồ hoạt động chức năng Quản lý hội thoại AI}
+    \label{fig:act-2-3-19}
+\end{figure}
+
+Ứng viên có thể tạo, liệt kê, mở, ghim hoặc bỏ ghim, xóa một hoặc xóa toàn bộ hội thoại qua API. Hệ thống giới hạn truy cập theo tài khoản. Khi ứng viên đã có ít nhất 20 hội thoại, hệ thống xóa hội thoại không ghim cũ nhất nếu có trước khi thêm hội thoại mới.
+
+Khi nhận tin nhắn hợp lệ, máy chủ chuẩn bị tin nhắn người dùng và gọi Gemini. Sau khi nhận phản hồi, hệ thống ghi cả hai tin nhắn, dữ liệu bổ sung của phản hồi và thời điểm hoạt động trong lần lưu chung. Xóa hội thoại cũng xóa các tin nhắn đi kèm.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho Quản trị viên}
+
+\subsubsection{Chức năng quản lý trạng thái tài khoản người dùng}
+
+\noindent\textbf{Mục đích}
+
+Cho phép quản trị viên tìm kiếm tài khoản, khóa tài khoản vi phạm và khôi phục quyền truy cập.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Quản lý tài khoản người dùng]}\vspace{1.2cm}}}
+    \caption{Giao diện quản lý tài khoản người dùng}
+    \label{fig:ui-2-3-20}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Ô tìm kiếm & Rỗng & Tìm tài khoản theo thông tin định danh. \\
+        \hline
+        2 & Bộ lọc vai trò và trạng thái & Tất cả & Lọc tài khoản theo vai trò hoặc trạng thái. \\
+        \hline
+        3 & Bảng và phân trang & Trang 1 & Hiển thị danh sách tài khoản. \\
+        \hline
+        4 & Nút khóa và khôi phục &  & Thao tác theo trạng thái của tài khoản. \\
+        \hline
+        5 & Hộp thoại lý do khóa & Rỗng & Nhập lý do từ 5 đến 1.000 ký tự trước khi xác nhận. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Quản lý tài khoản}
+    \label{tab:ui-2-3-20}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{users} &  & X &  & X \\
+        \hline
+        2 & \texttt{user\_roles} / \texttt{roles} &  &  &  & X \\
+        \hline
+        3 & \texttt{refresh\_tokens} &  & X &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Quản lý tài khoản}
+    \label{tab:data-2-3-20}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_20_quan_ly_trang_thai_tai_khoan.png}
+    \caption{Sơ đồ hoạt động chức năng Quản lý tài khoản}
+    \label{fig:act-2-3-20}
+\end{figure}
+
+Quản trị viên truy vấn tài khoản theo từ khóa, vai trò hoặc trạng thái. Khi khóa tài khoản, máy chủ kiểm tra lý do và cập nhật sang \texttt{Locked}. Khi khôi phục, trạng thái được đặt về \texttt{Active}. API cũng hỗ trợ đặt trạng thái \texttt{Inactive}.
+
+Máy chủ từ chối yêu cầu chuyển sang trạng thái hiện tại và bảo vệ tài khoản quản trị đang hoạt động cuối cùng khỏi bị khóa hoặc vô hiệu hóa. Khi chuyển sang \texttt{Locked} hoặc \texttt{Inactive}, máy chủ thu hồi toàn bộ refresh token chưa thu hồi của người dùng.
+
+\subsubsection{Chức năng quản lý danh mục ngành nghề, kỹ năng và địa điểm}
+
+\noindent\textbf{Mục đích}
+
+Cho phép Admin duy trì dữ liệu nền được dùng trong CV, tin tuyển dụng và bộ lọc tìm kiếm.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Quản lý nhóm ngành và ngành nghề]}\vspace{1.0cm}}}
+    \caption{Giao diện quản lý nhóm ngành và ngành nghề}
+    \label{fig:ui-2-3-21-a}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Quản lý kỹ năng]}\vspace{1.0cm}}}
+    \caption{Giao diện quản lý kỹ năng}
+    \label{fig:ui-2-3-21-b}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Quản lý tỉnh, thành phố và phường, xã]}\vspace{1.0cm}}}
+    \caption{Giao diện quản lý tỉnh, thành phố và phường, xã}
+    \label{fig:ui-2-3-21-c}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Tab danh mục & Ngành nghề & Chuyển giữa ngành nghề, kỹ năng và địa điểm. \\
+        \hline
+        2 & Ô tìm kiếm và bộ lọc & Rỗng hoặc tất cả & Tìm theo tên hoặc mã nếu có, lọc theo nhóm cha hoặc trạng thái theo từng loại. \\
+        \hline
+        3 & Danh sách và phân trang & Trang 1 & Xem bản ghi danh mục. \\
+        \hline
+        4 & Hộp thoại tạo hoặc sửa & Rỗng hoặc thông tin hiện tại & Nhập thông tin và chọn quan hệ cha nếu loại danh mục yêu cầu. \\
+        \hline
+        5 & Công tắc hoạt động & Trạng thái hiện tại & Bật hoặc tắt dữ liệu theo từng loại danh mục. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Quản lý danh mục}
+    \label{tab:ui-2-3-21}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{industry\_groups} & X & X &  & X \\
+        \hline
+        2 & \texttt{industries} & X & X &  & X \\
+        \hline
+        3 & \texttt{skills} & X & X &  & X \\
+        \hline
+        4 & \texttt{provinces} & X & X &  & X \\
+        \hline
+        5 & \texttt{wards} & X & X &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Quản lý danh mục}
+    \label{tab:data-2-3-21}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_21_quan_ly_danh_muc.png}
+    \caption{Sơ đồ hoạt động chức năng Quản lý danh mục}
+    \label{fig:act-2-3-21}
+\end{figure}
+
+Quản trị viên tìm kiếm, lọc và phân trang theo các tiêu chí của từng danh mục. Khi thêm hoặc cập nhật, hệ thống kiểm tra tên, mã nếu loại danh mục có mã, các ràng buộc duy nhất và quan hệ với nhóm cha. Phường hoặc xã phải gắn với tỉnh hoặc thành phố hợp lệ. Khi tắt một mục, hệ thống lưu trạng thái mới để loại mục đó khỏi truy vấn công khai và giữ lại bản ghi cho các quan hệ đã có.
+
+\subsubsection{Chức năng thống kê tổng quan quản trị}
+
+\noindent\textbf{Mục đích}
+
+Cung cấp cho quản trị viên số liệu tổng hợp về người dùng, doanh nghiệp, tin tuyển dụng và hồ sơ ứng tuyển.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Thống kê tổng quan quản trị]}\vspace{1.2cm}}}
+    \caption{Giao diện thống kê tổng quan quản trị}
+    \label{fig:ui-2-3-22}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Thẻ thống kê & Tổng quan mặc định & Hiển thị số tổng và một số chỉ số theo trạng thái. \\
+        \hline
+        2 & Biểu đồ tròn và bộ chọn nhóm & Doanh nghiệp & Chuyển giữa phân bố trạng thái doanh nghiệp và tin tuyển dụng. \\
+        \hline
+        3 & Biểu đồ xu hướng & Sáu tháng gần nhất & Hiển thị phân bổ ước lượng từ tổng lượt ứng tuyển. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Thống kê quản trị}
+    \label{tab:ui-2-3-22}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{users} &  &  &  & X \\
+        \hline
+        2 & \texttt{companies} &  &  &  & X \\
+        \hline
+        3 & \texttt{job\_postings} &  &  &  & X \\
+        \hline
+        4 & \texttt{applications} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Thống kê quản trị}
+    \label{tab:data-2-3-22}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_22_thong_ke_tong_quan_quan_tri.png}
+    \caption{Sơ đồ hoạt động chức năng Thống kê quản trị}
+    \label{fig:act-2-3-22}
+\end{figure}
+
+Trang tổng quan gọi API thống kê với tham số mặc định. Máy chủ trả số tổng hoặc số lượng theo trạng thái của bốn nhóm dữ liệu. Khoảng thời gian mặc định là 30 ngày gần nhất và được dùng để đếm người dùng mới và hồ sơ mới. API hỗ trợ nhận khoảng ngày khác và từ chối ngày bắt đầu lớn hơn ngày kết thúc.
+
+Giao diện dùng các số lượng theo trạng thái để vẽ biểu đồ phân bố. Biểu đồ xu hướng sáu tháng lấy tổng lượt ứng tuyển và phân bổ theo trọng số định sẵn. Các điểm trên biểu đồ là giá trị ước lượng.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho người dùng hệ thống}
+
+\subsubsection{Chức năng thông báo}
+
+\noindent\textbf{Mục đích}
+
+Giúp người dùng nhận và quản lý thông báo nghiệp vụ. Quản trị viên có thể phát cảnh báo đến nhóm người dùng phù hợp.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Trung tâm thông báo]}\vspace{1.0cm}}}
+    \caption{Giao diện trung tâm thông báo}
+    \label{fig:ui-2-3-23-a}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.0cm}\textit{[Vị trí chèn ảnh giao diện: Hộp thoại phát cảnh báo của quản trị viên]}\vspace{1.0cm}}}
+    \caption{Giao diện hộp thoại phát cảnh báo của quản trị viên}
+    \label{fig:ui-2-3-23-b}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Biểu tượng chuông và huy hiệu & Số chưa đọc & Mở trung tâm thông báo và xem số thông báo chưa đọc. \\
+        \hline
+        2 & Danh sách thông báo & Mới nhất trước & Xem nội dung và mở tài nguyên liên quan nếu có. \\
+        \hline
+        3 & Nút đánh dấu đã đọc &  & Đánh dấu một thông báo hoặc toàn bộ thông báo. \\
+        \hline
+        4 & Nút xóa &  & Xóa thông báo của tài khoản hiện tại. \\
+        \hline
+        5 & Hộp thoại phát cảnh báo & Toàn hệ thống, mức Chung & Chọn đối tượng, mức cảnh báo, tiêu đề và nội dung. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Thông báo}
+    \label{tab:ui-2-3-23}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+Các nghiệp vụ nguồn ghi thông báo khi có sự kiện liên quan. Các bảng dưới đây mô tả riêng thao tác trong trung tâm thông báo và thao tác phát cảnh báo.
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{notifications} &  & X & X & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Dữ liệu dùng ở trung tâm thông báo}
+    \label{tab:data-2-3-23-a}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{users} / \texttt{user\_roles} / \texttt{roles} &  &  &  & X \\
+        \hline
+        2 & \texttt{notifications} & X &  &  &  \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Dữ liệu dùng khi quản trị viên phát cảnh báo}
+    \label{tab:data-2-3-23-b}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_23_thong_bao.png}
+    \caption{Sơ đồ hoạt động chức năng Thông báo}
+    \label{fig:act-2-3-23}
+\end{figure}
+
+Trung tâm thông báo truy vấn danh sách và số chưa đọc của người dùng hiện tại. Máy chủ kiểm tra người nhận khi đánh dấu một thông báo hoặc xóa. Khi đánh dấu toàn bộ, máy chủ giới hạn cập nhật theo tài khoản hiện tại. SignalR đưa thông báo mới về ứng dụng, trực tiếp hoặc qua tác vụ nền tùy luồng.
+
+Khi phát cảnh báo, giao diện yêu cầu tiêu đề từ 3 đến 200 ký tự và nội dung từ 5 đến 2.000 ký tự. Máy chủ kiểm tra quyền quản trị, đối tượng nhận, nội dung bắt buộc và độ dài tối đa. Lựa chọn Toàn hệ thống gửi đến các tài khoản ứng viên và nhà tuyển dụng đang hoạt động. Quản trị viên cũng có thể chọn từng vai trò.
+
+Máy chủ lưu thông báo cho người nhận trước khi phát sự kiện qua SignalR. Các bản ghi đã lưu có thể được truy vấn lại từ trung tâm thông báo.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng công khai dùng trong biểu mẫu và bộ lọc}
+
+\subsubsection{Chức năng cung cấp danh mục ngành nghề, kỹ năng và địa điểm công khai}
+
+\noindent\textbf{Mục đích}
+
+Cung cấp nhóm ngành, ngành nghề, kỹ năng chuẩn hóa và địa điểm hành chính đang hoạt động cho các biểu mẫu và bộ lọc tìm kiếm.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Chọn danh mục ngành nghề, kỹ năng và địa điểm]}\vspace{1.2cm}}}
+    \caption{Giao diện chọn danh mục ngành nghề, kỹ năng và địa điểm}
+    \label{fig:ui-2-3-24}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Bộ chọn phân cấp & Chưa chọn & Chọn nhóm ngành, ngành nghề, tỉnh hoặc thành phố và phường hoặc xã theo biểu mẫu. \\
+        \hline
+        2 & Bộ chọn kỹ năng & Chưa chọn & Tìm và chọn kỹ năng chuẩn hóa. \\
+        \hline
+        3 & Ô tìm kiếm & Rỗng & Thu hẹp các lựa chọn theo từ khóa tại bộ chọn có hỗ trợ. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện Danh mục công khai}
+    \label{tab:ui-2-3-24}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{industry\_groups} &  &  &  & X \\
+        \hline
+        2 & \texttt{industries} &  &  &  & X \\
+        \hline
+        3 & \texttt{skills} &  &  &  & X \\
+        \hline
+        4 & \texttt{provinces} &  &  &  & X \\
+        \hline
+        5 & \texttt{wards} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng Danh mục công khai}
+    \label{tab:data-2-3-24}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_24_danh_muc_cong_khai.png}
+    \caption{Sơ đồ hoạt động chức năng Danh mục công khai}
+    \label{fig:act-2-3-24}
+\end{figure}
+
+Ứng dụng nạp danh mục khi người dùng mở biểu mẫu hoặc sử dụng bộ lọc. Khi chọn mục cha, bộ chọn dùng mã của mục đó để lấy dữ liệu liên quan nếu cần. API công khai hỗ trợ tìm kiếm, phân trang, lọc ngành theo nhóm, lọc phường hoặc xã theo tỉnh và trả dữ liệu theo cấu trúc lồng nhau. Khi nhận yêu cầu tạo hoặc sửa tin, máy chủ kiểm tra các mã danh mục còn hiệu lực và quan hệ hành chính tương ứng.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho ứng viên}
+
+\subsubsection{Chức năng tổng quan ứng viên}
+
+\noindent\textbf{Mục đích}
+
+Cho phép ứng viên xem nhanh việc làm đang tuyển, hồ sơ đã nộp và CV của mình từ một màn hình.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Trang tổng quan ứng viên]}\vspace{1.2cm}}}
+    \caption{Giao diện trang tổng quan ứng viên}
+    \label{fig:ui-2-3-25}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Bộ lọc cấp bậc & Tất cả & Lọc các tin đã tải theo cấp bậc. \\
+        \hline
+        2 & Thẻ việc làm và khung chi tiết &  & Chọn tin để xem thông tin tuyển dụng. \\
+        \hline
+        3 & Nút xem tất cả &  & Mở trang tìm việc hoặc trang theo dõi hồ sơ. \\
+        \hline
+        4 & Bảng theo dõi & Tối đa 5 hồ sơ & Hiển thị thông tin và trạng thái hồ sơ đã nộp. \\
+        \hline
+        5 & Khu vực CV &  & Hiển thị CV của tài khoản và dẫn đến thao tác biên soạn hoặc quản lý. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện tổng quan ứng viên}
+    \label{tab:ui-2-3-25}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{job\_postings} / \texttt{companies} &  &  &  & X \\
+        \hline
+        2 & \texttt{job\_skills} / \texttt{skills} &  &  &  & X \\
+        \hline
+        3 & \texttt{applications} &  &  &  & X \\
+        \hline
+        4 & \texttt{cvs} / \texttt{cv\_templates} &  &  &  & X \\
+        \hline
+        5 & \texttt{media\_files} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng tổng quan ứng viên}
+    \label{tab:data-2-3-25}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_25_tong_quan_ung_vien.png}
+    \caption{Sơ đồ hoạt động chức năng Tổng quan ứng viên}
+    \label{fig:act-2-3-25}
+\end{figure}
+
+Khi ứng viên mở trang tổng quan, ứng dụng tải danh sách CV của tài khoản, tối đa 20 tin từ API tìm việc công khai và trang đầu gồm tối đa năm hồ sơ đã nộp. Giao diện lọc danh sách tin đã tải theo cấp bậc khi người dùng chọn bộ lọc. Danh sách trên trang này lấy từ truy vấn việc làm công khai. Luồng xếp hạng theo nội dung CV được mô tả ở mục 2.3.17.
+
+Khi ứng viên chọn một thẻ việc làm, ứng dụng truy vấn thông tin chi tiết và mở khung xem. Từ các khu vực hồ sơ và CV, người dùng có thể đi đến các trang chức năng tương ứng.
+
+\vspace{6pt}
+\noindent\textbf{Chức năng dành cho nhà tuyển dụng}
+
+\subsubsection{Chức năng tổng quan nhà tuyển dụng}
+
+\noindent\textbf{Mục đích}
+
+Cho phép nhà tuyển dụng theo dõi tình hình tin tuyển dụng và hồ sơ ứng tuyển của doanh nghiệp đang chọn.
+
+\noindent\textbf{Giao diện}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\parbox{0.92\textwidth}{\centering\vspace{1.2cm}\textit{[Vị trí chèn ảnh giao diện: Trang tổng quan nhà tuyển dụng]}\vspace{1.2cm}}}
+    \caption{Giao diện trang tổng quan nhà tuyển dụng}
+    \label{fig:ui-2-3-26}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|}
+        \hline
+        \textbf{STT} & \textbf{Loại điều khiển} & \textbf{Giá trị mặc định} & \textbf{Lưu ý} \\
+        \hline
+        1 & Thông tin doanh nghiệp & Doanh nghiệp đang chọn & Hiển thị doanh nghiệp và trạng thái xác minh. \\
+        \hline
+        2 & Thẻ chỉ số &  & Hiển thị tin đang mở, hồ sơ mới, hồ sơ phỏng vấn và hồ sơ đã tuyển. \\
+        \hline
+        3 & Biểu đồ &  & Hiển thị xu hướng nộp hồ sơ và phân bố trạng thái. \\
+        \hline
+        4 & Danh sách gần đây &  & Xem nhanh tin và ứng viên gần đây của doanh nghiệp. \\
+        \hline
+        5 & Nút xem thêm và làm mới &  & Mở trang quản lý chi tiết hoặc tải lại danh sách. \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Các thành phần trong giao diện tổng quan nhà tuyển dụng}
+    \label{tab:ui-2-3-26}
+\end{table}
+
+\noindent\textbf{Dữ liệu được dùng}
+
+Bảng mô tả dữ liệu dùng để tải trang tổng quan. Thao tác đổi trạng thái hồ sơ từ danh sách gần đây dùng luồng và bảng dữ liệu ở mục 2.3.14.
+
+\begin{table}[H]
+    \centering
+    \fontsize{10}{12}\selectfont
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.25}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|>{\centering\arraybackslash}p{1.0cm}|>{\raggedright\arraybackslash}p{6.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{2.0cm}|}
+        \hline
+        \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
+        \hline
+        1 & \texttt{companies} / \texttt{company\_memberships} &  &  &  & X \\
+        \hline
+        2 & \texttt{job\_postings} &  &  &  & X \\
+        \hline
+        3 & \texttt{applications} &  &  &  & X \\
+        \hline
+        4 & \texttt{users} &  &  &  & X \\
+        \hline
+        5 & \texttt{media\_files} &  &  &  & X \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Từ điển dữ liệu chức năng tổng quan nhà tuyển dụng}
+    \label{tab:data-2-3-26}
+\end{table}
+
+\noindent\textbf{Cách xử lý và sơ đồ hoạt động}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_26_tong_quan_nha_tuyen_dung.png}
+    \caption{Sơ đồ hoạt động chức năng Tổng quan nhà tuyển dụng}
+    \label{fig:act-2-3-26}
+\end{figure}
+
+Ứng dụng truy vấn các doanh nghiệp của nhà tuyển dụng và dùng doanh nghiệp đang chọn. Nếu lựa chọn không còn hợp lệ, giao diện chọn doanh nghiệp đầu tiên trong danh sách. Nếu tài khoản chưa có doanh nghiệp, trang hiển thị lựa chọn tạo doanh nghiệp hoặc xem lời mời.
+
+Với doanh nghiệp hợp lệ, ứng dụng tải tin và hồ sơ của doanh nghiệp rồi tổng hợp các chỉ số từ dữ liệu nhận được. Biểu đồ xu hướng đếm hồ sơ theo tháng dựa trên ngày nộp nếu có dữ liệu ngày nộp. Khi không có dữ liệu ngày nộp, giao diện hiện dãy giá trị mẫu. Người dùng có thể mở danh sách chi tiết hoặc thao tác với hồ sơ gần đây theo quyền của mình.
+
+
+
+
+
