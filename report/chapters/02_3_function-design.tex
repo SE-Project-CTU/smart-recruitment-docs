@@ -11,6 +11,7 @@ Khi API trả lỗi nghiệp vụ hoặc lỗi xác thực, phản hồi JSON g�
 \vspace{6pt}
 \noindent\textbf{Nhóm chức năng dùng chung cho Ứng viên và Nhà tuyển dụng/Doanh nghiệp}
 
+\FloatBarrier
 \subsubsection{Chức năng đăng ký tài khoản}
 
 \noindent\textbf{Mục đích}
@@ -19,14 +20,14 @@ Cho phép người dùng tạo tài khoản với vai trò Ứng viên hoặc Nh
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_01.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_01.png}
     \caption{Giao diện đăng ký tài khoản}
     \label{fig:ui-2-3-1}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -60,7 +61,7 @@ Cho phép người dùng tạo tài khoản với vai trò Ứng viên hoặc Nh
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -86,9 +87,9 @@ Cho phép người dùng tạo tài khoản với vai trò Ứng viên hoặc Nh
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_01_dang_ky_tai_khoan.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_01_dang_ky_tai_khoan.png}
     \caption{Sơ đồ hoạt động chức năng Đăng ký tài khoản}
     \label{fig:act-2-3-1}
 \end{figure}
@@ -97,6 +98,7 @@ Với đăng ký bằng mật khẩu, ứng dụng kiểm tra điều khoản v�
 
 Với Google, ứng dụng mở cửa sổ xác thực Firebase và gửi mã định danh Firebase cùng vai trò đã chọn. Máy chủ xác minh mã, tìm tài khoản theo email và tạo tài khoản nếu chưa có. Khi xác thực thành công, máy chủ cấp phiên truy cập và ứng dụng chuyển về trang chủ.
 
+\FloatBarrier
 \subsubsection{Chức năng đăng nhập, làm mới phiên và đăng xuất}
 
 \noindent\textbf{Mục đích}
@@ -105,14 +107,14 @@ Xác thực tài khoản, cấp thông tin phiên truy cập và cho phép ngư�
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_02.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_02.png}
     \caption{Giao diện đăng nhập, làm mới phiên và đăng xuất}
     \label{fig:ui-2-3-2}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -142,7 +144,7 @@ Xác thực tài khoản, cấp thông tin phiên truy cập và cho phép ngư�
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -168,9 +170,9 @@ Xác thực tài khoản, cấp thông tin phiên truy cập và cho phép ngư�
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_02_dang_nhap_lam_moi_phien_dang_xuat.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_02_dang_nhap_lam_moi_phien_dang_xuat.png}
     \caption{Sơ đồ hoạt động chức năng Đăng nhập và quản lý phiên}
     \label{fig:act-2-3-2}
 \end{figure}
@@ -179,6 +181,7 @@ Khi đăng nhập bằng mật khẩu, máy chủ tìm tài khoản theo email, 
 
 Khi xác thực thành công, máy chủ cấp access token và đặt refresh token trong cookie HttpOnly. Cơ sở dữ liệu lưu giá trị băm của refresh token. Ứng dụng tự yêu cầu làm mới phiên khi nhận lỗi xác thực phù hợp. Máy chủ kiểm tra token hiện tại, thu hồi token cũ và cấp token mới. Khi người dùng đăng xuất, ứng dụng yêu cầu thu hồi phiên hiện tại và máy chủ xóa cookie. API cũng hỗ trợ thu hồi toàn bộ phiên khi có yêu cầu.
 
+\FloatBarrier
 \subsubsection{Chức năng quản lý thông tin tài khoản và đổi mật khẩu}
 
 \noindent\textbf{Mục đích}
@@ -187,14 +190,14 @@ Cho phép người dùng đã đăng nhập xem và cập nhật thông tin cá 
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_03.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_03.png}
     \caption{Giao diện quản lý thông tin tài khoản và đổi mật khẩu}
     \label{fig:ui-2-3-3}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -226,7 +229,7 @@ Cho phép người dùng đã đăng nhập xem và cập nhật thông tin cá 
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -252,9 +255,9 @@ Cho phép người dùng đã đăng nhập xem và cập nhật thông tin cá 
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_03_quan_ly_thong_tin_tai_khoan_doi_mat_khau.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_03_quan_ly_thong_tin_tai_khoan_doi_mat_khau.png}
     \caption{Sơ đồ hoạt động chức năng Quản lý thông tin tài khoản}
     \label{fig:act-2-3-3}
 \end{figure}
@@ -263,6 +266,7 @@ Máy chủ xác định tài khoản từ phiên đăng nhập và trả dữ li
 
 Khi đổi mật khẩu, giao diện kiểm tra hai lần nhập mật khẩu mới có trùng nhau hay không. Máy chủ xác minh mật khẩu hiện tại, kiểm tra mật khẩu mới và lưu giá trị đã băm. Khi tùy chọn thu hồi được bật, hệ thống thu hồi toàn bộ refresh token chưa thu hồi của tài khoản.
 
+\FloatBarrier
 \subsubsection{Chức năng tải lên và quản lý tệp đa phương tiện}
 
 \noindent\textbf{Mục đích}
@@ -273,28 +277,28 @@ Cung cấp khả năng tải và quản lý ảnh hoặc tệp PDF được dùn
 
 Các điều khiển tải tệp nằm trong trang hồ sơ, biểu mẫu doanh nghiệp, trình biên soạn CV và hộp thoại ứng tuyển.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_04_a.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_04_a.png}
     \caption{Giao diện chọn và cắt ảnh đại diện}
     \label{fig:ui-2-3-4-a}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_04_b.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_04_b.png}
     \caption{Giao diện tải logo doanh nghiệp}
     \label{fig:ui-2-3-4-b}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_04_c.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_04_c.png}
     \caption{Giao diện chọn tệp PDF khi ứng tuyển}
     \label{fig:ui-2-3-4-c}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -320,7 +324,7 @@ Các điều khiển tải tệp nằm trong trang hồ sơ, biểu mẫu doanh 
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -348,9 +352,9 @@ Các điều khiển tải tệp nằm trong trang hồ sơ, biểu mẫu doanh 
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_04_tai_len_quan_ly_tep_da_phuong_tien.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_04_tai_len_quan_ly_tep_da_phuong_tien.png}
     \caption{Sơ đồ hoạt động chức năng Tải lên và quản lý tệp}
     \label{fig:act-2-3-4}
 \end{figure}
@@ -362,6 +366,7 @@ Khi nhận yêu cầu xóa, máy chủ kiểm tra quyền thao tác và những 
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho Ứng viên}
 
+\FloatBarrier
 \subsubsection{Chức năng duyệt mẫu CV và tạo CV}
 
 \noindent\textbf{Mục đích}
@@ -370,14 +375,14 @@ Cho phép ứng viên xem các mẫu CV đang hoạt động, xem trước và k
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_05.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_05.png}
     \caption{Giao diện duyệt mẫu CV}
     \label{fig:ui-2-3-5}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -405,7 +410,7 @@ Cho phép ứng viên xem các mẫu CV đang hoạt động, xem trước và k
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -429,15 +434,16 @@ Cho phép ứng viên xem các mẫu CV đang hoạt động, xem trước và k
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_05_duyet_mau_cv_tao_cv.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_05_duyet_mau_cv_tao_cv.png}
     \caption{Sơ đồ hoạt động chức năng Duyệt mẫu CV và tạo CV}
     \label{fig:act-2-3-5}
 \end{figure}
 
 API trả các mẫu đang hoạt động theo từ khóa và tham số phân trang. Khi ứng viên chọn mẫu, giao diện mở hộp thoại đặt tiêu đề. Máy chủ kiểm tra vai trò và trạng thái của mẫu, sao chép nội dung và bố cục mặc định, sau đó tạo CV và phiên bản ban đầu trong cùng một giao dịch. Sau khi tạo thành công, ứng dụng chuyển sang trình biên soạn của CV mới.
 
+\FloatBarrier
 \subsubsection{Chức năng biên soạn và quản lý CV}
 
 \noindent\textbf{Mục đích}
@@ -446,14 +452,14 @@ Cho phép ứng viên xem danh sách CV, chỉnh sửa nội dung và thiết k�
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_06.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_06.png}
     \caption{Giao diện biên soạn và quản lý CV}
     \label{fig:ui-2-3-6}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -489,7 +495,7 @@ Cho phép ứng viên xem danh sách CV, chỉnh sửa nội dung và thiết k�
 
 Thao tác xóa CV chỉ cập nhật thời điểm xóa. Bảng thứ hai mô tả các thao tác của tác vụ dọn dữ liệu chạy riêng.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -513,7 +519,7 @@ Thao tác xóa CV chỉ cập nhật thời điểm xóa. Bảng thứ hai mô t
     \label{tab:data-2-3-6-a}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -541,9 +547,9 @@ Thao tác xóa CV chỉ cập nhật thời điểm xóa. Bảng thứ hai mô t
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_06_bien_soan_quan_ly_cv.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_06_bien_soan_quan_ly_cv.png}
     \caption{Sơ đồ hoạt động chức năng Biên soạn và quản lý CV}
     \label{fig:act-2-3-6}
 \end{figure}
@@ -555,6 +561,7 @@ API danh sách CV hỗ trợ lọc theo trạng thái hiển thị, ngôn ngữ 
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho Quản trị viên}
 
+\FloatBarrier
 \subsubsection{Chức năng quản lý thư viện mẫu CV}
 
 \noindent\textbf{Mục đích}
@@ -563,14 +570,14 @@ Cho phép Admin duy trì mẫu CV dùng làm dữ liệu khởi tạo cho ứng 
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_07.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_07.png}
     \caption{Giao diện quản lý thư viện mẫu CV}
     \label{fig:ui-2-3-7}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -600,7 +607,7 @@ Cho phép Admin duy trì mẫu CV dùng làm dữ liệu khởi tạo cho ứng 
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -622,9 +629,9 @@ Cho phép Admin duy trì mẫu CV dùng làm dữ liệu khởi tạo cho ứng 
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_07_quan_ly_thu_vien_mau_cv.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_07_quan_ly_thu_vien_mau_cv.png}
     \caption{Sơ đồ hoạt động chức năng Quản lý mẫu CV}
     \label{fig:act-2-3-7}
 \end{figure}
@@ -636,6 +643,7 @@ API quản trị còn hỗ trợ tạo mẫu và cập nhật mã, ảnh thu nh�
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho Ứng viên}
 
+\FloatBarrier
 \subsubsection{Chức năng tìm kiếm và xem chi tiết việc làm}
 
 \noindent\textbf{Mục đích}
@@ -644,14 +652,14 @@ Cho phép khách truy cập và ứng viên khám phá các vị trí tuyển d�
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_08.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_08.png}
     \caption{Giao diện tìm kiếm và xem chi tiết việc làm}
     \label{fig:ui-2-3-8}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -681,7 +689,7 @@ Cho phép khách truy cập và ứng viên khám phá các vị trí tuyển d�
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -709,9 +717,9 @@ Cho phép khách truy cập và ứng viên khám phá các vị trí tuyển d�
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_08_tim_kiem_xem_chi_tiet_viec_lam.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_08_tim_kiem_xem_chi_tiet_viec_lam.png}
     \caption{Sơ đồ hoạt động chức năng Tìm kiếm việc làm}
     \label{fig:act-2-3-8}
 \end{figure}
@@ -720,6 +728,7 @@ Cho phép khách truy cập và ứng viên khám phá các vị trí tuyển d�
 
 API còn nhận mã doanh nghiệp hoặc số năm kinh nghiệm chính xác. Số năm cụ thể và nhóm kinh nghiệm được dùng theo từng chế độ lọc. Khi người dùng chọn một tin, ứng dụng mở khung chi tiết và truy vấn dữ liệu tương ứng.
 
+\FloatBarrier
 \subsubsection{Chức năng lưu và bỏ lưu tin tuyển dụng}
 
 \noindent\textbf{Mục đích}
@@ -728,14 +737,14 @@ Cho phép ứng viên lưu tin quan tâm để xem lại và quản lý danh sá
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_09.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_09.png}
     \caption{Giao diện lưu và quản lý tin tuyển dụng đã lưu}
     \label{fig:ui-2-3-9}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -759,7 +768,7 @@ Cho phép ứng viên lưu tin quan tâm để xem lại và quản lý danh sá
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -783,9 +792,9 @@ Cho phép ứng viên lưu tin quan tâm để xem lại và quản lý danh sá
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_09_luu_bo_luu_tin_tuyen_dung.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_09_luu_bo_luu_tin_tuyen_dung.png}
     \caption{Sơ đồ hoạt động chức năng Lưu việc làm}
     \label{fig:act-2-3-9}
 \end{figure}
@@ -795,6 +804,7 @@ Cho phép ứng viên lưu tin quan tâm để xem lại và quản lý danh sá
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho Nhà tuyển dụng/Doanh nghiệp}
 
+\FloatBarrier
 \subsubsection{Chức năng đăng và quản lý tin tuyển dụng}
 
 \noindent\textbf{Mục đích}
@@ -803,21 +813,21 @@ Cho phép Recruiter thuộc doanh nghiệp đã xác minh tạo, cập nhật v�
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_10_a.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_10_a.png}
     \caption{Giao diện đăng và quản lý tin tuyển dụng (thông tin công việc)}
     \label{fig:ui-2-3-10-a}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_10_b.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_10_b.png}
     \caption{Giao diện đăng và quản lý tin tuyển dụng (trọng số đánh giá ứng viên)}
     \label{fig:ui-2-3-10-b}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -851,7 +861,7 @@ Cho phép Recruiter thuộc doanh nghiệp đã xác minh tạo, cập nhật v�
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -883,9 +893,9 @@ Cho phép Recruiter thuộc doanh nghiệp đã xác minh tạo, cập nhật v�
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_10_dang_quan_ly_tin_tuyen_dung.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_10_dang_quan_ly_tin_tuyen_dung.png}
     \caption{Sơ đồ hoạt động chức năng Quản lý tin tuyển dụng}
     \label{fig:act-2-3-10}
 \end{figure}
@@ -897,6 +907,7 @@ Khi nhà tuyển dụng sửa ngành nghề hoặc kỹ năng, các liên kết 
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho ứng viên}
 
+\FloatBarrier
 \subsubsection{Chức năng ứng tuyển và theo dõi hồ sơ}
 
 \noindent\textbf{Mục đích}
@@ -905,14 +916,14 @@ Cho phép ứng viên nộp hồ sơ cho tin còn hiệu lực, theo dõi tiến
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_11.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_11.png}
     \caption{Giao diện ứng tuyển và theo dõi hồ sơ}
     \label{fig:ui-2-3-11}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -944,7 +955,7 @@ Cho phép ứng viên nộp hồ sơ cho tin còn hiệu lực, theo dõi tiến
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -980,9 +991,9 @@ Cho phép ứng viên nộp hồ sơ cho tin còn hiệu lực, theo dõi tiến
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_11_ung_tuyen_theo_doi_ho_so.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_11_ung_tuyen_theo_doi_ho_so.png}
     \caption{Sơ đồ hoạt động chức năng Ứng tuyển và theo dõi hồ sơ}
     \label{fig:act-2-3-11}
 \end{figure}
@@ -996,6 +1007,7 @@ Hệ thống lưu hồ sơ và lịch sử ban đầu với trạng thái \textt
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho Nhà tuyển dụng/Doanh nghiệp}
 
+\FloatBarrier
 \subsubsection{Chức năng quản lý doanh nghiệp và thành viên}
 
 \noindent\textbf{Mục đích}
@@ -1004,28 +1016,28 @@ Cho phép nhà tuyển dụng tạo và quản lý hồ sơ doanh nghiệp, mờ
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_12a.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_12a.png}
     \caption{Giao diện quản lý doanh nghiệp (tab tổng quan)}
     \label{fig:ui-2-3-12-a}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_12b_doi_ngu.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_12b_doi_ngu.png}
     \caption{Giao diện quản lý doanh nghiệp (tab đội ngũ tuyển dụng)}
     \label{fig:ui-2-3-12-b}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_12c_chinh_sua.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_12c_chinh_sua.png}
     \caption{Giao diện quản lý doanh nghiệp (tab cập nhật thông tin)}
     \label{fig:ui-2-3-12-c}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1057,7 +1069,7 @@ Cho phép nhà tuyển dụng tạo và quản lý hồ sơ doanh nghiệp, mờ
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1089,9 +1101,9 @@ Cho phép nhà tuyển dụng tạo và quản lý hồ sơ doanh nghiệp, mờ
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_12_quan_ly_doanh_nghiep_thanh_vien.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_12_quan_ly_doanh_nghiep_thanh_vien.png}
     \caption{Sơ đồ hoạt động chức năng Quản lý doanh nghiệp và thành viên}
     \label{fig:act-2-3-12}
 \end{figure}
@@ -1105,6 +1117,7 @@ Chủ sở hữu có thể chuyển quyền cho thành viên đủ điều kiệ
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho khách truy cập, ứng viên và nhà tuyển dụng}
 
+\FloatBarrier
 \subsubsection{Chức năng khám phá, theo dõi doanh nghiệp và danh sách tuyển dụng}
 
 \noindent\textbf{Mục đích}
@@ -1115,21 +1128,21 @@ Giúp người dùng tìm hiểu thông tin công khai của doanh nghiệp, xem
 
 Giao diện gồm trang chi tiết doanh nghiệp và danh sách doanh nghiệp đã theo dõi của ứng viên.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_13_a.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_13_a.png}
     \caption{Giao diện chi tiết doanh nghiệp và việc đang tuyển}
     \label{fig:ui-2-3-13-a}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_13_b.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_13_b.png}
     \caption{Giao diện danh sách doanh nghiệp đã theo dõi}
     \label{fig:ui-2-3-13-b}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1157,7 +1170,7 @@ Giao diện gồm trang chi tiết doanh nghiệp và danh sách doanh nghiệp 
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1189,9 +1202,9 @@ Giao diện gồm trang chi tiết doanh nghiệp và danh sách doanh nghiệp 
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_13_kham_pha_theo_doi_doanh_nghiep.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_13_kham_pha_theo_doi_doanh_nghiep.png}
     \caption{Sơ đồ hoạt động chức năng Khám phá doanh nghiệp}
     \label{fig:act-2-3-13}
 \end{figure}
@@ -1203,6 +1216,7 @@ Nhà tuyển dụng đủ điều kiện có thể gửi yêu cầu gia nhập t
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho Nhà tuyển dụng/Doanh nghiệp}
 
+\FloatBarrier
 \subsubsection{Chức năng quản lý ứng viên theo tin tuyển dụng}
 
 \noindent\textbf{Mục đích}
@@ -1211,14 +1225,14 @@ Cho phép Recruiter thuộc doanh nghiệp xem hồ sơ đã nhận, đọc CV/t
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_14.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_14.png}
     \caption{Giao diện quản lý ứng viên theo tin tuyển dụng}
     \label{fig:ui-2-3-14}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1246,7 +1260,7 @@ Cho phép Recruiter thuộc doanh nghiệp xem hồ sơ đã nhận, đọc CV/t
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1278,9 +1292,9 @@ Cho phép Recruiter thuộc doanh nghiệp xem hồ sơ đã nhận, đọc CV/t
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_14_quan_ly_ung_vien_theo_tin.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_14_quan_ly_ung_vien_theo_tin.png}
     \caption{Sơ đồ hoạt động chức năng Quản lý ứng viên}
     \label{fig:act-2-3-14}
 \end{figure}
@@ -1292,6 +1306,7 @@ Khi hồ sơ chuyển sang \texttt{Offered} hoặc \texttt{Hired}, hệ thống 
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho Quản trị viên}
 
+\FloatBarrier
 \subsubsection{Chức năng xác minh doanh nghiệp và kiểm duyệt tin tuyển dụng}
 
 \noindent\textbf{Mục đích}
@@ -1300,28 +1315,28 @@ Cho phép quản trị viên xác minh doanh nghiệp, xét duyệt tin đang ch
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_15_a.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_15_a.png}
     \caption{Giao diện danh sách và chi tiết xác minh doanh nghiệp}
     \label{fig:ui-2-3-15-a}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_15_b.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_15_b.png}
     \caption{Giao diện danh sách kiểm duyệt tin tuyển dụng}
     \label{fig:ui-2-3-15-b}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_15_b_modal_dong_tin.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_15_b_modal_dong_tin.png}
     \caption{Giao diện hộp thoại đóng tin tuyển dụng}
     \label{fig:ui-2-3-15-c}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1349,7 +1364,7 @@ Cho phép quản trị viên xác minh doanh nghiệp, xét duyệt tin đang ch
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1375,9 +1390,9 @@ Cho phép quản trị viên xác minh doanh nghiệp, xét duyệt tin đang ch
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_15_xac_minh_doanh_nghiep_kiem_duyet_tin.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_15_xac_minh_doanh_nghiep_kiem_duyet_tin.png}
     \caption{Sơ đồ hoạt động chức năng Kiểm duyệt}
     \label{fig:act-2-3-15}
 \end{figure}
@@ -1389,6 +1404,7 @@ Khi kiểm duyệt tin đang \texttt{PendingReview}, quản trị viên có th�
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho ứng viên có hỗ trợ trí tuệ nhân tạo}
 
+\FloatBarrier
 \subsubsection{Chức năng phân tích mức độ phù hợp giữa CV và tin tuyển dụng}
 
 \noindent\textbf{Mục đích}
@@ -1397,14 +1413,14 @@ Cung cấp thông tin hỗ trợ ứng viên đánh giá mức độ đáp ứng
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_16.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_16.png}
     \caption{Giao diện phân tích mức độ phù hợp CV--việc làm}
     \label{fig:ui-2-3-16}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1432,7 +1448,7 @@ Cung cấp thông tin hỗ trợ ứng viên đánh giá mức độ đáp ứng
 
 \texttt{cv\_versions} và các embedding đã lưu được truy vấn theo nguồn dữ liệu và tham số của API. Với luồng trên giao diện, văn bản CV được lấy từ trình biên soạn.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1458,9 +1474,9 @@ Cung cấp thông tin hỗ trợ ứng viên đánh giá mức độ đáp ứng
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_16_phan_tich_muc_do_phu_hop_cv_viec_lam.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_16_phan_tich_muc_do_phu_hop_cv_viec_lam.png}
     \caption{Sơ đồ hoạt động chức năng Phân tích mức độ phù hợp}
     \label{fig:act-2-3-16}
 \end{figure}
@@ -1469,6 +1485,7 @@ Cung cấp thông tin hỗ trợ ứng viên đánh giá mức độ đáp ứng
 
 Bộ máy so khớp tính điểm theo dữ liệu CV và yêu cầu công việc. Khi có đủ embedding tương ứng, hệ thống dùng thêm độ tương đồng ngữ nghĩa. Gemini hỗ trợ diễn giải kết quả. Nếu dịch vụ gặp lỗi, hệ thống vẫn có thể trả điểm và nhận xét dự phòng. Việc ghi \texttt{ai\_match\_results} thuộc luồng nộp hồ sơ bằng CV trực tuyến tại mục 2.3.11.
 
+\FloatBarrier
 \subsubsection{Chức năng gợi ý việc làm phù hợp}
 
 \noindent\textbf{Mục đích}
@@ -1479,14 +1496,14 @@ Bộ máy so khớp tính điểm theo dữ liệu CV và yêu cầu công việ
 
 Tab gợi ý trong trình biên soạn CV hiển thị kết quả từ API xếp hạng tức thời. Trang Việc làm phù hợp độc lập hiện dùng dữ liệu mẫu.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_17.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_17.png}
     \caption{Giao diện tab gợi ý việc làm trong trình biên soạn CV}
     \label{fig:ui-2-3-17}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1512,7 +1529,7 @@ Tab gợi ý trong trình biên soạn CV hiển thị kết quả từ API xế
 
 Luồng xếp hạng nhận văn bản từ giao diện và có thể nhận định danh phiên bản CV khi gọi API. Luồng nền lưu kết quả để truy vấn lại.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1536,7 +1553,7 @@ Luồng xếp hạng nhận văn bản từ giao diện và có thể nhận đ�
     \label{tab:data-2-3-17-a}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1566,9 +1583,9 @@ Luồng xếp hạng nhận văn bản từ giao diện và có thể nhận đ�
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_17_goi_y_viec_lam_phu_hop.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_17_goi_y_viec_lam_phu_hop.png}
     \caption{Sơ đồ hoạt động chức năng Gợi ý việc làm}
     \label{fig:act-2-3-17}
 \end{figure}
@@ -1577,6 +1594,7 @@ Khi mở tab hoặc bấm làm mới, ứng dụng gửi văn bản của CV hi�
 
 API làm mới gợi ý nền xử lý riêng. Máy chủ kiểm tra thời gian chờ giữa các lần làm mới và tạo embedding từ phiên bản CV nếu cần. Sau đó, tác vụ Hangfire tìm tin tương tự, chấm lại và thêm hoặc cập nhật gợi ý. API truy vấn các gợi ý đã lưu của ứng viên hỗ trợ phân trang và mặc định lấy kết quả từ 50 điểm trở lên.
 
+\FloatBarrier
 \subsubsection{Chức năng AI hỗ trợ cải thiện nội dung CV}
 
 \noindent\textbf{Mục đích}
@@ -1585,14 +1603,14 @@ API làm mới gợi ý nền xử lý riêng. Máy chủ kiểm tra thời gian
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_18.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_18.png}
     \caption{Giao diện AI hỗ trợ cải thiện nội dung CV}
     \label{fig:ui-2-3-18}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1622,7 +1640,7 @@ API làm mới gợi ý nền xử lý riêng. Máy chủ kiểm tra thời gian
 
 Nội dung các mục CV được lấy từ trạng thái đang biên soạn. Khi có mã tin mục tiêu, máy chủ có thể truy vấn tin để bổ sung ngữ cảnh.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1642,9 +1660,9 @@ Nội dung các mục CV được lấy từ trạng thái đang biên soạn. K
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_18_ai_ho_tro_cai_thien_noi_dung_cv.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_18_ai_ho_tro_cai_thien_noi_dung_cv.png}
     \caption{Sơ đồ hoạt động chức năng AI hỗ trợ cải thiện CV}
     \label{fig:act-2-3-18}
 \end{figure}
@@ -1653,6 +1671,7 @@ Nội dung các mục CV được lấy từ trạng thái đang biên soạn. K
 
 Ứng dụng trình bày nội dung đề xuất để ứng viên so sánh, áp dụng hoặc bỏ qua. Kết quả áp dụng được đưa vào trình biên soạn và được lưu khi ứng viên thực hiện thao tác lưu CV. Backend còn cung cấp API xử lý từng yêu cầu và truyền phản hồi qua Server-Sent Events.
 
+\FloatBarrier
 \subsubsection{Chức năng quản lý hội thoại AI}
 
 \noindent\textbf{Mục đích}
@@ -1665,7 +1684,7 @@ Phạm vi chức năng hiện tại là API dành cho ứng viên. Giao diện h
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1687,9 +1706,9 @@ Phạm vi chức năng hiện tại là API dành cho ứng viên. Giao diện h
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_19_quan_ly_hoi_thoai_ai.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_19_quan_ly_hoi_thoai_ai.png}
     \caption{Sơ đồ hoạt động chức năng Quản lý hội thoại AI}
     \label{fig:act-2-3-19}
 \end{figure}
@@ -1701,6 +1720,7 @@ Khi nhận tin nhắn hợp lệ, máy chủ chuẩn bị tin nhắn người d�
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho Quản trị viên}
 
+\FloatBarrier
 \subsubsection{Chức năng quản lý trạng thái tài khoản người dùng}
 
 \noindent\textbf{Mục đích}
@@ -1709,14 +1729,14 @@ Cho phép quản trị viên tìm kiếm tài khoản, khóa tài khoản vi ph�
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_20.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_20.png}
     \caption{Giao diện quản lý tài khoản người dùng}
     \label{fig:ui-2-3-20}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1744,7 +1764,7 @@ Cho phép quản trị viên tìm kiếm tài khoản, khóa tài khoản vi ph�
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1768,9 +1788,9 @@ Cho phép quản trị viên tìm kiếm tài khoản, khóa tài khoản vi ph�
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_20_quan_ly_trang_thai_tai_khoan.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_20_quan_ly_trang_thai_tai_khoan.png}
     \caption{Sơ đồ hoạt động chức năng Quản lý tài khoản}
     \label{fig:act-2-3-20}
 \end{figure}
@@ -1779,6 +1799,7 @@ Quản trị viên truy vấn tài khoản theo từ khóa, vai trò hoặc tr�
 
 Máy chủ từ chối yêu cầu chuyển sang trạng thái hiện tại và bảo vệ tài khoản quản trị đang hoạt động cuối cùng khỏi bị khóa hoặc vô hiệu hóa. Khi chuyển sang \texttt{Locked} hoặc \texttt{Inactive}, máy chủ thu hồi toàn bộ refresh token chưa thu hồi của người dùng.
 
+\FloatBarrier
 \subsubsection{Chức năng quản lý danh mục ngành nghề, kỹ năng và địa điểm}
 
 \noindent\textbf{Mục đích}
@@ -1787,28 +1808,28 @@ Cho phép Admin duy trì dữ liệu nền được dùng trong CV, tin tuyển 
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_21_a.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_21_a.png}
     \caption{Giao diện quản lý nhóm ngành và ngành nghề}
     \label{fig:ui-2-3-21-a}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_21_b.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_21_b.png}
     \caption{Giao diện quản lý kỹ năng}
     \label{fig:ui-2-3-21-b}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_21_c.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_21_c.png}
     \caption{Giao diện quản lý tỉnh, thành phố và phường, xã}
     \label{fig:ui-2-3-21-c}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1836,7 +1857,7 @@ Cho phép Admin duy trì dữ liệu nền được dùng trong CV, tin tuyển 
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1864,15 +1885,16 @@ Cho phép Admin duy trì dữ liệu nền được dùng trong CV, tin tuyển 
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_21_quan_ly_danh_muc.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_21_quan_ly_danh_muc.png}
     \caption{Sơ đồ hoạt động chức năng Quản lý danh mục}
     \label{fig:act-2-3-21}
 \end{figure}
 
 Quản trị viên tìm kiếm, lọc và phân trang theo các tiêu chí của từng danh mục. Khi thêm hoặc cập nhật, hệ thống kiểm tra tên, mã nếu loại danh mục có mã, các ràng buộc duy nhất và quan hệ với nhóm cha. Phường hoặc xã phải gắn với tỉnh hoặc thành phố hợp lệ. Khi tắt một mục, hệ thống lưu trạng thái mới để loại mục đó khỏi truy vấn công khai và giữ lại bản ghi cho các quan hệ đã có.
 
+\FloatBarrier
 \subsubsection{Chức năng thống kê tổng quan quản trị}
 
 \noindent\textbf{Mục đích}
@@ -1881,14 +1903,14 @@ Cung cấp cho quản trị viên số liệu tổng hợp về người dùng, 
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_22.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_22.png}
     \caption{Giao diện thống kê tổng quan quản trị}
     \label{fig:ui-2-3-22}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1912,7 +1934,7 @@ Cung cấp cho quản trị viên số liệu tổng hợp về người dùng, 
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -1938,9 +1960,9 @@ Cung cấp cho quản trị viên số liệu tổng hợp về người dùng, 
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_22_thong_ke_tong_quan_quan_tri.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_22_thong_ke_tong_quan_quan_tri.png}
     \caption{Sơ đồ hoạt động chức năng Thống kê quản trị}
     \label{fig:act-2-3-22}
 \end{figure}
@@ -1952,6 +1974,7 @@ Giao diện dùng các số lượng theo trạng thái để vẽ biểu đồ 
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho người dùng hệ thống}
 
+\FloatBarrier
 \subsubsection{Chức năng thông báo}
 
 \noindent\textbf{Mục đích}
@@ -1960,21 +1983,21 @@ Giúp người dùng nhận và quản lý thông báo nghiệp vụ. Quản tr�
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_23_a.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_23_a.png}
     \caption{Giao diện trung tâm thông báo}
     \label{fig:ui-2-3-23-a}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_23_b.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_23_b.png}
     \caption{Giao diện hộp thoại phát cảnh báo của quản trị viên}
     \label{fig:ui-2-3-23-b}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -2004,7 +2027,7 @@ Giúp người dùng nhận và quản lý thông báo nghiệp vụ. Quản tr�
 
 Các nghiệp vụ nguồn ghi thông báo khi có sự kiện liên quan. Các bảng dưới đây mô tả riêng thao tác trong trung tâm thông báo và thao tác phát cảnh báo.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -2022,7 +2045,7 @@ Các nghiệp vụ nguồn ghi thông báo khi có sự kiện liên quan. Các 
     \label{tab:data-2-3-23-a}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -2044,9 +2067,9 @@ Các nghiệp vụ nguồn ghi thông báo khi có sự kiện liên quan. Các 
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_23_thong_bao.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_23_thong_bao.png}
     \caption{Sơ đồ hoạt động chức năng Thông báo}
     \label{fig:act-2-3-23}
 \end{figure}
@@ -2060,6 +2083,7 @@ Máy chủ lưu thông báo cho người nhận trước khi phát sự kiện q
 \vspace{6pt}
 \noindent\textbf{Chức năng công khai dùng trong biểu mẫu và bộ lọc}
 
+\FloatBarrier
 \subsubsection{Chức năng cung cấp danh mục ngành nghề, kỹ năng và địa điểm công khai}
 
 \noindent\textbf{Mục đích}
@@ -2068,14 +2092,14 @@ Cung cấp nhóm ngành, ngành nghề, kỹ năng chuẩn hóa và địa đi�
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_24.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_24.png}
     \caption{Giao diện chọn danh mục ngành nghề, kỹ năng và địa điểm}
     \label{fig:ui-2-3-24}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -2099,7 +2123,7 @@ Cung cấp nhóm ngành, ngành nghề, kỹ năng chuẩn hóa và địa đi�
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -2127,9 +2151,9 @@ Cung cấp nhóm ngành, ngành nghề, kỹ năng chuẩn hóa và địa đi�
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_24_danh_muc_cong_khai.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_24_danh_muc_cong_khai.png}
     \caption{Sơ đồ hoạt động chức năng Danh mục công khai}
     \label{fig:act-2-3-24}
 \end{figure}
@@ -2139,6 +2163,7 @@ Cung cấp nhóm ngành, ngành nghề, kỹ năng chuẩn hóa và địa đi�
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho ứng viên}
 
+\FloatBarrier
 \subsubsection{Chức năng tổng quan ứng viên}
 
 \noindent\textbf{Mục đích}
@@ -2147,21 +2172,21 @@ Cho phép ứng viên xem nhanh việc làm đang tuyển, hồ sơ đã nộp v
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_25_a.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_25_a.png}
     \caption{Giao diện trang tổng quan ứng viên (thống kê nhanh và việc làm gợi ý)}
     \label{fig:ui-2-3-25-a}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_25_b.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_25_b.png}
     \caption{Giao diện trang tổng quan ứng viên (theo dõi hồ sơ và danh sách CV)}
     \label{fig:ui-2-3-25-b}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -2189,7 +2214,7 @@ Cho phép ứng viên xem nhanh việc làm đang tuyển, hồ sơ đã nộp v
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -2217,9 +2242,9 @@ Cho phép ứng viên xem nhanh việc làm đang tuyển, hồ sơ đã nộp v
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_25_tong_quan_ung_vien.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_25_tong_quan_ung_vien.png}
     \caption{Sơ đồ hoạt động chức năng Tổng quan ứng viên}
     \label{fig:act-2-3-25}
 \end{figure}
@@ -2231,6 +2256,7 @@ Khi ứng viên chọn một thẻ việc làm, ứng dụng truy vấn thông t
 \vspace{6pt}
 \noindent\textbf{Chức năng dành cho nhà tuyển dụng}
 
+\FloatBarrier
 \subsubsection{Chức năng tổng quan nhà tuyển dụng}
 
 \noindent\textbf{Mục đích}
@@ -2239,21 +2265,21 @@ Cho phép nhà tuyển dụng theo dõi tình hình tin tuyển dụng và hồ 
 
 \noindent\textbf{Giao diện}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_26_a.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_26_a.png}
     \caption{Giao diện trang tổng quan nhà tuyển dụng (chỉ số và biểu đồ)}
     \label{fig:ui-2-3-26-a}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_26_b.png}
+    \includegraphics[width=0.95\textwidth,height=0.48\textheight,keepaspectratio]{figures/chapter-2/ui_2_3_26_b.png}
     \caption{Giao diện trang tổng quan nhà tuyển dụng (tin và ứng tuyển gần đây)}
     \label{fig:ui-2-3-26-b}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -2283,7 +2309,7 @@ Cho phép nhà tuyển dụng theo dõi tình hình tin tuyển dụng và hồ 
 
 Bảng mô tả dữ liệu dùng để tải trang tổng quan. Thao tác đổi trạng thái hồ sơ từ danh sách gần đây dùng luồng và bảng dữ liệu ở mục 2.3.14.
 
-\begin{table}[H]
+\begin{table}[htbp]
     \centering
     \fontsize{10}{12}\selectfont
     \setlength{\tabcolsep}{4pt}
@@ -2311,9 +2337,9 @@ Bảng mô tả dữ liệu dùng để tải trang tổng quan. Thao tác đổ
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_3_26_tong_quan_nha_tuyen_dung.png}
+    \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{figures/chapter-2/2_3_26_tong_quan_nha_tuyen_dung.png}
     \caption{Sơ đồ hoạt động chức năng Tổng quan nhà tuyển dụng}
     \label{fig:act-2-3-26}
 \end{figure}
@@ -2322,7 +2348,4 @@ Bảng mô tả dữ liệu dùng để tải trang tổng quan. Thao tác đổ
 
 Với doanh nghiệp hợp lệ, ứng dụng tải tin và hồ sơ của doanh nghiệp rồi tổng hợp các chỉ số từ dữ liệu nhận được. Biểu đồ xu hướng đếm hồ sơ theo tháng dựa trên ngày nộp nếu có dữ liệu ngày nộp. Khi không có dữ liệu ngày nộp, giao diện hiện dãy giá trị mẫu. Người dùng có thể mở danh sách chi tiết hoặc thao tác với hồ sơ gần đây theo quyền của mình.
 
-
-
-
-
+\FloatBarrier
