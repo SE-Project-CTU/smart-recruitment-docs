@@ -6,6 +6,15 @@ Cơ sở dữ liệu SmartHire được thiết kế theo mô hình quan hệ nh
 
 Trong các bảng mô tả dưới đây, mỗi dòng biểu diễn một thuộc tính của bảng, bao gồm kiểu dữ liệu, vai trò trong khóa, yêu cầu bắt buộc, bảng được tham chiếu và ý nghĩa của thuộc tính. Các bảng trung gian biểu diễn quan hệ giữa nhiều đối tượng cũng được trình bày trong phân hệ nghiệp vụ tương ứng.
 
+\begin{landscape}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{figures/chapter-2/2_2_class_diagram.jpg}
+    \caption{Sơ đồ lớp thực thể cơ sở dữ liệu hệ thống SmartHire}
+    \label{fig:database-class-diagram}
+\end{figure}
+\end{landscape}
+
 \subsubsection{Quy ước mô tả}
 
 Các bảng dưới đây được tổng hợp từ mô hình dữ liệu và cấu hình Entity Framework Core của backend. Tên bảng và tên thuộc tính được trình bày theo quy ước của mô hình dữ liệu. Kiểu dữ liệu sử dụng các tên gọi phổ biến, độc lập với hệ quản trị cơ sở dữ liệu như UUID, VARCHAR(n), TEXT, BOOLEAN, INTEGER, BIGINT, DECIMAL, DATETIME, JSON và vector 768 chiều. Cột được đánh dấu X tại “Không rỗng” khi bắt buộc lưu giá trị. Khóa ngoại chỉ rõ bảng được tham chiếu. Khóa chính ghép được đánh dấu X trên từng cột cấu thành khóa.

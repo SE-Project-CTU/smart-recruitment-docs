@@ -1,0 +1,365 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class AI_CONVERSATIONS {
+  +id: uuid
+  +candidate_id: uuid
+  +created_at: datetime
+  +cv_id: uuid
+  +is_pinned: boolean
+  +last_message_at: datetime
+  +title: varchar
+  +updated_at: datetime
+}
+
+class AI_MATCH_RESULTS {
+  +id: uuid
+  +analysis: text
+  +application_id: uuid
+  +created_at: datetime
+  +cv_version_id: uuid
+  +score: decimal
+}
+
+class AI_MESSAGES {
+  +id: uuid
+  +content: text
+  +conversation_id: uuid
+  +created_at: datetime
+  +metadata_json: text
+  +sender: varchar
+}
+
+class APPLICATION_STATUS_HISTORIES {
+  +id: uuid
+  +application_id: uuid
+  +changed_by: uuid
+  +created_at: datetime
+  +note: text
+  +status: varchar
+}
+
+class COMPANIES {
+  +id: uuid
+  +address: varchar
+  +created_at: datetime
+  +description: text
+  +email: varchar
+  +logo_file_id: uuid
+  +name: varchar
+  +phone: varchar
+  +search_vector: vector
+  +tax_code: varchar
+  +updated_at: datetime
+  +verification_status: text
+  +verified_at: datetime
+  +website: varchar
+}
+
+class COMPANY_FOLLOWS {
+  +user_id: uuid
+  +company_id: uuid
+  +created_at: datetime
+}
+
+class COMPANY_INVITATIONS {
+  +id: uuid
+  +company_id: uuid
+  +created_at: datetime
+  +expires_at: datetime
+  +invitee_id: uuid
+  +inviter_id: uuid
+  +status: text
+}
+
+class COMPANY_JOIN_REQUESTS {
+  +id: uuid
+  +company_id: uuid
+  +created_at: datetime
+  +reviewed_at: datetime
+  +reviewed_by: uuid
+  +status: text
+  +user_id: uuid
+}
+
+class COMPANY_MEMBERSHIPS {
+  +id: uuid
+  +company_id: uuid
+  +created_at: datetime
+  +joined_at: datetime
+  +role: text
+  +status: text
+  +user_id: uuid
+}
+
+class CVS {
+  +id: uuid
+  +candidate_id: uuid
+  +content: text
+  +content_hash: varchar
+  +created_at: datetime
+  +deleted_at: datetime
+  +is_public: boolean
+  +language: varchar
+  +layout: text
+  +layout_hash: varchar
+  +preview_file_id: uuid
+  +template_id: uuid
+  +title: varchar
+  +updated_at: datetime
+}
+
+class CV_EMBEDDINGS {
+  +id: uuid
+  +created_at: datetime
+  +cv_version_id: uuid
+  +embedding: vector
+  +model: varchar
+}
+
+class CV_TEMPLATES {
+  +id: uuid
+  +code: varchar
+  +created_at: datetime
+  +default_content: text
+  +default_layout: text
+  +description: text
+  +is_active: boolean
+  +language: varchar
+  +name: varchar
+  +thumbnail_file_id: uuid
+  +updated_at: datetime
+  +version: varchar
+}
+
+class CV_VERSIONS {
+  +id: uuid
+  +content: text
+  +created_at: datetime
+  +cv_id: uuid
+  +language: varchar
+  +layout: text
+  +preview_file_id: uuid
+  +template_id: uuid
+  +version_number: integer
+}
+
+class INDUSTRIES {
+  +id: uuid
+  +group_id: uuid
+  +is_active: boolean
+  +name: varchar
+}
+
+class INDUSTRY_GROUPS {
+  +id: uuid
+  +is_active: boolean
+  +name: varchar
+}
+
+class APPLICATIONS {
+  +id: uuid
+  +applied_at: datetime
+  +candidate_id: uuid
+  +cover_letter: text
+  +cv_version_id: uuid
+  +job_id: uuid
+  +status: varchar
+  +updated_at: datetime
+  +uploaded_cv_file_id: uuid
+}
+
+class JOB_BOOKMARKS {
+  +user_id: uuid
+  +job_posting_id: uuid
+  +created_at: datetime
+}
+
+class JOB_EMBEDDINGS {
+  +id: uuid
+  +created_at: datetime
+  +embedding: vector
+  +job_id: uuid
+  +model: varchar
+}
+
+class JOB_INDUSTRIES {
+  +job_id: uuid
+  +industry_id: uuid
+}
+
+class JOB_POSTINGS {
+  +id: uuid
+  +benefits: text
+  +company_id: uuid
+  +created_at: datetime
+  +created_by: uuid
+  +deadline: datetime
+  +description: text
+  +detailed_location: text
+  +education_level: text
+  +experience_years: integer
+  +job_level: text
+  +job_type: text
+  +province_id: uuid
+  +requirements: text
+  +salary_max: decimal
+  +salary_min: decimal
+  +salary_negotiable: boolean
+  +search_vector: vector
+  +status: text
+  +title: text
+  +updated_at: datetime
+  +vacancies: integer
+  +ward_id: uuid
+  +work_mode: text
+}
+
+class JOB_RECOMMENDATIONS {
+  +id: uuid
+  +candidate_id: uuid
+  +generated_at: datetime
+  +job_id: uuid
+  +score: decimal
+}
+
+class JOB_SKILLS {
+  +job_id: uuid
+  +skill_id: uuid
+}
+
+class MEDIA_FILES {
+  +id: uuid
+  +created_at: datetime
+  +deleted_at: datetime
+  +file_name: varchar
+  +file_size: bigint
+  +file_type: varchar
+  +file_url: varchar
+  +owner_id: uuid
+  +public_id: varchar
+}
+
+class NOTIFICATIONS {
+  +id: uuid
+  +body: text
+  +created_at: datetime
+  +expires_at: datetime
+  +payload: text
+  +read_at: datetime
+  +realtime_dispatched_at: datetime
+  +recipient_id: uuid
+  +resource_id: uuid
+  +resource_type: varchar
+  +title: varchar
+  +type: text
+}
+
+class PROVINCES {
+  +id: uuid
+  +is_centrally_governed: boolean
+  +name: varchar
+  +status: varchar
+}
+
+class REFRESH_TOKENS {
+  +id: uuid
+  +created_at: datetime
+  +expires_at: datetime
+  +revoked_at: datetime
+  +token_hash: varchar
+  +user_id: uuid
+}
+
+class ROLES {
+  +id: uuid
+  +name: text
+}
+
+class SKILLS {
+  +id: uuid
+  +created_at: datetime
+  +is_active: boolean
+  +name: varchar
+}
+
+class USERS {
+  +id: uuid
+  +avatar_file_id: uuid
+  +created_at: datetime
+  +email: varchar
+  +full_name: varchar
+  +password_hash: text
+  +phone: text
+  +status: text
+  +updated_at: datetime
+}
+
+class USER_ROLES {
+  +user_id: uuid
+  +role_id: uuid
+}
+
+class WARDS {
+  +id: uuid
+  +is_commune: boolean
+  +name: varchar
+  +province_id: uuid
+  +status: varchar
+}
+
+USERS "1" -- "0..*" USER_ROLES
+ROLES "1" -- "0..*" USER_ROLES
+USERS "1" -- "0..*" REFRESH_TOKENS
+COMPANIES "1" -- "0..*" COMPANY_MEMBERSHIPS
+USERS "1" -- "0..*" COMPANY_MEMBERSHIPS
+COMPANIES "1" -- "0..*" COMPANY_INVITATIONS
+COMPANY_MEMBERSHIPS "1" -- "0..*" COMPANY_INVITATIONS
+USERS "1" -- "0..*" COMPANY_INVITATIONS
+COMPANIES "1" -- "0..*" COMPANY_JOIN_REQUESTS
+COMPANY_MEMBERSHIPS "0..1" -- "0..*" COMPANY_JOIN_REQUESTS
+USERS "1" -- "0..*" COMPANY_JOIN_REQUESTS
+COMPANIES "1" -- "0..*" COMPANY_FOLLOWS
+USERS "1" -- "0..*" COMPANY_FOLLOWS
+COMPANIES "1" -- "0..*" JOB_POSTINGS
+COMPANY_MEMBERSHIPS "1" -- "0..*" JOB_POSTINGS
+PROVINCES "1" -- "0..*" WARDS
+PROVINCES "1" -- "0..*" JOB_POSTINGS
+WARDS "0..1" -- "0..*" JOB_POSTINGS
+JOB_POSTINGS "1" -- "0..*" JOB_SKILLS
+SKILLS "1" -- "0..*" JOB_SKILLS
+JOB_POSTINGS "1" -- "0..*" JOB_INDUSTRIES
+INDUSTRIES "1" -- "0..*" JOB_INDUSTRIES
+INDUSTRY_GROUPS "1" -- "0..*" INDUSTRIES
+USERS "1" -- "0..*" CVS
+CV_TEMPLATES "1" -- "0..*" CVS
+CVS "1" -- "0..*" CV_VERSIONS
+CV_TEMPLATES "1" -- "0..*" CV_VERSIONS
+CV_VERSIONS "1" -- "0..1" CV_EMBEDDINGS
+JOB_POSTINGS "1" -- "0..1" JOB_EMBEDDINGS
+JOB_POSTINGS "1" -- "0..*" JOB_BOOKMARKS
+USERS "1" -- "0..*" JOB_BOOKMARKS
+JOB_POSTINGS "1" -- "0..*" APPLICATIONS
+USERS "1" -- "0..*" APPLICATIONS
+CV_VERSIONS "0..1" -- "0..*" APPLICATIONS
+APPLICATIONS "1" -- "0..*" APPLICATION_STATUS_HISTORIES
+USERS "1" -- "0..*" APPLICATION_STATUS_HISTORIES
+APPLICATIONS "1" -- "0..1" AI_MATCH_RESULTS
+CV_VERSIONS "1" -- "0..*" AI_MATCH_RESULTS
+USERS "1" -- "0..*" JOB_RECOMMENDATIONS
+JOB_POSTINGS "1" -- "0..*" JOB_RECOMMENDATIONS
+AI_CONVERSATIONS "1" -- "0..*" AI_MESSAGES
+USERS "1" -- "0..*" AI_CONVERSATIONS
+CVS "0..1" -- "0..*" AI_CONVERSATIONS
+USERS "1" -- "0..*" MEDIA_FILES
+USERS "1" -- "0..*" NOTIFICATIONS
+MEDIA_FILES "0..1" -- "0..1" CVS
+MEDIA_FILES "1" -- "0..1" CV_TEMPLATES
+MEDIA_FILES "0..1" -- "0..1" APPLICATIONS
+MEDIA_FILES "0..1" -- "0..*" CV_VERSIONS
+MEDIA_FILES "0..1" -- "0..1" USERS
+MEDIA_FILES "0..1" -- "0..1" COMPANIES
+
+@enduml

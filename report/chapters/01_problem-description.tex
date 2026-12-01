@@ -66,10 +66,10 @@ Là đội ngũ kỹ thuật và vận hành có chuyên môn CNTT sâu rộng, 
 Quá trình xây dựng và vận hành hệ thống SmartHire được định hình bởi các giả định và ràng buộc kỹ thuật sau:
 
 \paragraph{Giả định và phụ thuộc bên thứ ba:}
-Hệ thống tích hợp các dịch vụ AI bên ngoài (OpenAI API hoặc Google Gemini API) để thực hiện tác vụ bóc tách ngôn ngữ tự nhiên và tính toán vector tương đồng; do đó phụ thuộc vào tính sẵn sàng và hạn ngạch của nhà cung cấp, song vẫn bảo đảm tính liên tục của quy trình tuyển dụng thông thường khi dịch vụ AI gián đoạn. Bên cạnh đó, hệ thống phụ thuộc vào kết nối Internet liên tục của người dùng để duy trì luồng đồng bộ thời gian thực và dựa vào dịch vụ lưu trữ đám mây (Cloudinary) để quản lý tệp tin truyền thông an toàn.
+Hệ thống tích hợp dịch vụ AI bên ngoài (Google Gemini API) để thực hiện tác vụ bóc tách ngôn ngữ tự nhiên và tính toán vector tương đồng; do đó phụ thuộc vào tính sẵn sàng và hạn ngạch của nhà cung cấp, song vẫn bảo đảm tính liên tục của quy trình tuyển dụng thông thường khi dịch vụ AI gián đoạn. Bên cạnh đó, hệ thống phụ thuộc vào kết nối Internet liên tục của người dùng để duy trì luồng đồng bộ thời gian thực và dựa vào dịch vụ lưu trữ đám mây (Cloudinary) để quản lý tệp tin truyền thông an toàn.
 
 \paragraph{Ràng buộc công nghệ và kiến trúc:}
-Về mặt kỹ thuật, hệ thống sử dụng giải pháp Single Page Application trên nền tảng ReactJS kết hợp TypeScript và TailwindCSS ở phía client; Backend xây dựng bằng C\# ASP.NET Core 10 Web API tuân thủ Clean Architecture; Cơ sở dữ liệu chính là PostgreSQL 16 tích hợp thư viện Entity Framework Core 10, tận dụng kiểu dữ liệu JSONB để lưu trữ linh hoạt nội dung, bố cục và cấu hình trực quan của CV. Mọi tệp PDF tải lên bị giới hạn kích thước tối đa 10 MB và tệp ảnh không quá 5 MB.
+Về mặt kỹ thuật, hệ thống sử dụng giải pháp Single Page Application trên nền tảng ReactJS kết hợp TypeScript và TailwindCSS ở phía client; Backend xây dựng bằng C\# ASP.NET Core 10 Web API tuân thủ Clean Architecture; Cơ sở dữ liệu chính là PostgreSQL 16 tích hợp thư viện Entity Framework Core 10, tận dụng kiểu dữ liệu JSONB để lưu trữ linh hoạt nội dung, bố cục và cấu hình trực quan của CV. Tệp PDF tải lên bị giới hạn kích thước tối đa 10 MiB (và 5 MiB ở bước nộp hồ sơ ứng tuyển), tệp ảnh tối đa 5 MiB.
 
 \subsection{Phân tích và đánh giá các giải pháp có liên quan}
 
@@ -96,25 +96,25 @@ Thực tế phân mảnh giữa công cụ tạo CV, kênh tuyển dụng và c�
 Hệ thống Backend được phân chia rành mạch thành các tầng Domain, Application, Infrastructure và Presentation. Cách tiếp cận này bảo đảm tính độc lập của quy tắc nghiệp vụ cốt lõi khỏi các framework hay cơ sở dữ liệu cụ thể, giúp mã nguồn có độ ghép nối thấp (loose coupling), dễ dàng bảo trì và thuận tiện cho việc kiểm thử tự động (Unit Test / Integration Test).
 
 \paragraph{Mô hình dữ liệu lai (Hybrid Relational-Document Model):}
-Để giải quyết bài toán cân bằng giữa tính toàn vẹn của dữ liệu quan hệ doanh nghiệp và tính linh hoạt cao của cấu trúc CV, hệ thống áp dụng mô hình dữ liệu lai trên PostgreSQL. Các thực thể cốt lõi về tài khoản, doanh nghiệp, tin tuyển dụng và ứng tuyển được quản lý theo quan hệ chuẩn tắc (3NF); trong khi nội dung (Content), bố cục (Layout) và kiểu dáng (Presentation) của CV được lưu trữ dưới dạng JSONB. Giải pháp này cho phép tùy biến linh hoạt số lượng mục mục, bố cục 1 cột hay 2 cột mà không cần thay đổi cấu trúc bảng cơ sở dữ liệu.
+Để giải quyết bài toán cân bằng giữa tính toàn vẹn của dữ liệu quan hệ doanh nghiệp và tính linh hoạt cao của cấu trúc CV, hệ thống áp dụng mô hình dữ liệu lai trên PostgreSQL. Các thực thể cốt lõi về tài khoản, doanh nghiệp, tin tuyển dụng và ứng tuyển được quản lý theo quan hệ chuẩn tắc (3NF); trong khi nội dung (Content), bố cục (Layout) và kiểu dáng (Presentation) của CV được lưu trữ dưới dạng JSONB. Giải pháp này cho phép tùy biến linh hoạt số lượng mục, bố cục 1 cột hay 2 cột mà không cần thay đổi cấu trúc bảng cơ sở dữ liệu.
 
 \paragraph{Tích hợp Trí tuệ nhân tạo và Vector Embedding:}
 Hệ thống kết nối với các mô hình ngôn ngữ lớn (LLM) thông qua giao tiếp API chuẩn mực, áp dụng kỹ thuật định dạng dữ liệu đầu ra có cấu trúc (Structured Outputs) để bóc tách ngữ nghĩa từ khóa và gợi ý câu chữ. Đồng thời, kỹ thuật tạo vector nhúng (Embedding) trên CV và tin tuyển dụng được triển khai để tính toán độ tương đồng cosine, phục vụ chấm điểm tương thích (Match Score) và đề xuất công việc tự động với độ chính xác cao.
 
 \paragraph{Truyền thông hướng sự kiện và cập nhật thời gian thực:}
-Hệ thống áp dụng cơ chế Server-Sent Events (SSE) hoặc WebSocket nhằm truyền tải dòng dữ liệu phản hồi (streaming response) từ trợ lý AI và đẩy thông báo cập nhật trạng thái hồ sơ ứng tuyển tới ứng viên và nhà tuyển dụng một cách tức thời, giảm thiểu độ trễ truy vấn lặp (polling).
+Hệ thống áp dụng cơ chế Server-Sent Events (SSE) và SignalR nhằm truyền tải dòng dữ liệu phản hồi (streaming response) từ trợ lý AI và đẩy thông báo cập nhật trạng thái hồ sơ ứng tuyển tới ứng viên và nhà tuyển dụng một cách tức thời, giảm thiểu độ trễ truy vấn lặp (polling).
 
 \subsubsection{Lựa chọn giải pháp công nghệ}
 Dựa trên các đặc tả kỹ thuật và mục tiêu hiệu năng, hệ thống SmartHire lựa chọn ngăn xếp công nghệ (Tech Stack) đồng bộ sau:
 
 \paragraph{Giao diện người dùng (Frontend):}
-Sử dụng ReactJS kết hợp TypeScript và TailwindCSS để xây dựng ứng dụng đơn trang (SPA) có khả năng đáp ứng cao. Trình biên soạn CV tích hợp thư viện quản lý trạng thái và TanStack Query nhằm bảo đảm giao diện phản hồi mượt mà, hỗ trợ Live Preview dưới 100 ms và tương thích linh hoạt trên nhiều kích thước màn hình.
+Sử dụng React 19 kết hợp TypeScript, Vite và TailwindCSS để xây dựng ứng dụng đơn trang (SPA) có khả năng đáp ứng cao. Trình biên soạn CV tích hợp thư viện quản lý trạng thái Zustand và TanStack Query nhằm bảo đảm giao diện phản hồi mượt mà, hỗ trợ Live Preview dưới 100 ms và tương thích linh hoạt trên nhiều kích thước màn hình.
 
 \paragraph{Dịch vụ nền tảng (Backend API):}
-Sử dụng nền tảng C\# ASP.NET Core 10 Web API. Nền tảng cung cấp hiệu năng xử lý bất đồng bộ vượt trội, tích hợp sẵn các cơ chế bảo mật xác thực JWT, phân quyền vai trò (RBAC) và quản lý vòng đời ứng dụng chuyên nghiệp.
+Sử dụng nền tảng C\# ASP.NET Core 10 Web API kết hợp Hangfire xử lý tác vụ nền và SignalR cho thông báo thời gian thực. Nền tảng cung cấp hiệu năng xử lý bất đồng bộ vượt trội, tích hợp sẵn các cơ chế bảo mật xác thực JWT, phân quyền vai trò (RBAC) và quản lý vòng đời ứng dụng chuyên nghiệp.
 
 \paragraph{Lưu trữ dữ liệu (Database \& Storage):}
-Cơ sở dữ liệu chính là PostgreSQL 16 quản lý qua Entity Framework Core 10. Sự kết hợp này mang lại khả năng lập chỉ mục GIN trên các cột JSONB phục vụ truy vấn linh hoạt, đồng thời hỗ trợ kiểu dữ liệu vector (pgvector) cho tác vụ AI. Đối với tệp tin nhị phân (ảnh, tài liệu PDF), hệ thống kết hợp dịch vụ lưu trữ đám mây Cloudinary/Cloud Storage để tối ưu băng thông tải trang.
+Cơ sở dữ liệu chính là PostgreSQL 16 quản lý qua Entity Framework Core 10, kết hợp Redis làm bộ nhớ đệm phân tán. Sự kết hợp này mang lại khả năng lập chỉ mục GIN trên các cột JSONB phục vụ truy vấn linh hoạt, đồng thời hỗ trợ kiểu dữ liệu vector (pgvector) cho tác vụ AI. Đối với tệp tin nhị phân (ảnh, tài liệu PDF), hệ thống sử dụng dịch vụ lưu trữ đám mây Cloudinary để tối ưu băng thông tải trang.
 
 \paragraph{Dịch vụ Trí tuệ nhân tạo và Môi trường triển khai:}
-Tích hợp các mô hình ngôn ngữ lớn thế hệ mới (OpenAI GPT / Google Gemini) phục vụ phân tích ngữ nghĩa và tính toán điểm tương thích. Toàn bộ các dịch vụ được đóng gói bằng Docker Containers, sẵn sàng triển khai trên môi trường máy chủ Linux bảo đảm tính cô lập và khả năng mở rộng linh hoạt.
+Tích hợp dịch vụ Google Gemini API phục vụ phân tích ngữ nghĩa, gợi ý nội dung và tính toán điểm tương thích. Toàn bộ các dịch vụ được đóng gói bằng Docker Containers (Docker Compose), sẵn sàng triển khai trên môi trường máy chủ Linux bảo đảm tính cô lập và khả năng mở rộng linh hoạt.
