@@ -14,7 +14,7 @@ Kiểm thử nhằm xác định các chức năng của SmartHire có thực hi
 
 \subsubsection{Phạm vi kiểm thử}
 
-Phạm vi bao gồm các luồng đã triển khai dành cho khách truy cập, ứng viên, nhà tuyển dụng và quản trị viên. Kiểm thử qua trình duyệt tập trung vào các chức năng có giao diện. Kiểm thử trực tiếp qua API được dùng cho nghiệp vụ chưa tích hợp giao diện, như quản lý hội thoại AI, và cho các quy tắc cần kiểm tra ở máy chủ, như quyền sở hữu dữ liệu và điều kiện cập nhật trạng thái.
+Phạm vi bao gồm các luồng đã triển khai dành cho khách truy cập, ứng viên, nhà tuyển dụng và quản trị viên. Kiểm thử qua trình duyệt tập trung vào các chức năng có giao diện. Kiểm thử trực tiếp qua API được dùng cho các quy tắc cần kiểm tra ở máy chủ trên các chức năng đã tích hợp giao diện, như quyền sở hữu dữ liệu, ràng buộc đầu vào và điều kiện cập nhật trạng thái.
 
 Đánh giá trong chương tập trung vào hành vi chức năng, tính nhất quán của dữ liệu và cách phản hồi khi gặp lỗi. Những kết luận về hiệu năng, khả năng chịu tải hoặc chất lượng gợi ý dài hạn cần có phép đo và tập dữ liệu đánh giá riêng.
 
@@ -35,7 +35,7 @@ Kiểm tra tìm và xem trước mẫu, tạo CV, chỉnh sửa nội dung và b
 Kiểm tra tìm kiếm, lọc, xem chi tiết, lưu và bỏ lưu tin tuyển dụng. Với nhà tuyển dụng, kiểm tra tạo, sửa và đóng tin theo quyền của doanh nghiệp. Với ứng viên, kiểm tra nộp hồ sơ bằng CV trực tuyến hoặc PDF, ngăn nộp trùng, xem lịch sử và rút hồ sơ. Kiểm tra việc cập nhật tiến trình xét tuyển và các thông tin hiển thị trên hai trang tổng quan theo vai trò.
 
 \paragraph{Trợ lý AI và Đề xuất Thông minh:}
-Kiểm tra phân tích mức độ phù hợp giữa CV và vị trí, cải thiện nội dung CV, xếp hạng việc làm tức thời và tạo gợi ý qua tác vụ nền. Kiểm tra API hội thoại theo quyền sở hữu, bao gồm gửi tin nhắn, ghim và xóa hội thoại. Với phản hồi sinh bởi AI, đối chiếu các tiêu chí như kết quả có đủ trường cần hiển thị, bám vào vị trí đã chọn và được xử lý phù hợp khi dịch vụ gặp lỗi.
+Kiểm tra phân tích mức độ phù hợp giữa CV và vị trí, cải thiện nội dung CV và xếp hạng việc làm tức thời. Với phản hồi sinh bởi AI, đối chiếu các tiêu chí như kết quả có đủ trường cần hiển thị, bám vào vị trí đã chọn và được xử lý phù hợp khi dịch vụ gặp lỗi.
 
 \paragraph{Quản trị Hệ thống Vận hành:}
 Kiểm tra xác minh doanh nghiệp, duyệt hoặc đóng tin, khóa và khôi phục tài khoản, quản lý danh mục và đối chiếu dữ liệu danh mục công khai. Kiểm tra truy vấn thống kê, thao tác đọc và xóa thông báo, phát cảnh báo đúng đối tượng và cập nhật thông báo qua SignalR.
