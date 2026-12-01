@@ -4,5 +4,23 @@
 
 \section*{TÓM LƯỢC}
 
+Trong bối cảnh thị trường lao động số hóa mạnh mẽ, quy trình kết nối giữa người tìm việc và doanh nghiệp vẫn đối mặt với nhiều hạn chế: ứng viên gặp khó khăn khi trình bày hồ sơ năng lực chuẩn hóa và nhận diện khoảng trống kỹ năng so với yêu cầu công việc; nhà tuyển dụng tốn nhiều thời gian sàng lọc thủ công hàng trăm hồ sơ; trong khi nền tảng tuyển dụng cần cơ chế kiểm duyệt chặt chẽ để bảo đảm tính minh bạch. Xuất phát từ thực tiễn đó, đề tài \textit{“Xây dựng nền tảng kết nối tuyển dụng và hỗ trợ tạo CV thông minh tích hợp AI”} (SmartHire) được thực hiện nhằm số hóa và tối ưu hóa toàn diện quy trình tuyển dụng cho ba nhóm tác nhân: Ứng viên, Nhà tuyển dụng và Quản trị viên.
+
+Về mặt kiến trúc và công nghệ, hệ thống được xây dựng theo mô hình Client--Server hiện đại. Phía Backend phát triển trên nền tảng ASP.NET Core 10 Web API tuân thủ Clean Architecture và CQRS, kết hợp Hangfire cho tác vụ nền, SignalR cho thông báo thời gian thực và Redis làm bộ nhớ đệm phân tán. Phía Frontend sử dụng React 19, TypeScript, Vite, TailwindCSS, TanStack Query và Zustand, tích hợp trình soạn thảo TipTap phục vụ biên soạn CV trực quan với khả năng xem trước thời gian thực và kết xuất tệp PDF chuẩn A4. Cơ sở dữ liệu sử dụng PostgreSQL 16 (31 bảng) kết hợp mô hình dữ liệu lai giữa quan hệ chuẩn tắc, JSONB lưu trữ cấu trúc CV động và pgvector lưu trữ vector nhúng 768 chiều, cùng dịch vụ Google Gemini API cho các tác vụ Trí tuệ nhân tạo, Cloudinary lưu trữ tệp đa phương tiện và Firebase Authentication hỗ trợ đăng nhập Google.
+
+Kết quả đạt được là nền tảng SmartHire hoàn chỉnh gồm 6 phân hệ cốt lõi: quản lý tài khoản và doanh nghiệp đa thành viên, quản lý tệp tin đa phương tiện, biên soạn CV theo mẫu đa phiên bản, tìm kiếm việc làm và quản lý vòng đời ứng tuyển, trợ lý AI (cải thiện câu chữ theo chuẩn Google XYZ qua SSE, chấm điểm tương thích CV--JD, phân tích khoảng trống kỹ năng và gợi ý việc làm ngữ nghĩa), cùng phân hệ quản trị kiểm duyệt và thống kê vận hành. Toàn bộ hệ thống được đóng gói bằng Docker Compose và kiểm thử qua 25 kịch bản với 119 ca kiểm thử trên cả giao diện và API, đạt tỷ lệ thành công 119/119 (100\%).
+
+\vspace{0.6cm}
+\noindent\textbf{Từ khóa:} Nền tảng tuyển dụng, Tạo CV thông minh, Trí tuệ nhân tạo, Tìm kiếm ngữ nghĩa, Clean Architecture, SmartHire.
+
 \newpage
 \section*{SUMMARY}
+
+In the context of an increasingly digital labor market, connecting job seekers and enterprises still faces notable bottlenecks: candidates struggle to format standardized resumes and identify skill gaps against job requirements; recruiters spend substantial effort manually screening large volumes of applications; and recruitment platforms require strict moderation workflows to maintain transparency and trust. Addressing these challenges, the project \textit{“Building an AI-Integrated Smart Recruitment and CV Builder Platform”} (SmartHire) was carried out to digitalize and streamline the end-to-end recruitment lifecycle for three main actors: Candidates, Recruiters, and Administrators.
+
+From an architectural and technological standpoint, the platform is designed following a modern Client--Server model. The Backend is built with ASP.NET Core 10 Web API adhering to Clean Architecture and CQRS principles, integrating Hangfire for background job processing, SignalR for real-time notifications, and Redis for distributed caching. The Frontend is implemented using React 19, TypeScript, Vite, TailwindCSS, TanStack Query, and Zustand, featuring a TipTap-based visual CV builder with real-time live preview and A4 PDF export. Data persistence relies on PostgreSQL 16 (31 tables) adopting a hybrid model that combines normalized relational tables, JSONB for flexible CV structures, and pgvector for 768-dimensional semantic embeddings, alongside Google Gemini API for AI capabilities, Cloudinary for media storage, and Firebase Authentication for Google Sign-In.
+
+As a result, SmartHire delivers six core subsystems: multi-member company and role-based account management, media file management, template-based CV authoring with versioning, multi-criteria job search and application tracking, an AI assistant (Google XYZ content enhancement via SSE streaming, CV--JD match scoring, skill-gap analysis, and semantic job recommendations), and an administration portal for verification, moderation, and analytics. The entire stack is containerized with Docker Compose and verified through 25 test scenarios comprising 119 test cases across both UI and API layers, achieving a 119/119 (100\%) pass rate.
+
+\vspace{0.6cm}
+\noindent\textbf{Keywords:} Recruitment Platform, Smart CV Builder, Artificial Intelligence, Semantic Search, Clean Architecture, SmartHire.
