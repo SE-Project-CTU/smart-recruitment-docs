@@ -63,3 +63,15 @@
     \renewcommand{\headrulewidth}{0.4pt}
     \renewcommand{\footrulewidth}{0.4pt}
 }
+
+% --- TỰ ĐỘNG THÊM VIỀN ĐEN CHO CÁC ẢNH TRONG MÔI TRƯỜNG FIGURE ---
+\makeatletter
+\AtBeginEnvironment{figure}{%
+    \let\orig@includegraphics\includegraphics
+    \RenewDocumentCommand{\includegraphics}{O{} m}{%
+        \setlength{\fboxsep}{0pt}%
+        \setlength{\fboxrule}{0.6pt}%
+        \fbox{\orig@includegraphics[#1]{#2}}%
+    }%
+}
+\makeatother
