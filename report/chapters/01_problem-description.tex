@@ -10,7 +10,7 @@
 Trong thị trường tuyển dụng và tìm kiếm việc làm hiện nay, khoảng cách kết nối giữa người lao động và doanh nghiệp vẫn là một rào cản lớn, bắt nguồn từ những khó khăn đặc thù của từng nhóm đối tượng tham gia vào quy trình:
 
 \paragraph{Về phía Ứng viên:} 
-Phần lớn người tìm việc gặp trở ngại trong việc xây dựng hồ sơ năng lực (CV) chuyên nghiệp và thu hút. Các công cụ tạo CV truyền thống chủ yếu hoạt động dưới dạng biểu mẫu nhập liệu tĩnh, thiếu tính trực quan và không hỗ trợ cơ chế xem trước giao diện tức thì theo thời gian thực. Hơn nữa, ứng viên thường lúng túng trong việc chuẩn hóa thuật ngữ chuyên ngành cũng như khó xác định được khoảng trống kỹ năng (skill gaps) của bản thân so với các yêu cầu cụ thể trong bản mô tả công việc (JD), dẫn đến tỷ lệ hồ sơ bị loại sớm rất cao.
+Phần lớn người tìm việc gặp trở ngại trong việc xây dựng hồ sơ năng lực (CV) chuyên nghiệp và thu hút. Các công cụ tạo CV truyền thống chủ yếu hoạt động dưới dạng biểu mẫu nhập liệu tĩnh, thiếu tính trực quan và không hỗ trợ cơ chế xem trước giao diện tức thì theo thời gian thực. Hơn nữa, ứng viên thường lúng túng trong việc chuẩn hóa thuật ngữ chuyên ngành cũng như khó xác định được khoảng trống kỹ năng của bản thân so với các yêu cầu cụ thể trong bản mô tả công việc (JD), dẫn đến tỷ lệ hồ sơ bị loại sớm rất cao.
 
 \paragraph{Về phía Nhà tuyển dụng và Doanh nghiệp:}
 Khâu sàng lọc hồ sơ ban đầu luôn tạo ra áp lực quá tải lớn khi nhà tuyển dụng phải duyệt thủ công hàng trăm bản CV với định dạng không đồng nhất cho mỗi chiến dịch. Bên cạnh đó, việc thiếu hụt một hệ thống quản lý tập trung theo mô hình tổ chức doanh nghiệp (công ty, chi nhánh, phân quyền thành viên và phân công xử lý hồ sơ) khiến việc phối hợp nội bộ trở nên rời rạc, kéo dài thời gian tuyển dụng và làm giảm trải nghiệm của ứng viên.
@@ -22,25 +22,25 @@ Sự gia tăng của các hành vi gian lận tuyển dụng, doanh nghiệp gi�
 Để giải quyết triệt để các tồn tại trên, nền tảng SmartHire được thiết kế bao gồm 6 phân hệ nghiệp vụ cốt lõi, tương thích hoàn toàn với mô hình dữ liệu thực thể của hệ thống:
 
 \paragraph{Phân hệ Quản lý Tài khoản, Doanh nghiệp và Phân quyền:}
-Phân hệ đảm nhiệm xác thực người dùng thông qua cơ chế JWT (Access Token thời hạn ngắn và Refresh Token được lưu trữ, kiểm soát thu hồi trong CSDL). Hệ thống mã hóa mật khẩu an toàn bằng thuật toán BCrypt hoặc Argon2, đồng thời kiểm soát truy cập dựa trên vai trò (RBAC) chặt chẽ giữa Ứng viên, Nhà tuyển dụng và Quản trị viên. 
-Đặc biệt, phân hệ hỗ trợ quản trị cơ cấu doanh nghiệp theo mô hình đa thành viên: Nhà tuyển dụng khởi tạo hồ sơ doanh nghiệp gắn với mã số thuế duy nhất; chủ sở hữu doanh nghiệp (Owner) có thể gửi lời mời hoặc phê duyệt yêu cầu gia nhập của các chuyên viên tuyển dụng (Recruiter), phân công vai trò quản trị nội bộ và cho phép ứng viên theo dõi (Follow) hoạt động tuyển dụng của doanh nghiệp.
+Phân hệ đảm nhiệm xác thực người dùng thông qua cơ chế JWT (Access Token thời hạn ngắn và Refresh Token được lưu trữ, kiểm soát thu hồi trong CSDL). Hệ thống mã hóa mật khẩu an toàn bằng thuật toán BCrypt hoặc Argon2, đồng thời kiểm soát truy cập dựa trên vai trò chặt chẽ giữa Ứng viên, Nhà tuyển dụng và Quản trị viên. 
+Đặc biệt, phân hệ hỗ trợ quản trị cơ cấu doanh nghiệp theo mô hình đa thành viên: Nhà tuyển dụng khởi tạo hồ sơ doanh nghiệp gắn với mã số thuế duy nhất, chủ sở hữu doanh nghiệp có thể gửi lời mời hoặc phê duyệt yêu cầu gia nhập của các chuyên viên tuyển dụng, phân công vai trò quản trị nội bộ và cho phép ứng viên theo dõi hoạt động tuyển dụng của doanh nghiệp.
 
 \paragraph{Phân hệ Quản lý Tệp tin và Đa phương tiện:}
 Toàn bộ tệp tin hình ảnh đại diện của người dùng, logo công ty, ảnh thu nhỏ mẫu CV và tệp CV PDF tải lên từ thiết bị được quản lý tập trung thông qua thực thể tệp tin độc lập. Tệp tin được lưu trữ bảo mật trên dịch vụ đám mây với định danh công khai duy nhất, tự động trích xuất siêu dữ liệu (định dạng, kích thước, liên kết truy cập) và liên kết khóa ngoại với các thực thể liên quan, bảo đảm tính toàn vẹn dữ liệu và kiểm soát chặt chẽ quy tắc không thể xóa tệp đang được sử dụng.
 
 \paragraph{Phân hệ Công cụ Biên soạn CV theo Mẫu:}
-Phân hệ cung cấp kho mẫu CV chuẩn hóa (Harvard, Modern Two-Column, Executive, Creative) với kiến trúc phân tách độc lập hoàn toàn giữa ba thành phần: dữ liệu thông tin ứng viên (Content), bố cục sắp xếp các khối (Layout) và phong cách hiển thị trực quan (Presentation). Khi ứng viên chọn mẫu, hệ thống sao chép bố cục và kiểu dáng mặc định ban đầu sang bản ghi CV độc lập; ứng viên có thể tự do điều chỉnh thứ tự vùng hiển thị mà không ảnh hưởng tới mẫu gốc. Quá trình biên soạn hỗ trợ cơ chế xem trước thời gian thực (Live Preview) với độ trễ phản hồi dưới $100\text{ ms}$, quản lý các mốc phiên bản CV (CV Versioning) độc lập phục vụ lưu vết lịch sử, cấu hình trạng thái hiển thị công khai/riêng tư và kết xuất tệp PDF in ấn chuẩn định dạng A4.
+Phân hệ cung cấp kho mẫu CV chuẩn hóa với kiến trúc phân tách độc lập hoàn toàn giữa ba thành phần: dữ liệu thông tin ứng viên, bố cục sắp xếp các khối và phong cách hiển thị trực quan. Khi ứng viên chọn mẫu, hệ thống sao chép bố cục và kiểu dáng mặc định ban đầu sang bản ghi CV độc lập, ứng viên có thể tự do điều chỉnh thứ tự vùng hiển thị mà không ảnh hưởng tới mẫu gốc. Quá trình biên soạn hỗ trợ cơ chế xem trước thời gian thực với độ trễ phản hồi dưới $100\text{ ms}$, quản lý các mốc phiên bản CV độc lập phục vụ lưu vết lịch sử, cấu hình trạng thái hiển thị công khai/riêng tư và kết xuất tệp PDF in ấn chuẩn định dạng A4.
 
 \paragraph{Phân hệ Tuyển dụng và Quản lý Ứng tuyển:}
 Nhà tuyển dụng trực thuộc doanh nghiệp đã xác minh được quyền khởi tạo và quản lý tin tuyển dụng với các trường thông tin chuẩn hóa: cơ cấu địa lý hành chính chi tiết (Tỉnh/Thành phố, Phường/Xã và địa chỉ cụ thể), kinh nghiệm, cấp bậc, hình thức làm việc, dải lương cùng danh mục ngành nghề và kỹ năng yêu cầu bắt buộc. 
-Ứng viên có thể tìm kiếm, lọc tin đa tiêu chí và nộp hồ sơ ứng tuyển linh hoạt bằng phiên bản CV trực tuyến trên SmartHire hoặc tệp PDF cá nhân đính kèm thư giới thiệu. Hệ thống tự động ngăn chặn nộp trùng lặp trên cùng một tin tuyển dụng và lưu vết toàn bộ lịch sử luân chuyển trạng thái hồ sơ (Đã nộp $\rightarrow$ Đã tiếp nhận $\rightarrow$ Mời phỏng vấn $\rightarrow$ Trúng tuyển $\rightarrow$ Từ chối) kèm người thực hiện và ghi chú phản hồi.
+Ứng viên có thể tìm kiếm, lọc tin đa tiêu chí và nộp hồ sơ ứng tuyển linh hoạt bằng phiên bản CV trực tuyến trên SmartHire hoặc tệp PDF cá nhân đính kèm thư giới thiệu. Hệ thống tự động ngăn chặn nộp trùng lặp trên cùng một tin tuyển dụng và lưu vết toàn bộ lịch sử luân chuyển trạng thái hồ sơ kèm người thực hiện và ghi chú phản hồi.
 
 \paragraph{Phân hệ Trợ lý AI và Đề xuất Thông minh:}
 Phân hệ tích hợp các mô hình ngôn ngữ lớn để hỗ trợ người dùng ở cả hai đầu quy trình. Đối với ứng viên, trợ lý AI đóng vai trò như chuyên gia tư vấn viết CV: gợi ý chỉnh sửa từ ngữ, tối ưu hóa câu văn mô tả kinh nghiệm và gợi ý từ khóa chuyên ngành theo thời gian thực. 
-Đồng thời, hệ thống sử dụng kỹ thuật trích xuất ngữ nghĩa và vector nhúng (Embedding) trên cả CV và JD để tự động tính toán điểm số tương thích (Match Score từ $0.00$ đến $100.00\%$), phân tích khoảng trống kỹ năng còn thiếu và chủ động tạo lập danh sách gợi ý việc làm phù hợp cho ứng viên trên trang tổng quan. Khi dịch vụ AI gặp sự cố hoặc quá tải, hệ thống tự động xử lý ngoại lệ an toàn và giữ nguyên dữ liệu đang biên soạn của người dùng.
+Đồng thời, hệ thống sử dụng kỹ thuật trích xuất ngữ nghĩa và vector nhúng trên cả CV và JD để tự động tính toán điểm số tương thích, phân tích khoảng trống kỹ năng còn thiếu và chủ động tạo lập danh sách gợi ý việc làm phù hợp cho ứng viên trên trang tổng quan. Khi dịch vụ AI gặp sự cố hoặc quá tải, hệ thống tự động xử lý ngoại lệ an toàn và giữ nguyên dữ liệu đang biên soạn của người dùng.
 
 \paragraph{Phân hệ Quản trị Hệ thống Vận hành:}
-Cung cấp công cụ toàn diện cho Quản trị viên trong việc kiểm soát chất lượng nền tảng: thẩm định giấy phép kinh doanh và phê duyệt/từ chối hồ sơ doanh nghiệp; kiểm duyệt tin tuyển dụng mới trước khi công khai; khóa hoặc khôi phục tài khoản vi phạm. Phân hệ cũng quản lý tập trung các danh mục dùng chung (nhóm ngành, ngành nghề, kỹ năng, tỉnh/thành phố, phường/xã, mẫu CV) theo cơ chế kích hoạt/vô hiệu hóa an toàn và cung cấp biểu đồ thống kê vận hành thời gian thực.
+Cung cấp công cụ toàn diện cho Quản trị viên trong việc kiểm soát chất lượng nền tảng: thẩm định giấy phép kinh doanh và phê duyệt/từ chối hồ sơ doanh nghiệp, kiểm duyệt tin tuyển dụng mới trước khi công khai, khóa hoặc khôi phục tài khoản vi phạm. Phân hệ cũng quản lý tập trung các danh mục dùng chung (nhóm ngành, ngành nghề, kỹ năng, tỉnh/thành phố, phường/xã, mẫu CV) theo cơ chế kích hoạt/vô hiệu hóa an toàn và cung cấp biểu đồ thống kê vận hành thời gian thực.
 
 \paragraph{Tóm tắt Yêu cầu Phi chức năng của hệ thống:}
 Hệ thống tuân thủ các chỉ số chất lượng nghiêm ngặt về hiệu năng, bảo mật và độ tin cậy:
@@ -54,10 +54,10 @@ Hệ thống tuân thủ các chỉ số chất lượng nghiêm ngặt về hi�
 Hệ thống SmartHire phục vụ ba nhóm tác nhân với phân định trách nhiệm rõ ràng:
 
 \paragraph{Ứng viên:}
-Là những người có nhu cầu tìm kiếm việc làm, sở hữu trình độ tin học từ phổ thông đến nâng cao và mong muốn một giao diện trực quan, linh hoạt. Ứng viên có quyền khởi tạo, chỉnh sửa và quản lý nhiều bản CV cá nhân; kích hoạt trợ lý AI để tối ưu câu chữ; tìm kiếm và lọc việc làm theo đa dạng tiêu chí; theo dõi doanh nghiệp yêu thích; nộp hồ sơ ứng tuyển trực tuyến; theo dõi tiến trình xét duyệt hồ sơ và tiếp nhận danh sách việc làm gợi ý thông minh được cá nhân hóa.
+Là những người có nhu cầu tìm kiếm việc làm, sở hữu trình độ tin học từ phổ thông đến nâng cao và mong muốn một giao diện trực quan, linh hoạt. Ứng viên có quyền khởi tạo, chỉnh sửa và quản lý nhiều bản CV cá nhân, kích hoạt trợ lý AI để tối ưu câu chữ, tìm kiếm và lọc việc làm theo đa dạng tiêu chí, theo dõi doanh nghiệp yêu thích, nộp hồ sơ ứng tuyển trực tuyến, theo dõi tiến trình xét duyệt hồ sơ và tiếp nhận danh sách việc làm gợi ý thông minh được cá nhân hóa.
 
 \paragraph{Nhà tuyển dụng:}
-Là đại diện nhân sự của các tổ chức, doanh nghiệp, sở hữu kỹ năng tin học văn phòng và có nhu cầu quản lý quy trình tuyển dụng tập trung. Trong phạm vi tổ chức, Nhà tuyển dụng có quyền đăng ký thông tin doanh nghiệp, mời đồng nghiệp cùng tham gia quản trị; khởi tạo, điều chỉnh và quản lý vòng đời tin tuyển dụng gắn với kỹ năng và địa điểm chi tiết; tiếp nhận, đánh giá hồ sơ ứng viên, tra cứu kết quả chấm điểm độ phù hợp từ AI và cập nhật trạng thái tuyển dụng xuyên suốt.
+Là đại diện nhân sự của các tổ chức, doanh nghiệp, sở hữu kỹ năng tin học văn phòng và có nhu cầu quản lý quy trình tuyển dụng tập trung. Trong phạm vi tổ chức, Nhà tuyển dụng có quyền đăng ký thông tin doanh nghiệp, mời đồng nghiệp cùng tham gia quản trị, khởi tạo, điều chỉnh và quản lý vòng đời tin tuyển dụng gắn với kỹ năng và địa điểm chi tiết, tiếp nhận, đánh giá hồ sơ ứng viên, tra cứu kết quả chấm điểm độ phù hợp từ AI và cập nhật trạng thái tuyển dụng xuyên suốt.
 
 \paragraph{Quản trị viên:}
 Là đội ngũ kỹ thuật và vận hành có chuyên môn CNTT sâu rộng, chịu trách nhiệm duy trì tính toàn vẹn và an toàn của hệ thống. Quản trị viên nắm quyền phê duyệt pháp lý doanh nghiệp, kiểm duyệt nội dung tin tuyển dụng, khóa các tài khoản vi phạm chính sách, quản lý cấu hình các mẫu CV và danh mục dữ liệu dùng chung toàn hệ thống, đồng thời theo dõi các chỉ số đo lường hiệu quả vận hành qua bảng điều khiển tổng quan.
@@ -66,10 +66,10 @@ Là đội ngũ kỹ thuật và vận hành có chuyên môn CNTT sâu rộng, 
 Quá trình xây dựng và vận hành hệ thống SmartHire được định hình bởi các giả định và ràng buộc kỹ thuật sau:
 
 \paragraph{Giả định và phụ thuộc bên thứ ba:}
-Hệ thống tích hợp dịch vụ AI bên ngoài (Google Gemini API) để thực hiện tác vụ bóc tách ngôn ngữ tự nhiên và tính toán vector tương đồng; do đó phụ thuộc vào tính sẵn sàng và hạn ngạch của nhà cung cấp, song vẫn bảo đảm tính liên tục của quy trình tuyển dụng thông thường khi dịch vụ AI gián đoạn. Bên cạnh đó, hệ thống phụ thuộc vào kết nối Internet liên tục của người dùng để duy trì luồng đồng bộ thời gian thực và dựa vào dịch vụ lưu trữ đám mây (Cloudinary) để quản lý tệp tin truyền thông an toàn.
+Hệ thống tích hợp dịch vụ AI bên ngoài để thực hiện tác vụ bóc tách ngôn ngữ tự nhiên và tính toán vector tương đồng, do đó phụ thuộc vào tính sẵn sàng và hạn ngạch của nhà cung cấp, song vẫn bảo đảm tính liên tục của quy trình tuyển dụng thông thường khi dịch vụ AI gián đoạn. Bên cạnh đó, hệ thống phụ thuộc vào kết nối Internet liên tục của người dùng để duy trì luồng đồng bộ thời gian thực và dựa vào dịch vụ lưu trữ đám mây để quản lý tệp tin truyền thông an toàn.
 
 \paragraph{Ràng buộc công nghệ và kiến trúc:}
-Về mặt kỹ thuật, hệ thống sử dụng giải pháp Single Page Application trên nền tảng ReactJS kết hợp TypeScript và TailwindCSS ở phía client; Backend xây dựng bằng C\# ASP.NET Core 10 Web API tuân thủ Clean Architecture; Cơ sở dữ liệu chính là PostgreSQL 16 tích hợp thư viện Entity Framework Core 10, tận dụng kiểu dữ liệu JSONB để lưu trữ linh hoạt nội dung, bố cục và cấu hình trực quan của CV. Tệp PDF tải lên bị giới hạn kích thước tối đa 10 MiB (và 5 MiB ở bước nộp hồ sơ ứng tuyển), tệp ảnh tối đa 5 MiB.
+Về mặt kỹ thuật, hệ thống sử dụng giải pháp Single Page Application trên nền tảng ReactJS kết hợp TypeScript và TailwindCSS ở phía client, Backend xây dựng bằng C\# ASP.NET Core 10 Web API tuân thủ Clean Architecture, Cơ sở dữ liệu chính là PostgreSQL 16 tích hợp thư viện Entity Framework Core 10, tận dụng kiểu dữ liệu JSONB để lưu trữ linh hoạt nội dung, bố cục và cấu hình trực quan của CV. Tệp PDF tải lên bị giới hạn kích thước tối đa 10 MiB (và 5 MiB ở bước nộp hồ sơ ứng tuyển), tệp ảnh tối đa 5 MiB.
 
 \subsection{Phân tích và đánh giá các giải pháp có liên quan}
 
@@ -82,7 +82,7 @@ Những nền tảng này sở hữu ưu thế lớn về lượng dữ liệu d
 Các mạng xã hội chuyên nghiệp như LinkedIn xây dựng được hệ sinh thái kết nối việc làm toàn cầu và hồ sơ năng lực cá nhân mạnh mẽ. Mặc dù vậy, định dạng hồ sơ thường bị cố định theo khung chuẩn của mạng xã hội, gây hạn chế cho ứng viên khi muốn xuất bản các mẫu CV mang phong cách thiết kế đặc thù cho từng vị trí ứng tuyển. Tính năng gợi ý công việc chủ yếu dựa vào thuật toán kết nối hồ sơ tổng quát thay vì đối sánh chi tiết từng khoảng trống kỹ năng trên một bản mô tả công việc cụ thể.
 
 \paragraph{Các công cụ thiết kế CV chuyên dụng:}
-Những nền tảng đồ họa và biên soạn CV chuyên biệt đem lại trải nghiệm kéo thả tự do, mẫu mã đa dạng và tính thẩm mỹ cao. Điểm hạn chế lớn nhất là các công cụ này hoàn toàn tách rời khỏi quy trình tuyển dụng thực tế; ứng viên sau khi tạo CV phải xuất file và nộp thủ công tại các trang việc làm khác. Hơn nữa, chúng không hỗ trợ trợ lý AI chuyên biệt để đối soát mức độ tương thích ngữ nghĩa giữa hồ sơ và yêu cầu tuyển dụng.
+Những nền tảng đồ họa và biên soạn CV chuyên biệt đem lại trải nghiệm kéo thả tự do, mẫu mã đa dạng và tính thẩm mỹ cao. Điểm hạn chế lớn nhất là các công cụ này hoàn toàn tách rời khỏi quy trình tuyển dụng thực tế, ứng viên sau khi tạo CV phải xuất file và nộp thủ công tại các trang việc làm khác. Hơn nữa, chúng không hỗ trợ trợ lý AI chuyên biệt để đối soát mức độ tương thích ngữ nghĩa giữa hồ sơ và yêu cầu tuyển dụng.
 
 \paragraph{Tính cấp thiết của giải pháp tích hợp SmartHire:}
 Thực tế phân mảnh giữa công cụ tạo CV, kênh tuyển dụng và công nghệ AI cho thấy sự cần thiết của một giải pháp toàn diện. SmartHire ra đời nhằm kết nối khép kín toàn bộ hành trình: từ khâu biên soạn CV chuẩn hóa trên giao diện xem trước trực tiếp, tối ưu nội dung bằng trợ lý AI, đến quy trình ứng tuyển, chấm điểm tương thích tự động và quản lý hồ sơ tập trung theo tổ chức doanh nghiệp.
@@ -92,23 +92,23 @@ Thực tế phân mảnh giữa công cụ tạo CV, kênh tuyển dụng và c�
 \subsubsection{Phương pháp tiếp cận bài toán}
 Đề tài tiếp cận bài toán thông qua việc kết hợp các chuẩn mực kiến trúc và mô hình xử lý dữ liệu hiện đại:
 
-\paragraph{Kiến trúc phân tầng sạch (Clean Architecture):}
-Hệ thống Backend được phân chia rành mạch thành các tầng Domain, Application, Infrastructure và Presentation. Cách tiếp cận này bảo đảm tính độc lập của quy tắc nghiệp vụ cốt lõi khỏi các framework hay cơ sở dữ liệu cụ thể, giúp mã nguồn có độ ghép nối thấp (loose coupling), dễ dàng bảo trì và thuận tiện cho việc kiểm thử tự động (Unit Test / Integration Test).
+\paragraph{Kiến trúc phân tầng sạch:}
+Hệ thống Backend được phân chia rành mạch thành các tầng Domain, Application, Infrastructure và Presentation. Cách tiếp cận này bảo đảm tính độc lập của quy tắc nghiệp vụ cốt lõi khỏi các framework hay cơ sở dữ liệu cụ thể, giúp mã nguồn có độ ghép nối thấp, dễ dàng bảo trì và thuận tiện cho việc kiểm thử tự động.
 
-\paragraph{Mô hình dữ liệu lai (Hybrid Relational-Document Model):}
-Để giải quyết bài toán cân bằng giữa tính toàn vẹn của dữ liệu quan hệ doanh nghiệp và tính linh hoạt cao của cấu trúc CV, hệ thống áp dụng mô hình dữ liệu lai trên PostgreSQL. Các thực thể cốt lõi về tài khoản, doanh nghiệp, tin tuyển dụng và ứng tuyển được quản lý theo quan hệ chuẩn tắc (3NF); trong khi nội dung (Content), bố cục (Layout) và kiểu dáng (Presentation) của CV được lưu trữ dưới dạng JSONB. Giải pháp này cho phép tùy biến linh hoạt số lượng mục, bố cục 1 cột hay 2 cột mà không cần thay đổi cấu trúc bảng cơ sở dữ liệu.
+\paragraph{Mô hình dữ liệu lai:}
+Để giải quyết bài toán cân bằng giữa tính toàn vẹn của dữ liệu quan hệ doanh nghiệp và tính linh hoạt cao của cấu trúc CV, hệ thống áp dụng mô hình dữ liệu lai trên PostgreSQL. Các thực thể cốt lõi về tài khoản, doanh nghiệp, tin tuyển dụng và ứng tuyển được quản lý theo quan hệ chuẩn tắc (3NF), trong khi nội dung, bố cục và kiểu dáng của CV được lưu trữ dưới dạng JSONB. Giải pháp này cho phép tùy biến linh hoạt số lượng mục, bố cục 1 cột hay 2 cột mà không cần thay đổi cấu trúc bảng cơ sở dữ liệu.
 
 \paragraph{Tích hợp Trí tuệ nhân tạo và Vector Embedding:}
-Hệ thống kết nối với các mô hình ngôn ngữ lớn (LLM) thông qua giao tiếp API chuẩn mực, áp dụng kỹ thuật định dạng dữ liệu đầu ra có cấu trúc (Structured Outputs) để bóc tách ngữ nghĩa từ khóa và gợi ý câu chữ. Đồng thời, kỹ thuật tạo vector nhúng (Embedding) trên CV và tin tuyển dụng được triển khai để tính toán độ tương đồng cosine, phục vụ chấm điểm tương thích (Match Score) và đề xuất công việc tự động với độ chính xác cao.
+Hệ thống kết nối với các mô hình ngôn ngữ lớn (LLM) thông qua giao tiếp API chuẩn mực, áp dụng kỹ thuật định dạng dữ liệu đầu ra có cấu trúc để bóc tách ngữ nghĩa từ khóa và gợi ý câu chữ. Đồng thời, kỹ thuật tạo vector nhúng trên CV và tin tuyển dụng được triển khai để tính toán độ tương đồng cosine, phục vụ chấm điểm tương thích và đề xuất công việc tự động với độ chính xác cao.
 
 \paragraph{Truyền thông hướng sự kiện và cập nhật thời gian thực:}
-Hệ thống áp dụng cơ chế Server-Sent Events (SSE) và SignalR nhằm truyền tải dòng dữ liệu phản hồi (streaming response) từ trợ lý AI và đẩy thông báo cập nhật trạng thái hồ sơ ứng tuyển tới ứng viên và nhà tuyển dụng một cách tức thời, giảm thiểu độ trễ truy vấn lặp (polling).
+Hệ thống áp dụng cơ chế Server-Sent Events (SSE) và SignalR nhằm truyền tải dòng dữ liệu phản hồi từ trợ lý AI và đẩy thông báo cập nhật trạng thái hồ sơ ứng tuyển tới ứng viên và nhà tuyển dụng một cách tức thời, giảm thiểu độ trễ truy vấn lặp.
 
 \subsubsection{Lựa chọn giải pháp công nghệ}
-Dựa trên các đặc tả kỹ thuật và mục tiêu hiệu năng, hệ thống SmartHire lựa chọn ngăn xếp công nghệ (Tech Stack) đồng bộ sau:
+Dựa trên các đặc tả kỹ thuật và mục tiêu hiệu năng, hệ thống SmartHire lựa chọn ngăn xếp công nghệ đồng bộ sau:
 
 \paragraph{Giao diện người dùng (Frontend):}
-Sử dụng React 19 kết hợp TypeScript, Vite và TailwindCSS để xây dựng ứng dụng đơn trang (SPA) có khả năng đáp ứng cao. Trình biên soạn CV tích hợp thư viện quản lý trạng thái Zustand và TanStack Query nhằm bảo đảm giao diện phản hồi mượt mà, hỗ trợ Live Preview dưới 100 ms và tương thích linh hoạt trên nhiều kích thước màn hình.
+Sử dụng React 19 kết hợp TypeScript, Vite và TailwindCSS để xây dựng ứng dụng đơn trang có khả năng đáp ứng cao. Trình biên soạn CV tích hợp thư viện quản lý trạng thái Zustand và TanStack Query nhằm bảo đảm giao diện phản hồi mượt mà, hỗ trợ Live Preview dưới 100 ms và tương thích linh hoạt trên nhiều kích thước màn hình.
 
 \paragraph{Dịch vụ nền tảng (Backend API):}
 Sử dụng nền tảng C\# ASP.NET Core 10 Web API kết hợp Hangfire xử lý tác vụ nền và SignalR cho thông báo thời gian thực. Nền tảng cung cấp hiệu năng xử lý bất đồng bộ vượt trội, tích hợp sẵn các cơ chế bảo mật xác thực JWT, phân quyền vai trò (RBAC) và quản lý vòng đời ứng dụng chuyên nghiệp.
@@ -117,4 +117,4 @@ Sử dụng nền tảng C\# ASP.NET Core 10 Web API kết hợp Hangfire xử l
 Cơ sở dữ liệu chính là PostgreSQL 16 quản lý qua Entity Framework Core 10, kết hợp Redis làm bộ nhớ đệm phân tán. Sự kết hợp này mang lại khả năng lập chỉ mục GIN trên các cột JSONB phục vụ truy vấn linh hoạt, đồng thời hỗ trợ kiểu dữ liệu vector (pgvector) cho tác vụ AI. Đối với tệp tin nhị phân (ảnh, tài liệu PDF), hệ thống sử dụng dịch vụ lưu trữ đám mây Cloudinary để tối ưu băng thông tải trang.
 
 \paragraph{Dịch vụ Trí tuệ nhân tạo và Môi trường triển khai:}
-Tích hợp dịch vụ Google Gemini API phục vụ phân tích ngữ nghĩa, gợi ý nội dung và tính toán điểm tương thích. Toàn bộ các dịch vụ được đóng gói bằng Docker Containers (Docker Compose), sẵn sàng triển khai trên môi trường máy chủ Linux bảo đảm tính cô lập và khả năng mở rộng linh hoạt.
+Tích hợp dịch vụ Google Gemini API phục vụ phân tích ngữ nghĩa, gợi ý nội dung và tính toán điểm tương thích. Toàn bộ các dịch vụ được đóng gói bằng Docker Containers, sẵn sàng triển khai trên môi trường máy chủ Linux bảo đảm tính cô lập và khả năng mở rộng linh hoạt.
