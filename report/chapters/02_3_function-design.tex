@@ -8,9 +8,6 @@ Mỗi chức năng mô tả mục đích, giao diện, dữ liệu sử dụng v
 
 Khi API trả lỗi nghiệp vụ hoặc lỗi xác thực, phản hồi JSON gồm thông tin lỗi trong trường \texttt{error} và mã theo dõi trong trường \texttt{correlationId}. Mã theo dõi cũng được gửi qua tiêu đề HTTP \texttt{X-Correlation-ID} để đối chiếu yêu cầu. Mã trạng thái HTTP phản ánh loại lỗi, chẳng hạn 401 khi cần xác thực, 403 khi thiếu quyền, 404 khi không tìm thấy dữ liệu, 409 khi xung đột và 422 khi đầu vào không hợp lệ.
 
-\vspace{6pt}
-\noindent\textbf{Nhóm chức năng dùng chung cho Ứng viên và Nhà tuyển dụng/Doanh nghiệp}
-
 \FloatBarrier
 \subsubsection{Chức năng đăng ký tài khoản}
 
@@ -363,9 +360,6 @@ Máy chủ kiểm tra tên, loại và kích thước tệp. Tệp hợp lệ đ
 
 Khi nhận yêu cầu xóa, máy chủ kiểm tra quyền thao tác và những tham chiếu từ hồ sơ người dùng, doanh nghiệp, mẫu CV và hồ sơ ứng tuyển. Nếu tệp còn được tham chiếu, yêu cầu bị từ chối. Nếu đủ điều kiện, hệ thống đánh dấu bản ghi đã xóa và lên lịch xóa tệp vật lý trên dịch vụ lưu trữ.
 
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho Ứng viên}
-
 \FloatBarrier
 \subsubsection{Chức năng duyệt mẫu CV và tạo CV}
 
@@ -558,9 +552,6 @@ Máy chủ kiểm tra quyền sở hữu với các thao tác ghi. Trình biên 
 
 API danh sách CV hỗ trợ lọc theo trạng thái hiển thị, ngôn ngữ và phân trang. Người dùng có thể xem chi tiết CV công khai. Với CV riêng tư, yêu cầu xem chi tiết phải đến từ chủ sở hữu. API truy vấn danh sách và chi tiết phiên bản cũng kiểm tra quyền truy cập. Lịch sử hoàn tác trên trình biên soạn lưu các thao tác của phiên chỉnh sửa. Khi ứng viên xác nhận xóa, máy chủ ghi thời điểm xóa vào CV để ẩn khỏi danh sách. Việc dọn phiên bản của CV đã xóa và không còn tham chiếu do tác vụ nền thực hiện.
 
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho Quản trị viên}
-
 \FloatBarrier
 \subsubsection{Chức năng quản lý thư viện mẫu CV}
 
@@ -639,9 +630,6 @@ Cho phép Admin duy trì mẫu CV dùng làm dữ liệu khởi tạo cho ứng 
 Quản trị viên tìm kiếm, xem trước và chỉnh sửa thông tin mẫu trong tab Kho mẫu CV. Khi tắt mẫu, máy chủ cập nhật trạng thái để mẫu biến mất khỏi danh sách công khai. Bản ghi vẫn được giữ để bảo toàn tham chiếu của CV đã tạo.
 
 API quản trị còn hỗ trợ tạo mẫu và cập nhật mã, ảnh thu nhỏ, nội dung cùng bố cục mặc định. Với các thao tác này, máy chủ kiểm tra mã duy nhất, dữ liệu cấu hình và ảnh thu nhỏ trước khi lưu.
-
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho Ứng viên}
 
 \FloatBarrier
 \subsubsection{Chức năng tìm kiếm và xem chi tiết việc làm}
@@ -801,9 +789,6 @@ Cho phép ứng viên lưu tin quan tâm để xem lại và quản lý danh sá
 
 Ứng viên đã đăng nhập có thể lưu tin đang phát hành, thuộc doanh nghiệp đã xác minh và chưa hết hạn. Máy chủ tạo liên kết giữa ứng viên và tin. Nếu liên kết đã tồn tại, API trả lỗi xung đột. Khi bỏ lưu, hệ thống xóa liên kết của ứng viên hiện tại. Danh sách việc đã lưu được truy vấn theo tài khoản và phân trang.
 
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho Nhà tuyển dụng/Doanh nghiệp}
-
 \FloatBarrier
 \subsubsection{Chức năng đăng và quản lý tin tuyển dụng}
 
@@ -904,9 +889,6 @@ Khi tạo tin, máy chủ xác minh tư cách thành viên đang hoạt động 
 
 Khi nhà tuyển dụng sửa ngành nghề hoặc kỹ năng, các liên kết được thêm hoặc xóa theo danh sách mới. Nhà tuyển dụng có thể sửa tin chưa ở trạng thái \texttt{Closed} hoặc \texttt{Expired} và có thể đóng tin đủ điều kiện. Tác vụ định kỳ chuyển tin đã phát hành quá hạn sang \texttt{Expired}.
 
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho ứng viên}
-
 \FloatBarrier
 \subsubsection{Chức năng ứng tuyển và theo dõi hồ sơ}
 
@@ -1003,9 +985,6 @@ Cho phép ứng viên nộp hồ sơ cho tin còn hiệu lực, theo dõi tiến
 Hệ thống lưu hồ sơ và lịch sử ban đầu với trạng thái \texttt{Submitted}. Với CV trực tuyến, hệ thống có thể tính và lưu kết quả so khớp. Sau khi lưu hồ sơ, hệ thống ghi thông báo cho thành viên công ty và có thể gộp các thông báo đến liên tiếp khi phát qua SignalR.
 
 Ứng viên xem danh sách và lịch sử của hồ sơ thuộc tài khoản. Trước vòng phỏng vấn, nếu trạng thái còn cho phép và hồ sơ thuộc người yêu cầu, máy chủ chuyển hồ sơ sang \texttt{Withdrawn} và ghi lịch sử kèm lý do nếu có. Việc nhà tuyển dụng cập nhật tiến trình được mô tả ở mục 2.3.14.
-
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho Nhà tuyển dụng/Doanh nghiệp}
 
 \FloatBarrier
 \subsubsection{Chức năng quản lý doanh nghiệp và thành viên}
@@ -1114,9 +1093,6 @@ Chủ sở hữu gửi lời mời tới tài khoản nhà tuyển dụng. Lời
 
 Chủ sở hữu có thể chuyển quyền cho thành viên đủ điều kiện hoặc loại thành viên. Thành viên có thể chủ động rời doanh nghiệp. Hệ thống cập nhật tư cách thành viên sang \texttt{Left} khi một người bị loại hoặc rời công ty. Những nghiệp vụ phát sinh thông báo lưu thông báo trước khi gửi qua SignalR.
 
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho khách truy cập, ứng viên và nhà tuyển dụng}
-
 \FloatBarrier
 \subsubsection{Chức năng khám phá, theo dõi doanh nghiệp và danh sách tuyển dụng}
 
@@ -1213,9 +1189,6 @@ Khách truy cập có thể xem trang chi tiết doanh nghiệp và danh sách v
 
 Nhà tuyển dụng đủ điều kiện có thể gửi yêu cầu gia nhập từ trang doanh nghiệp. Máy chủ kiểm tra tư cách thành viên và yêu cầu đang chờ trước khi ghi yêu cầu mới. Nếu có chủ sở hữu đang hoạt động, hệ thống tạo thông báo về yêu cầu gia nhập. Việc thêm hoặc kích hoạt tư cách thành viên thuộc luồng xét duyệt ở mục 2.3.12.
 
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho Nhà tuyển dụng/Doanh nghiệp}
-
 \FloatBarrier
 \subsubsection{Chức năng quản lý ứng viên theo tin tuyển dụng}
 
@@ -1302,9 +1275,6 @@ Cho phép Recruiter thuộc doanh nghiệp xem hồ sơ đã nhận, đọc CV/t
 Máy chủ kiểm tra vai trò nhà tuyển dụng và tư cách thành viên đang hoạt động trước khi trả danh sách hồ sơ theo doanh nghiệp hoặc theo tin. Khi nhận yêu cầu cập nhật, hệ thống kiểm tra bước chuyển được phép và độ dài ghi chú. Trạng thái hồ sơ, lịch sử và thông báo cho ứng viên được ghi trong cùng một giao dịch.
 
 Khi hồ sơ chuyển sang \texttt{Offered} hoặc \texttt{Hired}, hệ thống tính số vị trí đã được giữ và có thể đóng tin nếu đã đủ chỉ tiêu. Nếu hồ sơ rời trạng thái giữ chỗ và chỉ tiêu còn trống, hệ thống có thể mở lại tin đã đóng. Sau khi lưu thay đổi, tác vụ nền gửi thông báo cho ứng viên.
-
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho Quản trị viên}
 
 \FloatBarrier
 \subsubsection{Chức năng xác minh doanh nghiệp và kiểm duyệt tin tuyển dụng}
@@ -1400,9 +1370,6 @@ Cho phép quản trị viên xác minh doanh nghiệp, xét duyệt tin đang ch
 Khi xác minh doanh nghiệp, quản trị viên chọn chấp thuận hoặc từ chối. Từ chối yêu cầu lý do từ 5 đến 1.000 ký tự. Máy chủ cập nhật trạng thái, thời điểm xác minh và tạo thông báo cho chủ sở hữu nếu có người nhận phù hợp.
 
 Khi kiểm duyệt tin đang \texttt{PendingReview}, quản trị viên có thể phát hành hoặc từ chối. Trước khi phát hành, máy chủ kiểm tra doanh nghiệp đã được xác minh. Quản trị viên cũng có thể đóng tin đang \texttt{Published}. Thao tác không phù hợp với trạng thái hiện tại bị từ chối. Khi có thông báo, hệ thống lưu quyết định và thông báo trước khi chuyển thông báo qua SignalR.
-
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho ứng viên có hỗ trợ trí tuệ nhân tạo}
 
 \FloatBarrier
 \subsubsection{Chức năng phân tích mức độ phù hợp giữa CV và tin tuyển dụng}
@@ -1717,9 +1684,6 @@ Phạm vi chức năng hiện tại là API dành cho ứng viên. Giao diện h
 
 Khi nhận tin nhắn hợp lệ, máy chủ chuẩn bị tin nhắn người dùng và gọi Gemini. Sau khi nhận phản hồi, hệ thống ghi cả hai tin nhắn, dữ liệu bổ sung của phản hồi và thời điểm hoạt động trong lần lưu chung. Xóa hội thoại cũng xóa các tin nhắn đi kèm.
 
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho Quản trị viên}
-
 \FloatBarrier
 \subsubsection{Chức năng quản lý trạng thái tài khoản người dùng}
 
@@ -1971,9 +1935,6 @@ Trang tổng quan gọi API thống kê với tham số mặc định. Máy ch�
 
 Giao diện dùng các số lượng theo trạng thái để vẽ biểu đồ phân bố. Biểu đồ xu hướng sáu tháng lấy tổng lượt ứng tuyển và phân bổ theo trọng số định sẵn. Các điểm trên biểu đồ là giá trị ước lượng.
 
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho người dùng hệ thống}
-
 \FloatBarrier
 \subsubsection{Chức năng thông báo}
 
@@ -2160,9 +2121,6 @@ Cung cấp nhóm ngành, ngành nghề, kỹ năng chuẩn hóa và địa đi�
 
 Ứng dụng nạp danh mục khi người dùng mở biểu mẫu hoặc sử dụng bộ lọc. Khi chọn mục cha, bộ chọn dùng mã của mục đó để lấy dữ liệu liên quan nếu cần. API công khai hỗ trợ tìm kiếm, phân trang, lọc ngành theo nhóm, lọc phường hoặc xã theo tỉnh và trả dữ liệu theo cấu trúc lồng nhau. Khi nhận yêu cầu tạo hoặc sửa tin, máy chủ kiểm tra các mã danh mục còn hiệu lực và quan hệ hành chính tương ứng.
 
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho ứng viên}
-
 \FloatBarrier
 \subsubsection{Chức năng tổng quan ứng viên}
 
@@ -2252,9 +2210,6 @@ Cho phép ứng viên xem nhanh việc làm đang tuyển, hồ sơ đã nộp v
 Khi ứng viên mở trang tổng quan, ứng dụng tải danh sách CV của tài khoản, tối đa 20 tin từ API tìm việc công khai và trang đầu gồm tối đa năm hồ sơ đã nộp. Giao diện lọc danh sách tin đã tải theo cấp bậc khi người dùng chọn bộ lọc. Danh sách trên trang này lấy từ truy vấn việc làm công khai. Luồng xếp hạng theo nội dung CV được mô tả ở mục 2.3.17.
 
 Khi ứng viên chọn một thẻ việc làm, ứng dụng truy vấn thông tin chi tiết và mở khung xem. Từ các khu vực hồ sơ và CV, người dùng có thể đi đến các trang chức năng tương ứng.
-
-\vspace{6pt}
-\noindent\textbf{Chức năng dành cho nhà tuyển dụng}
 
 \FloatBarrier
 \subsubsection{Chức năng tổng quan nhà tuyển dụng}
