@@ -118,3 +118,69 @@ Cơ sở dữ liệu chính là PostgreSQL 16 quản lý qua Entity Framework Co
 
 \paragraph{Dịch vụ Trí tuệ nhân tạo và Môi trường triển khai:}
 Tích hợp dịch vụ Google Gemini API phục vụ phân tích ngữ nghĩa, gợi ý nội dung và tính toán điểm tương thích. Toàn bộ các dịch vụ được đóng gói bằng Docker Containers, sẵn sàng triển khai trên môi trường máy chủ Linux bảo đảm tính cô lập và khả năng mở rộng linh hoạt.
+
+\subsection{Các tính năng của hệ thống}
+
+Mục này tổng hợp các tính năng của hệ thống SmartHire thông qua sơ đồ Use Case tổng quát và danh sách chức năng chi tiết được tổ chức theo sáu phân hệ nghiệp vụ cốt lõi, tương ứng với phần thiết kế và cài đặt ở Chương 2.
+
+\subsubsection{Sơ đồ Use Case tổng quát}
+
+Hệ thống SmartHire phục vụ ba nhóm tác nhân người dùng chính (\textbf{Ứng viên}, \textbf{Nhà tuyển dụng}, \textbf{Quản trị viên}) cùng tác nhân hệ thống bên ngoài là \textbf{Dịch vụ AI (Google Gemini)}. Sơ đồ dưới đây khái quát các nhóm chức năng chính và mối quan hệ tương tác giữa các tác nhân với hệ thống:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth,height=0.72\textheight,keepaspectratio]{figures/chapter-1/1_4_usecase_tong_quat.png}
+    \caption{Sơ đồ Use Case tổng quát hệ thống SmartHire}
+    \label{fig:usecase-overall}
+\end{figure}
+
+\subsubsection{Các chức năng theo từng phân hệ}
+
+\noindent\textbf{Phân hệ Quản lý Tài khoản, Doanh nghiệp và Phân quyền}
+\begin{itemize}
+    \item \textbf{Đăng ký tài khoản:} Cho phép khách truy cập đăng ký tài khoản với vai trò Ứng viên hoặc Nhà tuyển dụng bằng email/mật khẩu hoặc thông qua Google (Firebase Authentication), kiểm tra trùng lặp email/số điện thoại trước khi tạo tài khoản.
+    \item \textbf{Đăng nhập, làm mới phiên và đăng xuất:} Xác thực người dùng bằng mật khẩu hoặc Google, cấp phát Access Token và Refresh Token (lưu trong cookie bảo mật), hỗ trợ tự động làm mới phiên và thu hồi token khi đăng xuất.
+    \item \textbf{Quản lý thông tin tài khoản và đổi mật khẩu:} Cho phép người dùng xem và cập nhật họ tên, số điện thoại, ảnh đại diện cá nhân, đồng thời hỗ trợ đổi mật khẩu an toàn với xác thực mật khẩu hiện tại.
+    \item \textbf{Quản lý doanh nghiệp và thành viên:} Cho phép nhà tuyển dụng tạo hồ sơ doanh nghiệp gắn với mã số thuế, cập nhật thông tin/logo, gửi lời mời thành viên, xét duyệt yêu cầu gia nhập, chuyển quyền sở hữu và rời doanh nghiệp.
+    \item \textbf{Khám phá, theo dõi doanh nghiệp và danh sách tuyển dụng:} Cho phép khách truy cập và ứng viên tìm kiếm, xem hồ sơ doanh nghiệp cùng các tin đang tuyển; ứng viên đã đăng nhập có thể theo dõi hoặc bỏ theo dõi doanh nghiệp.
+\end{itemize}
+
+\noindent\textbf{Phân hệ Quản lý Tệp tin và Đa phương tiện}
+\begin{itemize}
+    \item \textbf{Tải lên và quản lý tệp đa phương tiện:} Hỗ trợ tải lên hình ảnh (ảnh đại diện, logo doanh nghiệp, ảnh thu nhỏ mẫu CV) và tệp PDF (CV cá nhân), lưu trữ trên dịch vụ đám mây Cloudinary; kiểm soát định dạng, dung lượng, quyền truy cập và từ chối xóa tệp đang được tham chiếu.
+\end{itemize}
+
+\noindent\textbf{Phân hệ Công cụ Biên soạn CV theo Mẫu}
+\begin{itemize}
+    \item \textbf{Duyệt mẫu CV và tạo CV:} Cho phép ứng viên tìm kiếm, lọc và xem trước các mẫu CV chuẩn hóa (Harvard, Modern Two-Column, Executive, Creative), sau đó khởi tạo bản CV mới sao chép cấu trúc và bố cục mặc định từ mẫu.
+    \item \textbf{Biên soạn và quản lý CV:} Hỗ trợ chỉnh sửa nội dung trực quan với trình soạn thảo TipTap, tùy biến bố cục/kiểu dáng theo thời gian thực (Live Preview), lưu các mốc phiên bản CV, bật/tắt trạng thái công khai, xuất tệp PDF chuẩn A4 và xóa mềm CV.
+    \item \textbf{Quản lý thư viện mẫu CV (Quản trị viên):} Cho phép quản trị viên cập nhật thông tin, ảnh thu nhỏ và bật/tắt trạng thái hiển thị của các mẫu CV trên hệ thống.
+\end{itemize}
+
+\noindent\textbf{Phân hệ Tuyển dụng và Quản lý Ứng tuyển}
+\begin{itemize}
+    \item \textbf{Tìm kiếm và xem chi tiết việc làm:} Hỗ trợ tìm kiếm và lọc tin tuyển dụng đa tiêu chí (từ khóa, ngành nghề, kỹ năng, địa điểm, dải lương, hình thức làm việc, cấp bậc) và xem chi tiết mô tả công việc.
+    \item \textbf{Lưu và bỏ lưu tin tuyển dụng:} Cho phép ứng viên đánh dấu lưu các tin tuyển dụng đang phát hành để theo dõi lại hoặc bỏ lưu khi không còn nhu cầu.
+    \item \textbf{Đăng và quản lý tin tuyển dụng:} Cho phép nhà tuyển dụng thuộc doanh nghiệp đã xác minh tạo, chỉnh sửa, cấu hình trọng số so khớp (tổng 100\%) và đóng tin tuyển dụng; hệ thống tự động hết hạn tin quá hạn qua tác vụ nền Hangfire.
+    \item \textbf{Ứng tuyển và theo dõi hồ sơ:} Cho phép ứng viên nộp hồ sơ bằng phiên bản CV trực tuyến hoặc tệp PDF đính kèm thư giới thiệu, ngăn chặn nộp trùng, xem lịch sử xét duyệt và rút hồ sơ trước vòng phỏng vấn.
+    \item \textbf{Quản lý ứng viên theo tin tuyển dụng:} Cho phép nhà tuyển dụng xem danh sách ứng viên theo từng tin, xem trước CV, tham khảo điểm tương thích AI và cập nhật trạng thái xét tuyển qua các giai đoạn (kèm tự động đóng tin khi đủ chỉ tiêu).
+    \item \textbf{Tổng quan ứng viên và Tổng quan nhà tuyển dụng:} Cung cấp màn hình tổng hợp số liệu, biểu đồ xu hướng và các tác vụ truy cập nhanh riêng biệt theo vai trò Ứng viên và Nhà tuyển dụng.
+\end{itemize}
+
+\noindent\textbf{Phân hệ Trợ lý AI và Đề xuất Thông minh}
+\begin{itemize}
+    \item \textbf{Phân tích mức độ phù hợp giữa CV và tin tuyển dụng:} Sử dụng Google Gemini API kết hợp vector nhúng (pgvector) để chấm điểm độ tương thích CV--JD, phân tích điểm mạnh, khoảng trống kỹ năng và lưu kết quả phục vụ cả ứng viên lẫn nhà tuyển dụng.
+    \item \textbf{Gợi ý việc làm phù hợp:} Kết hợp tìm kiếm ngữ nghĩa theo vector nhúng và xếp hạng tức thời theo ngữ cảnh hồ sơ để đề xuất danh sách công việc phù hợp cho ứng viên.
+    \item \textbf{AI hỗ trợ cải thiện nội dung CV:} Cung cấp gợi ý tối ưu câu chữ theo chuẩn Google XYZ cho từng mục hoặc toàn bộ CV, hỗ trợ truyền tải phản hồi thời gian thực qua SSE mà không tự động ghi đè dữ liệu của người dùng.
+    \item \textbf{Quản lý hội thoại AI:} Cho phép ứng viên tạo phiên trò chuyện với Trợ lý AI gắn ngữ cảnh CV, gửi câu hỏi tư vấn, ghim hoặc xóa hội thoại; hệ thống tự động dọn dẹp hội thoại hết hạn qua tác vụ nền.
+\end{itemize}
+
+\noindent\textbf{Phân hệ Quản trị Hệ thống Vận hành}
+\begin{itemize}
+    \item \textbf{Xác minh doanh nghiệp và kiểm duyệt tin tuyển dụng:} Cho phép quản trị viên thẩm định, phê duyệt hoặc từ chối hồ sơ doanh nghiệp; duyệt phát hành, từ chối hoặc đóng các tin tuyển dụng vi phạm.
+    \item \textbf{Quản lý trạng thái tài khoản người dùng:} Cho phép quản trị viên tra cứu danh sách người dùng và thực hiện khóa hoặc khôi phục tài khoản theo quy tắc bảo toàn quyền quản trị.
+    \item \textbf{Quản lý danh mục dùng chung:} Quản lý tập trung nhóm ngành nghề, ngành nghề, kỹ năng và địa giới hành chính (Tỉnh/Thành phố, Phường/Xã) theo cơ chế kích hoạt/vô hiệu hóa an toàn.
+    \item \textbf{Thống kê tổng quan quản trị:} Cung cấp bảng số liệu tổng hợp, lọc chỉ tiêu phát sinh theo khoảng ngày và biểu đồ phân bố trạng thái doanh nghiệp, tin tuyển dụng và xu hướng ứng tuyển.
+    \item \textbf{Thông báo thời gian thực:} Cho phép người dùng xem, đánh dấu đã đọc, xóa thông báo cá nhân và nhận cập nhật tức thời qua SignalR; quản trị viên có thể phát thông báo hệ thống theo vai trò hoặc toàn hệ thống.
+    \item \textbf{Cung cấp danh mục công khai:} Cung cấp API và bộ chọn dữ liệu ngành nghề, kỹ năng, địa điểm đang hoạt động cho các biểu mẫu tìm kiếm và đăng tin trên toàn hệ thống.
+\end{itemize}

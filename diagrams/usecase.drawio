@@ -1,59 +1,71 @@
 <mxfile host="65bd71144e">
     <diagram id="smarthire-usecase" name="Use Case tổng quát">
-        <mxGraphModel dx="543" dy="465" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="820" background="#FFFFFF" math="0" shadow="0">
+        <mxGraphModel dx="1462" dy="1123" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="820" background="#FFFFFF" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="system" parent="1" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontStyle=1;fontSize=14;verticalAlign=top;spacingTop=14;glass=0;" value="SMART HIRE - NỀN TẢNG KẾT NỐI TUYỂN DỤNG VÀ HỖ TRỢ VIẾT CV" vertex="1">
-                    <mxGeometry height="580" width="1060" x="170" y="60" as="geometry"/>
+                <mxCell id="system" parent="1" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;strokeWidth=2;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontStyle=1;fontSize=14;verticalAlign=top;spacingTop=14;glass=0;" value="SMARTHIRE - NỀN TẢNG KẾT NỐI TUYỂN DỤNG VÀ HỖ TRỢ TẠO CV THÔNG MINH TÍCH HỢP AI" vertex="1">
+                    <mxGeometry height="700" width="1070" x="170" y="30" as="geometry"/>
                 </mxCell>
                 <mxCell id="auth" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Đăng ký / Đăng nhập&#xa;và quản lý phiên" vertex="1">
-                    <mxGeometry height="50" width="180" x="200" y="100" as="geometry"/>
+                    <mxGeometry height="50" width="180" x="190" y="80" as="geometry"/>
                 </mxCell>
                 <mxCell id="cv" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Tạo và quản lý CV&#xa;theo mẫu" vertex="1">
-                    <mxGeometry height="50" width="170" x="230" y="180" as="geometry"/>
+                    <mxGeometry height="50" width="170" x="230" y="175" as="geometry"/>
                 </mxCell>
                 <mxCell id="cvEdit" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Biên soạn nội dung,&#xa;live preview, tùy chỉnh" vertex="1">
-                    <mxGeometry height="50" width="180" x="490" y="170" as="geometry"/>
+                    <mxGeometry height="50" width="180" x="480" y="155" as="geometry"/>
                 </mxCell>
                 <mxCell id="cvExport" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Xuất / tải CV PDF&#xa;và đặt Public / Private" vertex="1">
-                    <mxGeometry height="50" width="180" x="500" y="240" as="geometry"/>
+                    <mxGeometry height="50" width="180" x="480" y="220" as="geometry"/>
                 </mxCell>
                 <mxCell id="jobs" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Tìm kiếm và lọc&#xa;việc làm" vertex="1">
-                    <mxGeometry height="50" width="170" x="210" y="265" as="geometry"/>
+                    <mxGeometry height="50" width="170" x="230" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="saveFollow" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Lưu tin và theo dõi&#xa;doanh nghiệp" vertex="1">
+                    <mxGeometry height="50" width="175" x="247.5" y="545" as="geometry"/>
+                </mxCell>
+                <mxCell id="notifyUser" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Nhận và quản lý&#xa;thông báo" vertex="1">
+                    <mxGeometry height="50" width="165" x="617.5" y="280" as="geometry"/>
                 </mxCell>
                 <mxCell id="apply" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Ứng tuyển trực tuyến&#xa;bằng CV hoặc PDF" vertex="1">
-                    <mxGeometry height="50" width="170" x="440" y="425" as="geometry"/>
+                    <mxGeometry height="50" width="170" x="615" y="520" as="geometry"/>
                 </mxCell>
                 <mxCell id="tracking" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Theo dõi lịch sử và&#xa;trạng thái hồ sơ" vertex="1">
-                    <mxGeometry height="50" width="170" x="210" y="425" as="geometry"/>
+                    <mxGeometry height="50" width="170" x="330" y="480" as="geometry"/>
                 </mxCell>
                 <mxCell id="recommend" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Nhận gợi ý việc làm&#xa;phù hợp" vertex="1">
-                    <mxGeometry height="50" width="180" x="670" y="305" as="geometry"/>
+                    <mxGeometry height="50" width="180" x="790" y="440" as="geometry"/>
                 </mxCell>
                 <mxCell id="aiWrite" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Sử dụng trợ lý AI tối ưu&lt;br&gt;nội dung CV" vertex="1">
-                    <mxGeometry height="50" width="180" x="670" y="395" as="geometry"/>
+                    <mxGeometry height="50" width="180" x="890" y="537" as="geometry"/>
+                </mxCell>
+                <mxCell id="aiMatch" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Phân tích độ phù hợp&#xa;CV - JD (Match Score)" vertex="1">
+                    <mxGeometry height="50" width="190" x="660" y="360" as="geometry"/>
                 </mxCell>
                 <mxCell id="company" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Quản lý thông tin&#xa;doanh nghiệp" vertex="1">
-                    <mxGeometry height="50" width="190" x="870" y="240" as="geometry"/>
+                    <mxGeometry height="50" width="190" x="770" y="220" as="geometry"/>
                 </mxCell>
                 <mxCell id="jd" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Tạo và quản lý&#xa;tin tuyển dụng (JD)" vertex="1">
-                    <mxGeometry height="50" width="190" x="990" y="305" as="geometry"/>
+                    <mxGeometry height="50" width="190" x="1022.5" y="340" as="geometry"/>
                 </mxCell>
                 <mxCell id="applications" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Quản lý hồ sơ ứng tuyển&#xa;và cập nhật tiến trình" vertex="1">
-                    <mxGeometry height="50" width="210" x="980" y="130" as="geometry"/>
+                    <mxGeometry height="50" width="210" x="910" y="105" as="geometry"/>
                 </mxCell>
                 <mxCell id="verify" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Kiểm duyệt doanh nghiệp&#xa;và tin tuyển dụng" vertex="1">
-                    <mxGeometry height="50" width="200" x="200" y="520" as="geometry"/>
+                    <mxGeometry height="50" width="185" x="197.5" y="633" as="geometry"/>
                 </mxCell>
                 <mxCell id="users" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Quản lý / khóa&#xa;tài khoản người dùng" vertex="1">
-                    <mxGeometry height="50" width="190" x="440" y="520" as="geometry"/>
+                    <mxGeometry height="50" width="175" x="397.5" y="633" as="geometry"/>
                 </mxCell>
-                <mxCell id="catalog" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Quản lý danh mục&#xa;ngành nghề, địa điểm, kỹ năng, mẫu CV" vertex="1">
-                    <mxGeometry height="60" width="230" x="650" y="520" as="geometry"/>
+                <mxCell id="catalog" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Quản lý danh mục ngành nghề,&#xa;địa điểm, kỹ năng, mẫu CV" vertex="1">
+                    <mxGeometry height="55" width="215" x="587.5" y="630" as="geometry"/>
                 </mxCell>
                 <mxCell id="reports" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Xem dashboard&#xa;thống kê và báo cáo" vertex="1">
-                    <mxGeometry height="50" width="190" x="910" y="520" as="geometry"/>
+                    <mxGeometry height="50" width="185" x="817.5" y="633" as="geometry"/>
+                </mxCell>
+                <mxCell id="adminNotify" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;align=center;verticalAlign=middle;" value="Phát thông báo&#xa;hệ thống" vertex="1">
+                    <mxGeometry height="50" width="190" x="1022.5" y="633" as="geometry"/>
                 </mxCell>
                 <mxCell id="candidate" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;fontStyle=1;align=center;" value="Ứng viên" vertex="1">
                     <mxGeometry height="90" width="50" x="60" y="270" as="geometry"/>
@@ -61,16 +73,16 @@
                 <mxCell id="employer" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;fontStyle=1;align=center;" value="Nhà tuyển dụng" vertex="1">
                     <mxGeometry height="90" width="50" x="1290" y="220" as="geometry"/>
                 </mxCell>
-                <mxCell id="ai" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;fontStyle=1;align=center;" value="Dịch vụ AI&#xa;(OpenAI / Gemini)" vertex="1">
+                <mxCell id="ai" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;fontStyle=1;align=center;" value="Dịch vụ AI&#xa;(Google Gemini)" vertex="1">
                     <mxGeometry height="90" width="50" x="1280" y="380" as="geometry"/>
                 </mxCell>
                 <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeWidth=1.5;strokeColor=#000000;fillColor=#FFFFFF;fontColor=#000000;fontSize=12;fontStyle=1;align=center;" value="Quản trị viên" vertex="1">
-                    <mxGeometry height="90" width="50" x="670" y="690" as="geometry"/>
+                    <mxGeometry height="90" width="50" x="675" y="770" as="geometry"/>
                 </mxCell>
-                <mxCell id="i1" edge="1" parent="1" source="cvEdit" style="dashed=1;endArrow=open;endFill=0;endSize=7;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;entryX=0.966;entryY=0.267;entryDx=0;entryDy=0;entryPerimeter=0;" target="cv" value="«extends»">
+                <mxCell id="i1" edge="1" parent="1" source="cvEdit" style="dashed=1;endArrow=open;endFill=0;endSize=7;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;entryX=0.966;entryY=0.267;entryDx=0;entryDy=0;entryPerimeter=0;" target="cv" value="«extend»">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="i2" edge="1" parent="1" source="cvExport" style="dashed=1;endArrow=open;endFill=0;endSize=7;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;" target="cv" value="«extends»">
+                <mxCell id="i2" edge="1" parent="1" source="cvExport" style="dashed=1;endArrow=open;endFill=0;endSize=7;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;" target="cv" value="«extend»">
                     <mxGeometry relative="1" as="geometry">
                         <mxPoint x="410" y="230" as="targetPoint"/>
                     </mxGeometry>
@@ -135,6 +147,27 @@
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="a_adm_reports" edge="1" parent="1" source="admin" style="endArrow=none;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;" target="reports">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_adm_notify" edge="1" parent="1" source="admin" style="endArrow=none;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;" target="adminNotify">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_cand_saveFollow" edge="1" parent="1" source="candidate" style="endArrow=none;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;" target="saveFollow">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_cand_notifyUser" edge="1" parent="1" source="candidate" style="endArrow=none;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;" target="notifyUser">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_emp_notifyUser" edge="1" parent="1" source="employer" style="endArrow=none;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;" target="notifyUser">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_cand_aiMatch" edge="1" parent="1" source="candidate" style="endArrow=none;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;" target="aiMatch">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_emp_aiMatch" edge="1" parent="1" source="employer" style="endArrow=none;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;" target="aiMatch">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="a_ai_aiMatch" edge="1" parent="1" source="ai" style="endArrow=none;html=1;strokeWidth=1.2;strokeColor=#000000;fontColor=#000000;" target="aiMatch">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
             </root>
