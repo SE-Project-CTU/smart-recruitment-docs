@@ -24,6 +24,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \subsubsection{Phân hệ Quản lý Tài khoản, Doanh nghiệp và Phân quyền}
 
 \paragraph{Bảng users.}
+Lưu trữ thông tin tài khoản người dùng trên toàn hệ thống (ứng viên, nhà tuyển dụng, quản trị viên), bao gồm thông tin định danh, thông tin xác thực, ảnh đại diện và trạng thái hoạt động.
 
 \begin{table}[H]
     \centering
@@ -60,6 +61,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng roles.}
+Danh mục các vai trò phân quyền trong hệ thống nhằm kiểm soát quyền truy cập theo vai trò (RBAC).
 
 \begin{table}[H]
     \centering
@@ -82,6 +84,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng user\_roles.}
+Bảng trung gian biểu diễn quan hệ nhiều--nhiều giữa người dùng và vai trò được gán.
 
 \begin{table}[H]
     \centering
@@ -104,6 +107,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng refresh\_tokens.}
+Lưu trữ mã làm mới phiên đăng nhập (dạng băm) kèm thời hạn hiệu lực và trạng thái thu hồi để phục vụ cơ chế cấp lại Access Token an toàn.
 
 \begin{table}[H]
     \centering
@@ -134,6 +138,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng companies.}
+Lưu trữ hồ sơ doanh nghiệp, bao gồm thông tin liên hệ, mã số thuế, logo, vector phục vụ tìm kiếm và trạng thái xác minh pháp lý bởi quản trị viên.
 
 \begin{table}[H]
     \centering
@@ -178,6 +183,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng company\_memberships.}
+Quản lý tư cách thành viên của người dùng trong doanh nghiệp cùng vai trò nội bộ và trạng thái hoạt động.
 
 \begin{table}[H]
     \centering
@@ -206,6 +212,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng company\_invitations.}
+Lưu trữ lời mời gia nhập doanh nghiệp do thành viên quản trị gửi tới người dùng khác kèm thời hạn hiệu lực và trạng thái phản hồi.
 
 \begin{table}[H]
     \centering
@@ -242,6 +249,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng company\_join\_requests.}
+Ghi nhận các yêu cầu xin gia nhập doanh nghiệp từ nhà tuyển dụng cùng thông tin người xét duyệt và trạng thái xử lý.
 
 \begin{table}[H]
     \centering
@@ -274,6 +282,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng company\_follows.}
+Lưu trữ quan hệ theo dõi giữa người dùng và các doanh nghiệp quan tâm.
 
 \begin{table}[H]
     \centering
@@ -300,6 +309,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \subsubsection{Phân hệ Quản lý Tệp tin và Đa phương tiện}
 
 \paragraph{Bảng media\_files.}
+Quản lý tập trung siêu dữ liệu của các tệp tin đa phương tiện và tài liệu (ảnh đại diện, logo, ảnh thu nhỏ mẫu CV, tệp CV PDF) được lưu trữ trên dịch vụ đám mây Cloudinary.
 
 \begin{table}[H]
     \centering
@@ -338,6 +348,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \subsubsection{Phân hệ Công cụ Biên soạn CV theo Mẫu}
 
 \paragraph{Bảng cv\_templates.}
+Lưu trữ danh mục mẫu CV chuẩn hóa kèm cấu trúc nội dung, bố cục mặc định, ngôn ngữ, ảnh thu nhỏ và trạng thái kích hoạt.
 
 \begin{table}[H]
     \centering
@@ -376,6 +387,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng cvs.}
+Lưu trữ hồ sơ CV của ứng viên theo mô hình tách biệt nội dung và bố cục dưới dạng dữ liệu có cấu trúc (JSONB), hỗ trợ trạng thái công khai và xóa mềm.
 
 \begin{table}[H]
     \centering
@@ -408,6 +420,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng cv\_versions.}
+Lưu vết các mốc phiên bản của mỗi CV tại từng thời điểm, làm dữ liệu tham chiếu bất biến khi ứng viên nộp hồ sơ hoặc phân tích bằng AI.
 
 \begin{table}[H]
     \centering
@@ -444,6 +457,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng cv\_embeddings.}
+Lưu trữ vector nhúng ngữ nghĩa 768 chiều được tạo từ nội dung phiên bản CV để phục vụ đối sánh và gợi ý việc làm.
 
 \begin{table}[H]
     \centering
@@ -474,6 +488,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \subsubsection{Phân hệ Tuyển dụng và Quản lý Ứng tuyển}
 
 \paragraph{Bảng job\_postings.}
+Lưu trữ thông tin chi tiết các tin tuyển dụng của doanh nghiệp, bao gồm mô tả công việc, yêu cầu, đãi ngộ, dải lương, địa điểm hành chính, số lượng cần tuyển, hạn nộp và trạng thái kiểm duyệt.
 
 \begin{table}[H]
     \centering
@@ -530,6 +545,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng job\_skills.}
+Bảng trung gian liên kết tin tuyển dụng với các kỹ năng yêu cầu trong danh mục dùng chung.
 
 \begin{table}[H]
     \centering
@@ -554,6 +570,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng job\_industries.}
+Bảng trung gian phân loại tin tuyển dụng theo các ngành nghề tương ứng.
 
 \begin{table}[H]
     \centering
@@ -576,6 +593,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng job\_bookmarks.}
+Lưu trữ danh sách các tin tuyển dụng đã được ứng viên đánh dấu lưu lại để theo dõi.
 
 \begin{table}[H]
     \centering
@@ -600,6 +618,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng applications.}
+Quản lý hồ sơ ứng tuyển của ứng viên vào từng tin tuyển dụng, hỗ trợ nộp bằng phiên bản CV trực tuyến hoặc tệp PDF tải lên kèm thư giới thiệu và trạng thái xét duyệt hiện tại.
 
 \begin{table}[H]
     \centering
@@ -636,6 +655,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng application\_status\_histories.}
+Lưu vết toàn bộ lịch sử chuyển đổi trạng thái của hồ sơ ứng tuyển cùng người thực hiện và ghi chú phản hồi.
 
 \begin{table}[H]
     \centering
@@ -670,6 +690,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \subsubsection{Phân hệ Trợ lý AI và Đề xuất Thông minh}
 
 \paragraph{Bảng ai\_conversations.}
+Quản lý các phiên hội thoại giữa ứng viên và Trợ lý AI, có thể gắn với một CV cụ thể làm ngữ cảnh trao đổi.
 
 \begin{table}[H]
     \centering
@@ -704,6 +725,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng ai\_messages.}
+Lưu trữ từng thông điệp trao đổi trong phiên hội thoại AI kèm vai trò người gửi và siêu dữ liệu ngữ cảnh.
 
 \begin{table}[H]
     \centering
@@ -732,6 +754,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng ai\_match\_results.}
+Lưu trữ kết quả phân tích và chấm điểm độ tương thích giữa hồ sơ ứng tuyển (hoặc phiên bản CV) và tin tuyển dụng do AI thực hiện.
 
 \begin{table}[H]
     \centering
@@ -762,6 +785,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng job\_embeddings.}
+Lưu trữ vector nhúng ngữ nghĩa 768 chiều của tin tuyển dụng phục vụ tìm kiếm và xếp hạng việc làm phù hợp.
 
 \begin{table}[H]
     \centering
@@ -790,6 +814,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 \end{table}
 
 \paragraph{Bảng job\_recommendations.}
+Lưu trữ danh sách các tin tuyển dụng được hệ thống gợi ý cho từng ứng viên kèm điểm số phù hợp và thời điểm sinh gợi ý.
 
 \begin{table}[H]
     \centering
@@ -822,6 +847,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
 Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền để quản lý thông tin dùng chung trên nền tảng. Một số bảng này đồng thời được các phân hệ tuyển dụng và CV tham chiếu.
 
 \paragraph{Bảng provinces.}
+Danh mục đơn vị hành chính cấp Tỉnh/Thành phố dùng chung cho bộ lọc địa điểm và tin tuyển dụng.
 
 \begin{table}[H]
     \centering
@@ -848,6 +874,7 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
 \end{table}
 
 \paragraph{Bảng wards.}
+Danh mục đơn vị hành chính cấp Phường/Xã trực thuộc từng Tỉnh/Thành phố tương ứng.
 
 \begin{table}[H]
     \centering
@@ -876,6 +903,7 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
 \end{table}
 
 \paragraph{Bảng industry\_groups.}
+Danh mục các nhóm ngành nghề lớn dùng để phân cấp ngành nghề trong hệ thống.
 
 \begin{table}[H]
     \centering
@@ -902,6 +930,7 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
 \end{table}
 
 \paragraph{Bảng industries.}
+Danh mục các ngành nghề cụ thể trực thuộc từng nhóm ngành nghề.
 
 \begin{table}[H]
     \centering
@@ -930,6 +959,7 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
 \end{table}
 
 \paragraph{Bảng skills.}
+Danh mục các kỹ năng chuyên môn dùng chung cho tin tuyển dụng và phân tích hồ sơ.
 
 \begin{table}[H]
     \centering
@@ -954,6 +984,7 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
 \end{table}
 
 \paragraph{Bảng notifications.}
+Lưu trữ các thông báo nghiệp vụ và cảnh báo hệ thống gửi tới người dùng, bao gồm nội dung, tài nguyên liên kết, trạng thái đã đọc và thời điểm phát qua SignalR.
 
 \begin{table}[H]
     \centering

@@ -6,7 +6,7 @@
 
 Mỗi chức năng mô tả mục đích, giao diện, dữ liệu sử dụng và cách xử lý. Bảng điều khiển trình bày các thành phần của giao diện hiện có. Với nghiệp vụ được cung cấp qua API, phần xử lý mô tả các bước và dữ liệu tương ứng. Trong bảng dữ liệu, dấu X cho biết thao tác được thực hiện ở ít nhất một nhánh của chức năng.
 
-Khi API trả lỗi nghiệp vụ hoặc lỗi xác thực, phản hồi JSON gồm thông tin lỗi trong trường \texttt{error} và mã theo dõi trong trường \texttt{correlationId}. Mã theo dõi cũng được gửi qua tiêu đề HTTP \texttt{X-Correlation-ID} để đối chiếu yêu cầu. Mã trạng thái HTTP phản ánh loại lỗi, chẳng hạn 401 khi cần xác thực, 403 khi thiếu quyền, 404 khi không tìm thấy dữ liệu, 409 khi xung đột và 422 khi đầu vào không hợp lệ.
+Khi API trả lỗi nghiệp vụ hoặc lỗi xác thực, phản hồi JSON gồm thông tin lỗi trong trường error và mã theo dõi trong trường correlationId. Mã theo dõi cũng được gửi qua tiêu đề HTTP X-Correlation-ID để đối chiếu yêu cầu. Mã trạng thái HTTP phản ánh loại lỗi, chẳng hạn 401 khi cần xác thực, 403 khi thiếu quyền, 404 khi không tìm thấy dữ liệu, 409 khi xung đột và 422 khi đầu vào không hợp lệ.
 
 \FloatBarrier
 \subsubsection{Chức năng đăng ký tài khoản}
@@ -70,13 +70,13 @@ Cho phép người dùng tạo tài khoản với vai trò Ứng viên hoặc Nh
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{users} & X &  &  & X \\
+        1 & users & X &  &  & X \\
         \hline
-        2 & \texttt{roles} &  &  &  & X \\
+        2 & roles &  &  &  & X \\
         \hline
-        3 & \texttt{user\_roles} & X &  &  & X \\
+        3 & user\_roles & X &  &  & X \\
         \hline
-        4 & \texttt{refresh\_tokens} & X &  &  &  \\
+        4 & refresh\_tokens & X &  &  &  \\
         \hline
     \end{tabular}%
     }
@@ -153,13 +153,13 @@ Xác thực tài khoản, cấp thông tin phiên truy cập và cho phép ngư�
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{users} & X &  &  & X \\
+        1 & users & X &  &  & X \\
         \hline
-        2 & \texttt{roles} &  &  &  & X \\
+        2 & roles &  &  &  & X \\
         \hline
-        3 & \texttt{user\_roles} & X &  &  & X \\
+        3 & user\_roles & X &  &  & X \\
         \hline
-        4 & \texttt{refresh\_tokens} & X & X &  & X \\
+        4 & refresh\_tokens & X & X &  & X \\
         \hline
     \end{tabular}%
     }
@@ -238,17 +238,19 @@ Cho phép người dùng đã đăng nhập xem và cập nhật thông tin cá 
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{users} &  & X &  & X \\
+        1 & users &  & X &  & X \\
         \hline
-        2 & \texttt{user\_roles} / \texttt{roles} &  &  &  & X \\
+        2 & user\_roles / roles &  &  &  & X \\
         \hline
-        3 & \texttt{media\_files} & X & X &  & X \\
+        3 & media\_files & X & X &  & X \\
         \hline
-        4 & \texttt{refresh\_tokens} &  & X &  & X \\
+        4 & refresh\_tokens &  & X &  & X \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -333,15 +335,15 @@ Các điều khiển tải tệp nằm trong trang hồ sơ, biểu mẫu doanh 
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{media\_files} & X & X &  & X \\
+        1 & media\_files & X & X &  & X \\
         \hline
-        2 & \texttt{users} &  &  &  & X \\
+        2 & users &  &  &  & X \\
         \hline
-        3 & \texttt{companies} &  &  &  & X \\
+        3 & companies &  &  &  & X \\
         \hline
-        4 & \texttt{cv\_templates} &  &  &  & X \\
+        4 & cv\_templates &  &  &  & X \\
         \hline
-        5 & \texttt{applications} &  &  &  & X \\
+        5 & applications &  &  &  & X \\
         \hline
     \end{tabular}%
     }
@@ -356,7 +358,7 @@ Các điều khiển tải tệp nằm trong trang hồ sơ, biểu mẫu doanh 
     \label{fig:act-2-3-4}
 \end{figure}
 
-Máy chủ kiểm tra tên, loại và kích thước tệp. Tệp hợp lệ được chuyển đến dịch vụ lưu trữ. Máy chủ lưu thông tin tệp và chủ sở hữu trong \texttt{media\_files}. Nếu ghi dữ liệu thất bại sau khi tải lên, hệ thống thực hiện dọn tệp vừa tải.
+Máy chủ kiểm tra tên, loại và kích thước tệp. Tệp hợp lệ được chuyển đến dịch vụ lưu trữ. Máy chủ lưu thông tin tệp và chủ sở hữu trong media\_files. Nếu ghi dữ liệu thất bại sau khi tải lên, hệ thống thực hiện dọn tệp vừa tải.
 
 Khi nhận yêu cầu xóa, máy chủ kiểm tra quyền thao tác và những tham chiếu từ hồ sơ người dùng, doanh nghiệp, mẫu CV và hồ sơ ứng tuyển. Nếu tệp còn được tham chiếu, yêu cầu bị từ chối. Nếu đủ điều kiện, hệ thống đánh dấu bản ghi đã xóa và lên lịch xóa tệp vật lý trên dịch vụ lưu trữ.
 
@@ -394,7 +396,7 @@ Cho phép ứng viên xem các mẫu CV đang hoạt động, xem trước và k
         \hline
         3 & Nút xem trước &  & Mở bản xem trước của mẫu. \\
         \hline
-        4 & Ô tiêu đề CV & \texttt{CV <tên mẫu>} & Đặt tên cho CV trong hộp thoại tạo từ mẫu. \\
+        4 & Ô tiêu đề CV & CV <tên mẫu> & Đặt tên cho CV trong hộp thoại tạo từ mẫu. \\
         \hline
         5 & Nút tạo CV &  & Tạo CV từ mẫu đã chọn. \\
         \hline
@@ -416,11 +418,11 @@ Cho phép ứng viên xem các mẫu CV đang hoạt động, xem trước và k
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{cv\_templates} &  &  &  & X \\
+        1 & cv\_templates &  &  &  & X \\
         \hline
-        2 & \texttt{cvs} & X &  &  &  \\
+        2 & cvs & X &  &  &  \\
         \hline
-        3 & \texttt{cv\_versions} & X &  &  &  \\
+        3 & cv\_versions & X &  &  &  \\
         \hline
     \end{tabular}%
     }
@@ -501,13 +503,13 @@ Thao tác xóa CV chỉ cập nhật thời điểm xóa. Bảng thứ hai mô t
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{cvs} &  & X &  & X \\
+        1 & cvs &  & X &  & X \\
         \hline
-        2 & \texttt{cv\_versions} & X &  &  & X \\
+        2 & cv\_versions & X &  &  & X \\
         \hline
-        3 & \texttt{cv\_templates} &  &  &  & X \\
+        3 & cv\_templates &  &  &  & X \\
         \hline
-        4 & \texttt{media\_files} & X &  &  & X \\
+        4 & media\_files & X &  &  & X \\
         \hline
     \end{tabular}%
     }
@@ -525,19 +527,21 @@ Thao tác xóa CV chỉ cập nhật thời điểm xóa. Bảng thứ hai mô t
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{cvs} &  &  &  & X \\
+        1 & cvs &  &  &  & X \\
         \hline
-        2 & \texttt{applications} &  &  &  & X \\
+        2 & applications &  &  &  & X \\
         \hline
-        3 & \texttt{cv\_versions} &  &  & X & X \\
+        3 & cv\_versions &  &  & X & X \\
         \hline
-        4 & \texttt{cv\_embeddings} &  &  & X &  \\
+        4 & cv\_embeddings &  &  & X &  \\
         \hline
-        5 & \texttt{media\_files} &  & X &  & X \\
+        5 & media\_files &  & X &  & X \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -610,9 +614,9 @@ Cho phép Admin duy trì mẫu CV dùng làm dữ liệu khởi tạo cho ứng 
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{cv\_templates} & X & X &  & X \\
+        1 & cv\_templates & X & X &  & X \\
         \hline
-        2 & \texttt{media\_files} &  &  &  & X \\
+        2 & media\_files &  &  &  & X \\
         \hline
     \end{tabular}%
     }
@@ -689,15 +693,15 @@ Cho phép khách truy cập và ứng viên khám phá các vị trí tuyển d�
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{job\_postings} &  &  &  & X \\
+        1 & job\_postings &  &  &  & X \\
         \hline
-        2 & \texttt{companies} &  &  &  & X \\
+        2 & companies &  &  &  & X \\
         \hline
-        3 & \texttt{job\_skills} / \texttt{skills} &  &  &  & X \\
+        3 & job\_skills / skills &  &  &  & X \\
         \hline
-        4 & \texttt{job\_industries} / \texttt{industries} &  &  &  & X \\
+        4 & job\_industries / industries &  &  &  & X \\
         \hline
-        5 & \texttt{provinces} / \texttt{wards} &  &  &  & X \\
+        5 & provinces / wards &  &  &  & X \\
         \hline
     \end{tabular}%
     }
@@ -754,6 +758,8 @@ Cho phép ứng viên lưu tin quan tâm để xem lại và quản lý danh sá
     }
 \end{table}
 
+\clearpage
+
 \noindent\textbf{Dữ liệu được dùng}
 
 \begin{table}[H]
@@ -768,11 +774,11 @@ Cho phép ứng viên lưu tin quan tâm để xem lại và quản lý danh sá
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{job\_bookmarks} & X &  & X & X \\
+        1 & job\_bookmarks & X &  & X & X \\
         \hline
-        2 & \texttt{job\_postings} &  &  &  & X \\
+        2 & job\_postings &  &  &  & X \\
         \hline
-        3 & \texttt{companies} &  &  &  & X \\
+        3 & companies &  &  &  & X \\
         \hline
     \end{tabular}%
     }
@@ -858,23 +864,25 @@ Cho phép Recruiter thuộc doanh nghiệp đã xác minh tạo, cập nhật v�
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{job\_postings} & X & X &  & X \\
+        1 & job\_postings & X & X &  & X \\
         \hline
-        2 & \texttt{job\_skills} & X &  & X & X \\
+        2 & job\_skills & X &  & X & X \\
         \hline
-        3 & \texttt{job\_industries} & X &  & X & X \\
+        3 & job\_industries & X &  & X & X \\
         \hline
-        4 & \texttt{companies} / \texttt{company\_memberships} &  &  &  & X \\
+        4 & companies / company\_memberships &  &  &  & X \\
         \hline
-        5 & \texttt{provinces} / \texttt{wards} / \texttt{skills} / \texttt{industries} &  &  &  & X \\
+        5 & provinces / wards / skills / industries &  &  &  & X \\
         \hline
-        6 & \texttt{company\_follows} &  &  &  & X \\
+        6 & company\_follows &  &  &  & X \\
         \hline
-        7 & \texttt{notifications} & X & X &  & X \\
+        7 & notifications & X & X &  & X \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -885,9 +893,9 @@ Cho phép Recruiter thuộc doanh nghiệp đã xác minh tạo, cập nhật v�
     \label{fig:act-2-3-10}
 \end{figure}
 
-Khi tạo tin, máy chủ xác minh tư cách thành viên đang hoạt động của nhà tuyển dụng và trạng thái đã xác minh của doanh nghiệp. Hệ thống kiểm tra các trường bắt buộc, danh mục, hạn nộp, lương và số lượng tuyển, sau đó lưu tin ở trạng thái \texttt{PendingReview}. Thông báo cho người theo dõi công ty được tạo trong luồng lưu tin. Sau khi giao dịch hoàn tất, tác vụ nền chuyển thông báo qua SignalR theo lô. Quyết định phát hành hoặc từ chối do quản trị viên thực hiện trong luồng kiểm duyệt.
+Khi tạo tin, máy chủ xác minh tư cách thành viên đang hoạt động của nhà tuyển dụng và trạng thái đã xác minh của doanh nghiệp. Hệ thống kiểm tra các trường bắt buộc, danh mục, hạn nộp, lương và số lượng tuyển, sau đó lưu tin ở trạng thái PendingReview. Thông báo cho người theo dõi công ty được tạo trong luồng lưu tin. Sau khi giao dịch hoàn tất, tác vụ nền chuyển thông báo qua SignalR theo lô. Quyết định phát hành hoặc từ chối do quản trị viên thực hiện trong luồng kiểm duyệt.
 
-Khi nhà tuyển dụng sửa ngành nghề hoặc kỹ năng, các liên kết được thêm hoặc xóa theo danh sách mới. Nhà tuyển dụng có thể sửa tin chưa ở trạng thái \texttt{Closed} hoặc \texttt{Expired} và có thể đóng tin đủ điều kiện. Tác vụ định kỳ chuyển tin đã phát hành quá hạn sang \texttt{Expired}.
+Khi nhà tuyển dụng sửa ngành nghề hoặc kỹ năng, các liên kết được thêm hoặc xóa theo danh sách mới. Nhà tuyển dụng có thể sửa tin chưa ở trạng thái Closed hoặc Expired và có thể đóng tin đủ điều kiện. Tác vụ định kỳ chuyển tin đã phát hành quá hạn sang Expired.
 
 \FloatBarrier
 \subsubsection{Chức năng ứng tuyển và theo dõi hồ sơ}
@@ -935,6 +943,8 @@ Cho phép ứng viên nộp hồ sơ cho tin còn hiệu lực, theo dõi tiến
     }
 \end{table}
 
+\clearpage
+
 \noindent\textbf{Dữ liệu được dùng}
 
 \begin{table}[H]
@@ -949,27 +959,29 @@ Cho phép ứng viên nộp hồ sơ cho tin còn hiệu lực, theo dõi tiến
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{applications} & X & X &  & X \\
+        1 & applications & X & X &  & X \\
         \hline
-        2 & \texttt{application\_status\_histories} & X &  &  & X \\
+        2 & application\_status\_histories & X &  &  & X \\
         \hline
-        3 & \texttt{cvs} / \texttt{cv\_versions} &  &  &  & X \\
+        3 & cvs / cv\_versions &  &  &  & X \\
         \hline
-        4 & \texttt{media\_files} & X &  &  & X \\
+        4 & media\_files & X &  &  & X \\
         \hline
-        5 & \texttt{job\_postings} &  & X &  & X \\
+        5 & job\_postings &  & X &  & X \\
         \hline
-        6 & \texttt{companies} / \texttt{company\_memberships} &  &  &  & X \\
+        6 & companies / company\_memberships &  &  &  & X \\
         \hline
-        7 & \texttt{cv\_embeddings} / \texttt{job\_embeddings} &  &  &  & X \\
+        7 & cv\_embeddings / job\_embeddings &  &  &  & X \\
         \hline
-        8 & \texttt{ai\_match\_results} & X &  &  &  \\
+        8 & ai\_match\_results & X &  &  &  \\
         \hline
-        9 & \texttt{notifications} & X & X &  & X \\
+        9 & notifications & X & X &  & X \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -982,9 +994,9 @@ Cho phép ứng viên nộp hồ sơ cho tin còn hiệu lực, theo dõi tiến
 
 Ứng viên chọn một nguồn CV. Với CV trực tuyến, ứng dụng truy vấn phiên bản mới nhất của CV đã chọn. Với PDF, ứng dụng tải tệp rồi gửi định danh tệp. Máy chủ kiểm tra tin đang phát hành, doanh nghiệp đã xác minh, hạn tuyển và quyền sở hữu tài liệu. PDF đã dùng cho hồ sơ khác hoặc vượt quá 5 MB bị từ chối. Mỗi ứng viên chỉ được nộp một hồ sơ cho mỗi tin.
 
-Hệ thống lưu hồ sơ và lịch sử ban đầu với trạng thái \texttt{Submitted}. Với CV trực tuyến, hệ thống có thể tính và lưu kết quả so khớp. Sau khi lưu hồ sơ, hệ thống ghi thông báo cho thành viên công ty và có thể gộp các thông báo đến liên tiếp khi phát qua SignalR.
+Hệ thống lưu hồ sơ và lịch sử ban đầu với trạng thái Submitted. Với CV trực tuyến, hệ thống có thể tính và lưu kết quả so khớp. Sau khi lưu hồ sơ, hệ thống ghi thông báo cho thành viên công ty và có thể gộp các thông báo đến liên tiếp khi phát qua SignalR.
 
-Ứng viên xem danh sách và lịch sử của hồ sơ thuộc tài khoản. Trước vòng phỏng vấn, nếu trạng thái còn cho phép và hồ sơ thuộc người yêu cầu, máy chủ chuyển hồ sơ sang \texttt{Withdrawn} và ghi lịch sử kèm lý do nếu có. Việc nhà tuyển dụng cập nhật tiến trình được mô tả ở mục 2.3.14.
+Ứng viên xem danh sách và lịch sử của hồ sơ thuộc tài khoản. Trước vòng phỏng vấn, nếu trạng thái còn cho phép và hồ sơ thuộc người yêu cầu, máy chủ chuyển hồ sơ sang Withdrawn và ghi lịch sử kèm lý do nếu có. Việc nhà tuyển dụng cập nhật tiến trình được mô tả ở mục 2.3.14.
 
 \FloatBarrier
 \subsubsection{Chức năng quản lý doanh nghiệp và thành viên}
@@ -1060,23 +1072,25 @@ Cho phép nhà tuyển dụng tạo và quản lý hồ sơ doanh nghiệp, mờ
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{companies} & X & X &  & X \\
+        1 & companies & X & X &  & X \\
         \hline
-        2 & \texttt{company\_memberships} & X & X &  & X \\
+        2 & company\_memberships & X & X &  & X \\
         \hline
-        3 & \texttt{company\_invitations} & X & X &  & X \\
+        3 & company\_invitations & X & X &  & X \\
         \hline
-        4 & \texttt{company\_join\_requests} &  & X &  & X \\
+        4 & company\_join\_requests &  & X &  & X \\
         \hline
-        5 & \texttt{media\_files} & X & X &  & X \\
+        5 & media\_files & X & X &  & X \\
         \hline
-        6 & \texttt{users} / \texttt{user\_roles} / \texttt{roles} &  &  &  & X \\
+        6 & users / user\_roles / roles &  &  &  & X \\
         \hline
-        7 & \texttt{notifications} & X &  &  & X \\
+        7 & notifications & X &  &  & X \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -1091,7 +1105,7 @@ Khi tạo doanh nghiệp, máy chủ kiểm tra mã số thuế duy nhất, gi�
 
 Chủ sở hữu gửi lời mời tới tài khoản nhà tuyển dụng. Lời mời đang chờ không được trùng và thời hạn phải còn hiệu lực khi phản hồi. Người nhận có thể chấp nhận để gia nhập hoặc từ chối. Chủ sở hữu cũng có thể duyệt yêu cầu gia nhập được gửi từ trang chi tiết công ty. Khi chấp thuận, hệ thống tạo hoặc kích hoạt lại tư cách thành viên.
 
-Chủ sở hữu có thể chuyển quyền cho thành viên đủ điều kiện hoặc loại thành viên. Thành viên có thể chủ động rời doanh nghiệp. Hệ thống cập nhật tư cách thành viên sang \texttt{Left} khi một người bị loại hoặc rời công ty. Những nghiệp vụ phát sinh thông báo lưu thông báo trước khi gửi qua SignalR.
+Chủ sở hữu có thể chuyển quyền cho thành viên đủ điều kiện hoặc loại thành viên. Thành viên có thể chủ động rời doanh nghiệp. Hệ thống cập nhật tư cách thành viên sang Left khi một người bị loại hoặc rời công ty. Những nghiệp vụ phát sinh thông báo lưu thông báo trước khi gửi qua SignalR.
 
 \FloatBarrier
 \subsubsection{Chức năng khám phá, theo dõi doanh nghiệp và danh sách tuyển dụng}
@@ -1158,23 +1172,25 @@ Giao diện gồm trang chi tiết doanh nghiệp và danh sách doanh nghiệp 
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{companies} &  &  &  & X \\
+        1 & companies &  &  &  & X \\
         \hline
-        2 & \texttt{company\_follows} & X &  & X & X \\
+        2 & company\_follows & X &  & X & X \\
         \hline
-        3 & \texttt{job\_postings} &  &  &  & X \\
+        3 & job\_postings &  &  &  & X \\
         \hline
-        4 & \texttt{company\_memberships} &  &  &  & X \\
+        4 & company\_memberships &  &  &  & X \\
         \hline
-        5 & \texttt{company\_join\_requests} & X &  &  & X \\
+        5 & company\_join\_requests & X &  &  & X \\
         \hline
-        6 & \texttt{users} &  &  &  & X \\
+        6 & users &  &  &  & X \\
         \hline
-        7 & \texttt{notifications} & X &  &  &  \\
+        7 & notifications & X &  &  &  \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -1231,6 +1247,8 @@ Cho phép Recruiter thuộc doanh nghiệp xem hồ sơ đã nhận, đọc CV/t
     }
 \end{table}
 
+\clearpage
+
 \noindent\textbf{Dữ liệu được dùng}
 
 \begin{table}[H]
@@ -1245,19 +1263,19 @@ Cho phép Recruiter thuộc doanh nghiệp xem hồ sơ đã nhận, đọc CV/t
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{applications} &  & X &  & X \\
+        1 & applications &  & X &  & X \\
         \hline
-        2 & \texttt{application\_status\_histories} & X &  &  &  \\
+        2 & application\_status\_histories & X &  &  &  \\
         \hline
-        3 & \texttt{job\_postings} &  & X &  & X \\
+        3 & job\_postings &  & X &  & X \\
         \hline
-        4 & \texttt{company\_memberships} / \texttt{companies} &  &  &  & X \\
+        4 & company\_memberships / companies &  &  &  & X \\
         \hline
-        5 & \texttt{users} &  &  &  & X \\
+        5 & users &  &  &  & X \\
         \hline
-        6 & \texttt{cv\_versions} / \texttt{media\_files} &  &  &  & X \\
+        6 & cv\_versions / media\_files &  &  &  & X \\
         \hline
-        7 & \texttt{notifications} & X & X &  & X \\
+        7 & notifications & X & X &  & X \\
         \hline
     \end{tabular}%
     }
@@ -1274,7 +1292,7 @@ Cho phép Recruiter thuộc doanh nghiệp xem hồ sơ đã nhận, đọc CV/t
 
 Máy chủ kiểm tra vai trò nhà tuyển dụng và tư cách thành viên đang hoạt động trước khi trả danh sách hồ sơ theo doanh nghiệp hoặc theo tin. Khi nhận yêu cầu cập nhật, hệ thống kiểm tra bước chuyển được phép và độ dài ghi chú. Trạng thái hồ sơ, lịch sử và thông báo cho ứng viên được ghi trong cùng một giao dịch.
 
-Khi hồ sơ chuyển sang \texttt{Offered} hoặc \texttt{Hired}, hệ thống tính số vị trí đã được giữ và có thể đóng tin nếu đã đủ chỉ tiêu. Nếu hồ sơ rời trạng thái giữ chỗ và chỉ tiêu còn trống, hệ thống có thể mở lại tin đã đóng. Sau khi lưu thay đổi, tác vụ nền gửi thông báo cho ứng viên.
+Khi hồ sơ chuyển sang Offered hoặc Hired, hệ thống tính số vị trí đã được giữ và có thể đóng tin nếu đã đủ chỉ tiêu. Nếu hồ sơ rời trạng thái giữ chỗ và chỉ tiêu còn trống, hệ thống có thể mở lại tin đã đóng. Sau khi lưu thay đổi, tác vụ nền gửi thông báo cho ứng viên.
 
 \FloatBarrier
 \subsubsection{Chức năng xác minh doanh nghiệp và kiểm duyệt tin tuyển dụng}
@@ -1346,17 +1364,19 @@ Cho phép quản trị viên xác minh doanh nghiệp, xét duyệt tin đang ch
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{companies} &  & X &  & X \\
+        1 & companies &  & X &  & X \\
         \hline
-        2 & \texttt{job\_postings} &  & X &  & X \\
+        2 & job\_postings &  & X &  & X \\
         \hline
-        3 & \texttt{company\_memberships} &  &  &  & X \\
+        3 & company\_memberships &  &  &  & X \\
         \hline
-        4 & \texttt{notifications} & X &  &  & X \\
+        4 & notifications & X &  &  & X \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -1369,7 +1389,7 @@ Cho phép quản trị viên xác minh doanh nghiệp, xét duyệt tin đang ch
 
 Khi xác minh doanh nghiệp, quản trị viên chọn chấp thuận hoặc từ chối. Từ chối yêu cầu lý do từ 5 đến 1.000 ký tự. Máy chủ cập nhật trạng thái, thời điểm xác minh và tạo thông báo cho chủ sở hữu nếu có người nhận phù hợp.
 
-Khi kiểm duyệt tin đang \texttt{PendingReview}, quản trị viên có thể phát hành hoặc từ chối. Trước khi phát hành, máy chủ kiểm tra doanh nghiệp đã được xác minh. Quản trị viên cũng có thể đóng tin đang \texttt{Published}. Thao tác không phù hợp với trạng thái hiện tại bị từ chối. Khi có thông báo, hệ thống lưu quyết định và thông báo trước khi chuyển thông báo qua SignalR.
+Khi kiểm duyệt tin đang PendingReview, quản trị viên có thể phát hành hoặc từ chối. Trước khi phát hành, máy chủ kiểm tra doanh nghiệp đã được xác minh. Quản trị viên cũng có thể đóng tin đang Published. Thao tác không phù hợp với trạng thái hiện tại bị từ chối. Khi có thông báo, hệ thống lưu quyết định và thông báo trước khi chuyển thông báo qua SignalR.
 
 \FloatBarrier
 \subsubsection{Chức năng phân tích mức độ phù hợp giữa CV và tin tuyển dụng}
@@ -1413,7 +1433,7 @@ Cung cấp thông tin hỗ trợ ứng viên đánh giá mức độ đáp ứng
 
 \noindent\textbf{Dữ liệu được dùng}
 
-\texttt{cv\_versions} và các embedding đã lưu được truy vấn theo nguồn dữ liệu và tham số của API. Với luồng trên giao diện, văn bản CV được lấy từ trình biên soạn.
+cv\_versions và các embedding đã lưu được truy vấn theo nguồn dữ liệu và tham số của API. Với luồng trên giao diện, văn bản CV được lấy từ trình biên soạn.
 
 \begin{table}[H]
     \centering
@@ -1427,13 +1447,13 @@ Cung cấp thông tin hỗ trợ ứng viên đánh giá mức độ đáp ứng
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{job\_postings} &  &  &  & X \\
+        1 & job\_postings &  &  &  & X \\
         \hline
-        2 & \texttt{job\_skills} / \texttt{skills} &  &  &  & X \\
+        2 & job\_skills / skills &  &  &  & X \\
         \hline
-        3 & \texttt{cv\_versions} &  &  &  & X \\
+        3 & cv\_versions &  &  &  & X \\
         \hline
-        4 & \texttt{cv\_embeddings} / \texttt{job\_embeddings} &  &  &  & X \\
+        4 & cv\_embeddings / job\_embeddings &  &  &  & X \\
         \hline
     \end{tabular}%
     }
@@ -1450,7 +1470,7 @@ Cung cấp thông tin hỗ trợ ứng viên đánh giá mức độ đáp ứng
 
 Ứng viên chọn vị trí mục tiêu và yêu cầu chấm điểm. Ứng dụng gửi văn bản từ CV đang chỉnh sửa, kể cả phần chưa lưu. Máy chủ đối chiếu nội dung với tin đã chọn hoặc văn bản mô tả công việc. API cũng hỗ trợ nhận định danh phiên bản CV. Hệ thống dùng lại kết quả đã lưu tạm khi dữ liệu đầu vào trùng khớp.
 
-Bộ máy so khớp tính điểm theo dữ liệu CV và yêu cầu công việc. Khi có đủ embedding tương ứng, hệ thống dùng thêm độ tương đồng ngữ nghĩa. Gemini hỗ trợ diễn giải kết quả. Nếu dịch vụ gặp lỗi, hệ thống vẫn có thể trả điểm và nhận xét dự phòng. Việc ghi \texttt{ai\_match\_results} thuộc luồng nộp hồ sơ bằng CV trực tuyến tại mục 2.3.11.
+Bộ máy so khớp tính điểm theo dữ liệu CV và yêu cầu công việc. Khi có đủ embedding tương ứng, hệ thống dùng thêm độ tương đồng ngữ nghĩa. Gemini hỗ trợ diễn giải kết quả. Nếu dịch vụ gặp lỗi, hệ thống vẫn có thể trả điểm và nhận xét dự phòng. Việc ghi ai\_match\_results thuộc luồng nộp hồ sơ bằng CV trực tuyến tại mục 2.3.11.
 
 \FloatBarrier
 \subsubsection{Chức năng gợi ý việc làm phù hợp}
@@ -1508,13 +1528,13 @@ Luồng xếp hạng nhận văn bản từ giao diện và có thể nhận đ�
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{job\_postings} &  &  &  & X \\
+        1 & job\_postings &  &  &  & X \\
         \hline
-        2 & \texttt{companies} &  &  &  & X \\
+        2 & companies &  &  &  & X \\
         \hline
-        3 & \texttt{job\_skills} / \texttt{skills} &  &  &  & X \\
+        3 & job\_skills / skills &  &  &  & X \\
         \hline
-        4 & \texttt{cv\_versions} &  &  &  & X \\
+        4 & cv\_versions &  &  &  & X \\
         \hline
     \end{tabular}%
     }
@@ -1532,21 +1552,23 @@ Luồng xếp hạng nhận văn bản từ giao diện và có thể nhận đ�
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{cvs} / \texttt{cv\_versions} &  &  &  & X \\
+        1 & cvs / cv\_versions &  &  &  & X \\
         \hline
-        2 & \texttt{cv\_embeddings} & X & X &  & X \\
+        2 & cv\_embeddings & X & X &  & X \\
         \hline
-        3 & \texttt{job\_embeddings} &  &  &  & X \\
+        3 & job\_embeddings &  &  &  & X \\
         \hline
-        4 & \texttt{job\_postings} / \texttt{companies} &  &  &  & X \\
+        4 & job\_postings / companies &  &  &  & X \\
         \hline
-        5 & \texttt{job\_skills} / \texttt{skills} &  &  &  & X \\
+        5 & job\_skills / skills &  &  &  & X \\
         \hline
-        6 & \texttt{job\_recommendations} & X & X &  & X \\
+        6 & job\_recommendations & X & X &  & X \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -1619,11 +1641,13 @@ Nội dung các mục CV được lấy từ trạng thái đang biên soạn. K
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{job\_postings} &  &  &  & X \\
+        1 & job\_postings &  &  &  & X \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -1663,13 +1687,15 @@ Phạm vi chức năng hiện tại là API dành cho ứng viên. Giao diện h
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{ai\_conversations} & X & X & X & X \\
+        1 & ai\_conversations & X & X & X & X \\
         \hline
-        2 & \texttt{ai\_messages} & X &  & X & X \\
+        2 & ai\_messages & X &  & X & X \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -1726,6 +1752,8 @@ Cho phép quản trị viên tìm kiếm tài khoản, khóa tài khoản vi ph�
     }
 \end{table}
 
+\clearpage
+
 \noindent\textbf{Dữ liệu được dùng}
 
 \begin{table}[H]
@@ -1740,11 +1768,11 @@ Cho phép quản trị viên tìm kiếm tài khoản, khóa tài khoản vi ph�
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{users} &  & X &  & X \\
+        1 & users &  & X &  & X \\
         \hline
-        2 & \texttt{user\_roles} / \texttt{roles} &  &  &  & X \\
+        2 & user\_roles / roles &  &  &  & X \\
         \hline
-        3 & \texttt{refresh\_tokens} &  & X &  & X \\
+        3 & refresh\_tokens &  & X &  & X \\
         \hline
     \end{tabular}%
     }
@@ -1759,9 +1787,9 @@ Cho phép quản trị viên tìm kiếm tài khoản, khóa tài khoản vi ph�
     \label{fig:act-2-3-20}
 \end{figure}
 
-Quản trị viên truy vấn tài khoản theo từ khóa, vai trò hoặc trạng thái. Khi khóa tài khoản, máy chủ kiểm tra lý do và cập nhật sang \texttt{Locked}. Khi khôi phục, trạng thái được đặt về \texttt{Active}. API cũng hỗ trợ đặt trạng thái \texttt{Inactive}.
+Quản trị viên truy vấn tài khoản theo từ khóa, vai trò hoặc trạng thái. Khi khóa tài khoản, máy chủ kiểm tra lý do và cập nhật sang Locked. Khi khôi phục, trạng thái được đặt về Active. API cũng hỗ trợ đặt trạng thái Inactive.
 
-Máy chủ từ chối yêu cầu chuyển sang trạng thái hiện tại và bảo vệ tài khoản quản trị đang hoạt động cuối cùng khỏi bị khóa hoặc vô hiệu hóa. Khi chuyển sang \texttt{Locked} hoặc \texttt{Inactive}, máy chủ thu hồi toàn bộ refresh token chưa thu hồi của người dùng.
+Máy chủ từ chối yêu cầu chuyển sang trạng thái hiện tại và bảo vệ tài khoản quản trị đang hoạt động cuối cùng khỏi bị khóa hoặc vô hiệu hóa. Khi chuyển sang Locked hoặc Inactive, máy chủ thu hồi toàn bộ refresh token chưa thu hồi của người dùng.
 
 \FloatBarrier
 \subsubsection{Chức năng quản lý danh mục ngành nghề, kỹ năng và địa điểm}
@@ -1819,6 +1847,8 @@ Cho phép Admin duy trì dữ liệu nền được dùng trong CV, tin tuyển 
     }
 \end{table}
 
+\clearpage
+
 \noindent\textbf{Dữ liệu được dùng}
 
 \begin{table}[H]
@@ -1833,15 +1863,15 @@ Cho phép Admin duy trì dữ liệu nền được dùng trong CV, tin tuyển 
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{industry\_groups} & X & X &  & X \\
+        1 & industry\_groups & X & X &  & X \\
         \hline
-        2 & \texttt{industries} & X & X &  & X \\
+        2 & industries & X & X &  & X \\
         \hline
-        3 & \texttt{skills} & X & X &  & X \\
+        3 & skills & X & X &  & X \\
         \hline
-        4 & \texttt{provinces} & X & X &  & X \\
+        4 & provinces & X & X &  & X \\
         \hline
-        5 & \texttt{wards} & X & X &  & X \\
+        5 & wards & X & X &  & X \\
         \hline
     \end{tabular}%
     }
@@ -1910,13 +1940,13 @@ Cung cấp cho quản trị viên số liệu tổng hợp về người dùng, 
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{users} &  &  &  & X \\
+        1 & users &  &  &  & X \\
         \hline
-        2 & \texttt{companies} &  &  &  & X \\
+        2 & companies &  &  &  & X \\
         \hline
-        3 & \texttt{job\_postings} &  &  &  & X \\
+        3 & job\_postings &  &  &  & X \\
         \hline
-        4 & \texttt{applications} &  &  &  & X \\
+        4 & applications &  &  &  & X \\
         \hline
     \end{tabular}%
     }
@@ -2000,7 +2030,7 @@ Các nghiệp vụ nguồn ghi thông báo khi có sự kiện liên quan. Các 
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{notifications} &  & X & X & X \\
+        1 & notifications &  & X & X & X \\
         \hline
     \end{tabular}%
     }
@@ -2018,13 +2048,15 @@ Các nghiệp vụ nguồn ghi thông báo khi có sự kiện liên quan. Các 
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{users} / \texttt{user\_roles} / \texttt{roles} &  &  &  & X \\
+        1 & users / user\_roles / roles &  &  &  & X \\
         \hline
-        2 & \texttt{notifications} & X &  &  &  \\
+        2 & notifications & X &  &  &  \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -2082,6 +2114,8 @@ Cung cấp nhóm ngành, ngành nghề, kỹ năng chuẩn hóa và địa đi�
     }
 \end{table}
 
+\clearpage
+
 \noindent\textbf{Dữ liệu được dùng}
 
 \begin{table}[H]
@@ -2096,15 +2130,15 @@ Cung cấp nhóm ngành, ngành nghề, kỹ năng chuẩn hóa và địa đi�
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{industry\_groups} &  &  &  & X \\
+        1 & industry\_groups &  &  &  & X \\
         \hline
-        2 & \texttt{industries} &  &  &  & X \\
+        2 & industries &  &  &  & X \\
         \hline
-        3 & \texttt{skills} &  &  &  & X \\
+        3 & skills &  &  &  & X \\
         \hline
-        4 & \texttt{provinces} &  &  &  & X \\
+        4 & provinces &  &  &  & X \\
         \hline
-        5 & \texttt{wards} &  &  &  & X \\
+        5 & wards &  &  &  & X \\
         \hline
     \end{tabular}%
     }
@@ -2184,15 +2218,15 @@ Cho phép ứng viên xem nhanh việc làm đang tuyển, hồ sơ đã nộp v
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{job\_postings} / \texttt{companies} &  &  &  & X \\
+        1 & job\_postings / companies &  &  &  & X \\
         \hline
-        2 & \texttt{job\_skills} / \texttt{skills} &  &  &  & X \\
+        2 & job\_skills / skills &  &  &  & X \\
         \hline
-        3 & \texttt{applications} &  &  &  & X \\
+        3 & applications &  &  &  & X \\
         \hline
-        4 & \texttt{cvs} / \texttt{cv\_templates} &  &  &  & X \\
+        4 & cvs / cv\_templates &  &  &  & X \\
         \hline
-        5 & \texttt{media\_files} &  &  &  & X \\
+        5 & media\_files &  &  &  & X \\
         \hline
     \end{tabular}%
     }
@@ -2276,19 +2310,21 @@ Bảng mô tả dữ liệu dùng để tải trang tổng quan. Thao tác đổ
         \hline
         \textbf{STT} & \textbf{Tên bảng hoặc cấu trúc dữ liệu} & \textbf{Thêm} & \textbf{Sửa} & \textbf{Xóa} & \textbf{Truy vấn} \\
         \hline
-        1 & \texttt{companies} / \texttt{company\_memberships} &  &  &  & X \\
+        1 & companies / company\_memberships &  &  &  & X \\
         \hline
-        2 & \texttt{job\_postings} &  &  &  & X \\
+        2 & job\_postings &  &  &  & X \\
         \hline
-        3 & \texttt{applications} &  &  &  & X \\
+        3 & applications &  &  &  & X \\
         \hline
-        4 & \texttt{users} &  &  &  & X \\
+        4 & users &  &  &  & X \\
         \hline
-        5 & \texttt{media\_files} &  &  &  & X \\
+        5 & media\_files &  &  &  & X \\
         \hline
     \end{tabular}%
     }
 \end{table}
+
+\clearpage
 
 \noindent\textbf{Cách xử lý và sơ đồ hoạt động}
 
@@ -2299,8 +2335,6 @@ Bảng mô tả dữ liệu dùng để tải trang tổng quan. Thao tác đổ
     \label{fig:act-2-3-26}
 \end{figure}
 
-Ứng dụng truy vấn các doanh nghiệp của nhà tuyển dụng và dùng doanh nghiệp đang chọn. Nếu lựa chọn không còn hợp lệ, giao diện chọn doanh nghiệp đầu tiên trong danh sách. Nếu tài khoản chưa có doanh nghiệp, trang hiển thị lựa chọn tạo doanh nghiệp hoặc xem lời mời.
-
-Với doanh nghiệp hợp lệ, ứng dụng tải tin và hồ sơ của doanh nghiệp rồi tổng hợp các chỉ số từ dữ liệu nhận được. Biểu đồ xu hướng đếm hồ sơ theo tháng dựa trên ngày nộp nếu có dữ liệu ngày nộp. Khi không có dữ liệu ngày nộp, giao diện hiện dãy giá trị mẫu. Người dùng có thể mở danh sách chi tiết hoặc thao tác với hồ sơ gần đây theo quyền của mình.
+Hệ thống xác định doanh nghiệp đang chọn (hoặc mặc định chọn doanh nghiệp đầu tiên nếu lựa chọn cũ không hợp lệ), nếu tài khoản chưa thuộc doanh nghiệp nào, trang hiển thị tùy chọn tạo doanh nghiệp hoặc xem lời mời. Với doanh nghiệp hợp lệ, giao diện tải tin tuyển dụng và hồ sơ để tổng hợp chỉ số, vẽ biểu đồ xu hướng theo tháng (hoặc hiển thị dãy mẫu khi chưa có dữ liệu ngày nộp) và cho phép thao tác nhanh theo phân quyền.
 
 \FloatBarrier
