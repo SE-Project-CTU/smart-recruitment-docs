@@ -33,19 +33,19 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng users}
     \label{tab:database-users}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
         id & UUID & X &  & X &  & Định danh người dùng \\
         \hline
-        email & VARCHAR\allowbreak(320) &  &  & X &  & Địa chỉ email đăng nhập \\
+        email & VARCHAR(320) &  &  & X &  & Địa chỉ email đăng nhập \\
         \hline
-        phone & VARCHAR\allowbreak(32) &  &  &  &  & Số điện thoại \\
+        phone & VARCHAR(32) &  &  &  &  & Số điện thoại \\
         \hline
         password\_hash & TEXT &  &  & X &  & Mật khẩu đã băm \\
         \hline
-        full\_\allowbreak name & VARCHAR\allowbreak(200) &  &  & X &  & Họ tên người dùng \\
+        full\_\allowbreak name & VARCHAR(200) &  &  & X &  & Họ tên người dùng \\
         \hline
         avatar\_\allowbreak file\_\allowbreak id & UUID &  & X &  & media\_\allowbreak files & Tệp ảnh đại diện \\
         \hline
@@ -69,13 +69,13 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng roles}
     \label{tab:database-roles}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
         id & UUID & X &  & X &  & Định danh vai trò \\
         \hline
-        name & VARCHAR\allowbreak(50) &  &  & X &  & Tên vai trò hệ thống \\
+        name & VARCHAR(50) &  &  & X &  & Tên vai trò hệ thống \\
         \hline
     \end{tabular}%
     }
@@ -91,7 +91,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng user\_roles}
     \label{tab:database-user_roles}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -113,7 +113,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng refresh\_tokens}
     \label{tab:database-refresh_tokens}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -143,29 +143,29 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng companies}
     \label{tab:database-companies}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
         id & UUID & X &  & X &  & Định danh doanh nghiệp \\
         \hline
-        name & VARCHAR\allowbreak(200) &  &  & X &  & Tên doanh nghiệp \\
+        name & VARCHAR(200) &  &  & X &  & Tên doanh nghiệp \\
         \hline
-        tax\allowbreak \_code & VARCHAR\allowbreak(50) &  &  & X &  & Mã số thuế \\
+        tax\allowbreak \_code & VARCHAR(50) &  &  & X &  & Mã số thuế \\
         \hline
-        email & VARCHAR\allowbreak(320) &  &  & X &  & Email liên hệ \\
+        email & VARCHAR(320) &  &  & X &  & Email liên hệ \\
         \hline
-        phone & VARCHAR\allowbreak(32) &  &  & X &  & Điện thoại liên hệ \\
+        phone & VARCHAR(32) &  &  & X &  & Điện thoại liên hệ \\
         \hline
         address & text &  &  &  &  & Địa chỉ \\
         \hline
-        website & VARCHAR\allowbreak(500) &  &  &  &  & Trang web \\
+        website & VARCHAR(500) &  &  &  &  & Trang web \\
         \hline
         description & text &  &  &  &  & Giới thiệu doanh nghiệp \\
         \hline
         logo\allowbreak \_file\allowbreak \_id & UUID &  & X &  & media\allowbreak \_files & Tệp logo \\
         \hline
-        verification\allowbreak \_status & VARCHAR\allowbreak(30) &  &  & X &  & Trạng thái xác minh \\
+        verification\allowbreak \_status & VARCHAR(30) &  &  & X &  & Trạng thái xác minh \\
         \hline
         verified\allowbreak \_at & DATETIME &  &  &  &  & Thời điểm xác minh \\
         \hline
@@ -187,7 +187,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng company\_memberships}
     \label{tab:database-company_memberships}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -195,9 +195,9 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         user\allowbreak \_id & UUID & X & X & X & users & Người dùng thành viên \\
         \hline
-        role & VARCHAR\allowbreak(30) &  &  & X &  & Vai trò trong doanh nghiệp \\
+        role & VARCHAR(30) &  &  & X &  & Vai trò trong doanh nghiệp \\
         \hline
-        status & VARCHAR\allowbreak(30) &  &  & X &  & Trạng thái thành viên \\
+        status & VARCHAR(30) &  &  & X &  & Trạng thái thành viên \\
         \hline
         joined\allowbreak \_at & DATETIME &  &  & X &  & Thời điểm tham gia \\
         \hline
@@ -215,7 +215,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng company\_invitations}
     \label{tab:database-company_invitations}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -227,11 +227,11 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         invitee\allowbreak \_id & UUID &  & X &  & users & Người nhận lời mời nếu đã có tài khoản \\
         \hline
-        email & VARCHAR\allowbreak(320) &  &  & X &  & Email người được mời \\
+        email & VARCHAR(320) &  &  & X &  & Email người được mời \\
         \hline
-        role & VARCHAR\allowbreak(30) &  &  & X &  & Vai trò được mời \\
+        role & VARCHAR(30) &  &  & X &  & Vai trò được mời \\
         \hline
-        status & VARCHAR\allowbreak(30) &  &  & X &  & Trạng thái lời mời \\
+        status & VARCHAR(30) &  &  & X &  & Trạng thái lời mời \\
         \hline
         expires\allowbreak \_at & DATETIME &  &  & X &  & Thời hạn lời mời \\
         \hline
@@ -251,7 +251,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng company\_join\_requests}
     \label{tab:database-company_join_requests}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -261,7 +261,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         user\allowbreak \_id & UUID &  & X & X & users & Người gửi yêu cầu \\
         \hline
-        status & VARCHAR\allowbreak(30) &  &  & X &  & Trạng thái xử lý \\
+        status & VARCHAR(30) &  &  & X &  & Trạng thái xử lý \\
         \hline
         reviewed\allowbreak \_by & UUID &  & X &  & users & Người xét duyệt \\
         \hline
@@ -283,7 +283,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng company\_follows}
     \label{tab:database-company_follows}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -309,7 +309,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng media\_files}
     \label{tab:database-media_files}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -347,7 +347,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng cv\_templates}
     \label{tab:database-cv_templates}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -385,7 +385,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng cvs}
     \label{tab:database-cvs}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -417,7 +417,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng cv\_versions}
     \label{tab:database-cv_versions}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -453,7 +453,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng cv\_embeddings}
     \label{tab:database-cv_embeddings}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -483,7 +483,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng job\_postings}
     \label{tab:database-job_postings}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -493,7 +493,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         created\allowbreak\_by & UUID &  & X & X & users & Người tạo tin \\
         \hline
-        title & VARCHAR\allowbreak(255) &  &  & X &  & Tiêu đề công việc \\
+        title & VARCHAR(255) &  &  & X &  & Tiêu đề công việc \\
         \hline
         description & text &  &  & X &  & Nội dung mô tả \\
         \hline
@@ -505,11 +505,11 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         address & text &  &  &  &  & Địa chỉ chi tiết \\
         \hline
-        job\allowbreak\_type & VARCHAR\allowbreak(30) &  &  & X &  & Hình thức công việc \\
+        job\allowbreak\_type & VARCHAR(30) &  &  & X &  & Hình thức công việc \\
         \hline
-        work\allowbreak\_mode & VARCHAR\allowbreak(30) &  &  & X &  & Hình thức làm việc \\
+        work\allowbreak\_mode & VARCHAR(30) &  &  & X &  & Hình thức làm việc \\
         \hline
-        level & VARCHAR\allowbreak(30) &  &  & X &  & Cấp bậc \\
+        level & VARCHAR(30) &  &  & X &  & Cấp bậc \\
         \hline
         experience\allowbreak\_years & integer &  &  &  &  & Số năm kinh nghiệm \\
         \hline
@@ -517,7 +517,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         salary\allowbreak\_max & DECIMAL &  &  &  &  & Mức lương tối đa \\
         \hline
-        status & VARCHAR\allowbreak(30) &  &  & X &  & Trạng thái tin \\
+        status & VARCHAR(30) &  &  & X &  & Trạng thái tin \\
         \hline
         created\allowbreak\_at & DATETIME &  &  & X &  & Thời điểm tạo \\
         \hline
@@ -539,7 +539,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng job\_skills}
     \label{tab:database-job_skills}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -563,7 +563,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng job\_industries}
     \label{tab:database-job_industries}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -585,7 +585,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng job\_bookmarks}
     \label{tab:database-job_bookmarks}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -609,7 +609,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng applications}
     \label{tab:database-applications}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -625,7 +625,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         cover\allowbreak\_letter & text &  &  & X &  & Thư giới thiệu \\
         \hline
-        status & VARCHAR\allowbreak(30) &  &  & X &  & Trạng thái ứng tuyển \\
+        status & VARCHAR(30) &  &  & X &  & Trạng thái ứng tuyển \\
         \hline
         applied\allowbreak\_at & DATETIME &  &  & X &  & Thời điểm nộp hồ sơ \\
         \hline
@@ -645,7 +645,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng application\_status\_histories}
     \label{tab:database-application_status_histories}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -655,9 +655,9 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         changed\allowbreak\_by & UUID &  & X & X & users & Người thay đổi trạng thái \\
         \hline
-        old\allowbreak\_status & VARCHAR\allowbreak(30) &  &  &  &  & Trạng thái trước \\
+        old\allowbreak\_status & VARCHAR(30) &  &  &  &  & Trạng thái trước \\
         \hline
-        new\allowbreak\_status & VARCHAR\allowbreak(30) &  &  & X &  & Trạng thái sau \\
+        new\allowbreak\_status & VARCHAR(30) &  &  & X &  & Trạng thái sau \\
         \hline
         note & text &  &  &  &  & Ghi chú thay đổi \\
         \hline
@@ -679,7 +679,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng ai\_conversations}
     \label{tab:database-ai_conversations}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -689,7 +689,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         cv\allowbreak\_id & UUID &  & X &  & cvs & CV liên quan nếu có \\
         \hline
-        title & VARCHAR\allowbreak(255) &  &  & X &  & Tiêu đề hội thoại \\
+        title & VARCHAR(255) &  &  & X &  & Tiêu đề hội thoại \\
         \hline
         is\allowbreak\_pinned & boolean &  &  & X &  & Trạng thái ghim \\
         \hline
@@ -713,7 +713,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng ai\_messages}
     \label{tab:database-ai_messages}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -721,7 +721,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         conversation\allowbreak\_id & UUID &  & X & X & ai\allowbreak\_conversations & Hội thoại chứa tin nhắn \\
         \hline
-        role & VARCHAR\allowbreak(20) &  &  & X &  & Vai trò người gửi \\
+        role & VARCHAR(20) &  &  & X &  & Vai trò người gửi \\
         \hline
         content & text &  &  & X &  & Nội dung tin nhắn \\
         \hline
@@ -741,7 +741,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng ai\_match\_results}
     \label{tab:database-ai_match_results}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -771,7 +771,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng job\_embeddings}
     \label{tab:database-job_embeddings}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -781,7 +781,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
         \hline
         embedding & Vector (768 chiều) &  &  & X &  & Vector ngữ nghĩa của tin \\
         \hline
-        model & VARCHAR\allowbreak(100) &  &  & X &  & Mô hình tạo vector \\
+        model & VARCHAR(100) &  &  & X &  & Mô hình tạo vector \\
         \hline
         created\allowbreak\_at & DATETIME &  &  & X &  & Thời điểm tạo vector \\
         \hline
@@ -799,7 +799,7 @@ Các giá trị thuộc kiểu liệt kê được trình bày theo ý nghĩa d�
     \caption{Mô tả cấu trúc bảng job\_recommendations}
     \label{tab:database-job_recommendations}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -831,17 +831,17 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
     \caption{Mô tả cấu trúc bảng provinces}
     \label{tab:database-provinces}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
         id & UUID & X &  & X &  & Định danh tỉnh/thành phố \\
         \hline
-        code & VARCHAR\allowbreak(20) &  &  & X &  & Mã địa phương \\
+        code & VARCHAR(20) &  &  & X &  & Mã địa phương \\
         \hline
-        name & VARCHAR\allowbreak(150) &  &  & X &  & Tên tỉnh/thành phố \\
+        name & VARCHAR(150) &  &  & X &  & Tên tỉnh/thành phố \\
         \hline
-        status & VARCHAR\allowbreak(20) &  &  & X &  & Trạng thái danh mục \\
+        status & VARCHAR(20) &  &  & X &  & Trạng thái danh mục \\
         \hline
     \end{tabular}%
     }
@@ -857,7 +857,7 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
     \caption{Mô tả cấu trúc bảng wards}
     \label{tab:database-wards}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -865,11 +865,11 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
         \hline
         province\allowbreak\_id & UUID &  & X & X & provinces & Tỉnh/thành phố trực thuộc \\
         \hline
-        code & VARCHAR\allowbreak(20) &  &  & X &  & Mã phường/xã \\
+        code & VARCHAR(20) &  &  & X &  & Mã phường/xã \\
         \hline
-        name & VARCHAR\allowbreak(150) &  &  & X &  & Tên phường/xã \\
+        name & VARCHAR(150) &  &  & X &  & Tên phường/xã \\
         \hline
-        status & VARCHAR\allowbreak(20) &  &  & X &  & Trạng thái danh mục \\
+        status & VARCHAR(20) &  &  & X &  & Trạng thái danh mục \\
         \hline
     \end{tabular}%
     }
@@ -885,13 +885,13 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
     \caption{Mô tả cấu trúc bảng industry\_groups}
     \label{tab:database-industry_groups}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
         id & UUID & X &  & X &  & Định danh nhóm ngành \\
         \hline
-        name & VARCHAR\allowbreak(150) &  &  & X &  & Tên nhóm ngành \\
+        name & VARCHAR(150) &  &  & X &  & Tên nhóm ngành \\
         \hline
         description & text &  &  &  &  & Mô tả nhóm ngành \\
         \hline
@@ -911,7 +911,7 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
     \caption{Mô tả cấu trúc bảng industries}
     \label{tab:database-industries}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -919,7 +919,7 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
         \hline
         group\allowbreak\_id & UUID &  & X & X & industry\allowbreak\_groups & Nhóm ngành chứa ngành nghề \\
         \hline
-        name & VARCHAR\allowbreak(150) &  &  & X &  & Tên ngành nghề \\
+        name & VARCHAR(150) &  &  & X &  & Tên ngành nghề \\
         \hline
         description & text &  &  &  &  & Mô tả ngành nghề \\
         \hline
@@ -939,13 +939,13 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
     \caption{Mô tả cấu trúc bảng skills}
     \label{tab:database-skills}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
         id & UUID & X &  & X &  & Định danh kỹ năng \\
         \hline
-        name & VARCHAR\allowbreak(150) &  &  & X &  & Tên kỹ năng \\
+        name & VARCHAR(150) &  &  & X &  & Tên kỹ năng \\
         \hline
         is\allowbreak\_active & boolean &  &  & X &  & Trạng thái hoạt động \\
         \hline
@@ -963,7 +963,7 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
     \caption{Mô tả cấu trúc bảng notifications}
     \label{tab:database-notifications}
     \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|}
+    \begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}p{3.5cm}|}
         \hline
         \textbf{Tên thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa chính} & \textbf{Khóa ngoại} & \textbf{Không rỗng} & \textbf{Bảng tham chiếu} & \textbf{Diễn giải} \\
         \hline
@@ -971,9 +971,9 @@ Phân hệ quản trị sử dụng các bảng danh mục và dữ liệu nền
         \hline
         recipient\allowbreak\_id & UUID &  & X & X & users & Người nhận thông báo \\
         \hline
-        type & VARCHAR\allowbreak(30) &  &  & X &  & Loại thông báo \\
+        type & VARCHAR(30) &  &  & X &  & Loại thông báo \\
         \hline
-        title & VARCHAR\allowbreak(200) &  &  & X &  & Tiêu đề thông báo \\
+        title & VARCHAR(200) &  &  & X &  & Tiêu đề thông báo \\
         \hline
         content & text &  &  & X &  & Nội dung thông báo \\
         \hline
